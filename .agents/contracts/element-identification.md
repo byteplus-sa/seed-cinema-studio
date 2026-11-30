@@ -111,18 +111,13 @@ internal white details.
 When the brief cites a real brand video ad or other footage for visual or motion
 inspiration (as distinct from locking a logo/packshot still):
 
-1. **Prefer a direct public HTTPS URL** that `seed_understand` can consume as a
-   video input without downloading.
-2. **Download then upload** only when the cited link is a page/platform URL
-   (for example YouTube, TikTok, Instagram), auth-gated, expired, or otherwise
-   rejected as a video input — persist under the project's pin/reference path,
-   then `media_upload` / `media_presign` for analysis.
-3. **Do not treat transcripts, scripts, or marketing write-ups as the
-   reference.** They may supplement dialogue or claims after the video is
-   inspected, but they do not establish shot grammar, motion, or composition.
-4. **Route** full reverse-engineering (breakdown → recipe → optional remake)
-   through `template-factory`; a lighter “what is this ad doing visually?” pass
-   may use `seed_understand` alone inside the active production run.
+1. Obtain a decodable copy of the reference and inspect timestamped keyframes
+   for composition, action, and cuts. Inspect adjacent frames or native video
+   playback when motion needs clarification.
+2. Use `template-factory` for direct video reference by default or for storyboard
+   planning on explicit request. In either mode, select supporting elements for
+   the requested changes. Route standalone media inspection through
+   [Routing](routing.md).
 
 Inspiration footage is analysis/reference media, not automatic canon. Brand
 still acquisition above still governs logos and packshots used as locked

@@ -498,12 +498,12 @@
     },
     "template-factory": {
       "kind": "orchestrator",
-      "description": "Reverse-engineer narrative references with native-first analysis and permitted tool fallbacks. Use for reusable style and motion recipes, then orchestrate authorized production within the selected cinema unit.",
-      "readme_summary": "Native-first narrative reference recipes with permitted tool fallbacks; preserve selected units, script-led format and draft-ledger contracts.",
+      "description": "Orchestrate reference-led adaptations and remakes with Seedance. Use the source video as the primary reference by default. Use storyboard mode when explicitly requested, and prepare supporting assets for the user's changes in either mode.",
+      "readme_summary": "Adapt one video using direct reference by default or storyboard on explicit request. Prepare supporting assets as needed and compare the take with the source.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
-      "overlay_notes": "Selective native-analysis port from byteplus-sa/ark-director PR #47 at 391d5c67718c9c8b0606368ee4ad552fea79678b. Preserve selected-unit scope, source scripts, draft ledger and promotion window, shared canon, named deliveries and legacy layouts. Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
+      "overlay_notes": "Default direct-video reference and opt-in storyboard modes with optional change-specific assets and selected-unit production."
     },
     "blocking-map": {
       "kind": "leaf",

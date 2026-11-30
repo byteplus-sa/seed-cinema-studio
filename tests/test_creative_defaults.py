@@ -107,7 +107,6 @@ class CreativeDefaultsTests(unittest.TestCase):
             "prompt-review/references/checklist-seedance-25.md",
             "prompt-review/references/checklist-seedance-legacy.md",
             "prompt-review/references/author-self-check.md",
-            "template-factory/references/long-pins-and-multi-clip.md",
         ):
             with self.subTest(path=relative):
                 text = normalized(SKILLS / relative)
@@ -200,10 +199,7 @@ class CreativeDefaultsTests(unittest.TestCase):
                 self.assertIn(phrase, text)
             self.assertNotIn("keep the end position and cut to it", text)
 
-    def test_minimal_framing_and_compound_template_camera_remain_valid(self):
-        text = normalized(SKILLS / "template-factory/references/slot-mapping.md")
-        self.assertNotIn("\u22642 moves per shot", text)
-        self.assertIn("coherent", text)
+    def test_minimal_framing_remains_valid(self):
         text = normalized(SKILLS / "film-production/references/production-defaults.md")
         self.assertNotIn("and depth layers (foreground, subject, background)", text)
         self.assertIn("minimal framing", text)

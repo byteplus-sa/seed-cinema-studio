@@ -1,4 +1,4 @@
 interface:
   display_name: "Template Factory"
-  short_description: "Native-agent reference analysis and production orchestration"
-  default_prompt: "Use $template-factory to build a validated recipe, preferring native/local visual, audio and motion analysis and using available MCP understanding, ASR or separation tools when needed. Honor privacy and cost constraints and orchestrate only the requested production stages."
+  short_description: "Adapt with video references or a storyboard"
+  default_prompt: "Use $template-factory to adapt this video. Identify the requested changes, prepare any needed supporting assets, use direct video reference by default or storyboard if I explicitly ask for it, and compare the result with the original."

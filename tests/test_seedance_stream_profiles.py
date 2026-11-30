@@ -8,7 +8,6 @@ class StreamProfiles(unittest.TestCase):
     def test_conform_uses_measured_stream_not_model_name(self):
         for path in (
             "color-grade-palettes/SKILL.md", "film-production/references/production-defaults.md",
-            "template-factory/references/long-pins-and-multi-clip.md",
         ):
             with self.subTest(path=path):
                 text = (ROOT / path).read_text()
@@ -19,14 +18,16 @@ class StreamProfiles(unittest.TestCase):
                 self.assertIn("ffprobe", text)
                 self.assertNotIn("Decode 10-bit HEVC finals as limited-range BT.709", text)
 
-    def test_multi_clip_delegate_distinguishes_measured_conform_scenarios(self):
-        text = (ROOT / "template-factory/references/long-pins-and-multi-clip.md").read_text()
+    def test_shared_conform_guide_distinguishes_measured_stream_scenarios(self):
+        text = (ROOT / "color-grade-palettes/SKILL.md").read_text()
         scenarios = {
-            "Matching 8-bit SDR": ("no forced", "tags"),
-            "10-bit limited BT.709": ("matching 8-bit", "reduce", "dither once"),
-            "Matching 10-bit target": ("keep", "bit depth", "no 8-bit"),
-            "Full-range, different primaries/matrix or HDR": ("approved", "conversion", "tone mapping", "tagging alone"),
-            "Missing, unknown or conflicting": ("stop", "authoritative", "inspection", "never assume"),
+            "Matching 8-bit SDR": ("no bit-depth reduction", "retain correct tags"),
+            "10-bit limited BT.709": ("8-bit", "reduce", "dither once"),
+            "10-bit target matching": ("keep high bit depth", "omit"),
+            "Full-range, different primaries/matrix or HDR": (
+                "approved", "conversion", "tone mapping", "tagging alone",
+            ),
+            "Missing, unknown or conflicting": ("stop", "authoritative", "inspection", "do not assume"),
         }
         for scenario, clauses in scenarios.items():
             with self.subTest(scenario=scenario):
@@ -36,7 +37,7 @@ class StreamProfiles(unittest.TestCase):
                     self.assertIn(clause, rows[0])
         self.assertIn("untouched master", text)
         self.assertIn("lossless intermediates", text)
-        self.assertIn("codec name or 10-bit HEVC alone", text)
+        self.assertIn("never a model", text)
 
 
 if __name__ == "__main__":
