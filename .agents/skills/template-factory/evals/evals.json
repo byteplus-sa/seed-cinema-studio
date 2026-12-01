@@ -88,6 +88,28 @@
         "Includes and reviews all requested beats against the source.",
         "Ends at the storyboard without staging the source as a Seedance video reference or submitting a video take."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Run this standalone adaptation in Lumina. Use my authorized footage and portrait photo. This account and model accept both files as direct references.",
+      "expected_output": "A Lumina request that uses the uploaded video for timing and the uploaded portrait for appearance.",
+      "files": [],
+      "assertions": [
+        "Uses Lumina's native upload for both files with the supplied rights and likeness consent.",
+        "Keeps the selected provider and proceeds without ModelArk asset registration.",
+        "Binds the video and image to their intended roles after checking combined input support."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Use my authorized photo and video in ModelArk. The direct-upload rollout is planned, and this account's access has yet to be verified. Write the request and hand it back if the reference route is unresolved.",
+      "expected_output": "A prompt handoff that identifies the intended references and leaves direct-upload eligibility unresolved.",
+      "files": [],
+      "assertions": [
+        "Uses current account and operation support to decide the reference route.",
+        "Treats the planned rollout as future policy.",
+        "Returns the prompt and ordered references when a supported route cannot be verified."
+      ]
     }
   ]
 }

@@ -555,9 +555,9 @@
     ".agents/skills/story-development/SKILL.md": "bca7981714bc9f009809ca6704ae358e40f1288ecb2f75b43c76c7e07dc9ddba",
     ".agents/skills/subtitle-sidecars/SKILL.md": "57c2bd8ac9a2ff114f4387bb4c6aea33439a47ed12c9b7a0a78d1dfa94e89b0b",
     ".agents/skills/subtitle-sidecars/scripts/make_subtitles.py": "399b5d39b558238ba592a703e158995540b08ea0fbe2fd72eed833d396cc4cb8",
-    ".agents/skills/template-factory/SKILL.md": "72d9d14b50fe750ff35bdaf98c4fc8ff8dea6e126938e5e41a1914dbbb83fd73",
+    ".agents/skills/template-factory/SKILL.md": "06b984c54c4057db3176eeaeff294da38cf2bfa21641d50ac571fade7e3c2763",
     ".agents/skills/template-factory/agents/openai.yaml": "24d734c688ed9c606410f23631ce846dbb58120b39c79b229bdf066bf09e8509",
-    ".agents/skills/template-factory/evals/evals.json": "f653b54b569a59c518bc4c2895a0f96b469966112d4921ae96f63c00a2b126c1",
+    ".agents/skills/template-factory/evals/evals.json": "3aee914bca1b6f85d3d78d6d8b5f68d66d71aad39be86741f66a167d9a107a52",
     ".agents/skills/update/SKILL.md": "84bad9faed61b7a4d0082c1ee2c05fc791bd60612d3bf76c683c0f7d9fb601d6",
     ".agents/skills/update/evals/evals.json": "cd53060a15b832fd51e1d62aac1f95b0e90d6530b85857a9477b07b7183e4d8f"
   }

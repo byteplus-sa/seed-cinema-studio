@@ -4,6 +4,8 @@ This contract covers identity references, source footage and audio preservation
 for Seedance video-to-video work: Motion Transfer
 (`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
 (`seedance-restyle`) and the Seedance VFX shot runner (not included in this workspace).
+Template Factory follows the source footage and audio guidance. The asset-library
+instructions apply to ModelArk routes that require registered assets.
 
 - [Identity references: Virtual Portrait assets](#identity-references-virtual-portrait-assets)
 - [Source footage](#source-footage)
@@ -13,15 +15,14 @@ for Seedance video-to-video work: Motion Transfer
 
 ## Identity references: Virtual Portrait assets
 
-Every person or character identity bound into a video-to-video request is a
-Seedance Virtual Portrait asset: an Advanced Creation Rights AIGC asset,
-referenced as `asset://<asset_id>`. This is the BytePlus-recommended path.
+When a ModelArk workflow requires a managed character identity, bind the
+invented character as a Seedance Virtual Portrait using
+`asset://<asset_id>`. For an authorized real person on this route, use the
+provider's authorized real-person asset process.
 
 - **What qualifies.** An approved invented character element, either a
   Seedream sheet view or a user-supplied invented design. A Virtual Portrait
-  must not resemble a real, identifiable person. A brief that needs a specific
-  real person as the target is outside these workflows; offer a Virtual
-  Portrait character instead.
+  must not resemble a real, identifiable person.
 - **One subject per group.** Register with
   `ark_asset_create(subject="<exact element name>", sources=[...])`. Never mix
   two characters in one group. A medium-specific design, such as a clay or
@@ -79,16 +80,13 @@ character.
     -c:v libx264 -crf 16 -preset slow -c:a pcm_s24le source/<stem>_trim.mov
   ```
 
-- **Source videos that show a person are asset:// videos.** The provider
-  rejects any realistic person in a video input, including an invented person in
-  a text-generated clip, with `InputVideoSensitiveContentDetected.PrivacyInformation`
-  (HTTP 400, before a task is created). Registering image assets of that person
-  does not clear it. Register the selected source as a video asset in the private
-  asset library (Advanced Creation Rights) and bind `@Video 1` as its
-  `asset://` URI. When no `ark_asset_*` tool is available, the user registers
-  the clip in the console and supplies the asset ID. Record the asset ID beside
-  the selected source and its hash. A source with no people can still be uploaded
-  and bound by presigned URL.
+- **Upload and binding.** Upload the authorized footage directly when the
+  selected model and account accept it, including footage that shows people.
+  For a ModelArk route that requires a registered video asset, use the
+  authorized video asset and bind its `asset://` URI. Record the asset ID
+  alongside the selected source hash. Verify support for the selected video
+  itself, since authorization for a separate portrait image does not authorize
+  that video input.
 - **Derivatives.** The original source hash stays the identity of the take: a
   subject map and the rights decision bind to it. Any authorized trim, mute
   or audio extract is recorded as a derivative of that hash, with
@@ -155,12 +153,11 @@ A `PrivacyInformation` or other sensitive-content rejection is evidence to
 diagnose. Report the request ID and the flagged input, and follow the
 moderation rule in the [production policy](production-policy.md).
 
-- When the flagged input is an invented character bound as a raw image,
-  registering that character as a Virtual Portrait is the provider's authorized
-  route; resubmit as a new reviewed request.
-- When the flagged input is source footage or shows a real person, stop. Never
-  blur, crop, stylize, re-encode or swap inputs to pass the check. Offer
-  owned or generated source footage, or a Virtual Portrait cast, and resubmit
-  only on the user's explicit decision. A real person who has consented can be
-  routed through an authorized real-person asset; see
-  `seedance-virtual-portrait` for the route, consent record and ledger.
+- For a ModelArk route that accepts Virtual Portraits, an invented character
+  flagged as a raw image can be submitted as a registered Virtual Portrait
+  under a new reviewed request.
+- When the flagged input is source footage or shows a real person, stop. Keep
+  the rejected input intact and explain the authorized options for the selected
+  provider. Resubmit a supported input only on the user's explicit decision.
+  For ModelArk real-person assets, see `seedance-virtual-portrait` for the
+  authorization process and records.

@@ -8,11 +8,12 @@ description: Orchestrate reference-led adaptations and remakes with Seedance. Us
 Work from one source video and the user's requested changes. Default to
 **direct video reference**. Choose **storyboard mode** only when the user
 explicitly asks for a storyboard. Keep the selected cinema unit, supplied
-script, and confirmed creative choices. For production, follow
-[generation access](../../contracts/generation-access.md) and the
-[production policy](../../contracts/production-policy.md). For prompt-only work,
-inspect locally and return the requested storyboard plan or generation prompt
-with proposed ordered references and settings.
+script, and confirmed creative choices. Follow
+[generation access](../../contracts/generation-access.md) to select the route.
+Use Lumina for an explicitly requested standalone Lumina run. For Studio work,
+follow the [production policy](../../contracts/production-policy.md).
+For prompt-only work, inspect locally and return the requested storyboard plan
+or generation prompt with proposed ordered references and settings.
 
 1. **Inspect the source and define the change.** Obtain a decodable copy and
    record its source, hash, duration, frame rate, resolution, aspect ratio,
@@ -25,11 +26,17 @@ with proposed ordered references and settings.
 2. **Plan the inputs and verify the route.** Identify the supporting assets
    needed for the requested changes and deliverable. Before creating them for
    video, verify that the exact model, operation, and tool support the full
-   input combination, including roles, counts, and durations. In direct mode,
-   include the source video in that check and follow the
+   input combination, including roles, counts, durations, and account support
+   for any media showing people. Confirm the applicable rights and likeness
+   consent.
+   In direct mode, include the source video in that check and follow the
    [source footage contract](../../contracts/video-to-video-inputs.md#source-footage)
    for rights, preservation, and approval of any required adaptation. For a
-   storyboard-only request, check the inputs for the board.
+   storyboard-only request, check the inputs for the board. Use direct uploads
+   for authorized images and videos when supported, including media showing
+   real people. On Lumina, use its native upload. If the provider requires a
+   different reference route, use it when available and authorized or hand
+   off the prompt with the unresolved requirement.
 3. **Prepare the supporting references.** Reuse approved assets or acquire or
    create the ones needed within the authorized scope. An image can define a
    replacement character, product, wardrobe, or location. Audio can supply an
@@ -38,15 +45,16 @@ with proposed ordered references and settings.
    [audio-video alignment](../../contracts/audio-video-alignment.md). Apply
    the applicable preflight and registration before submitting each asset,
    storyboard, or video generation. Select the references under the project's
-   approval mode before using them.
+   approval mode before using them and stage the supporting files through the
+   verified route.
 4. **Prepare the selected mode.**
    - **Direct video reference.** For authorized generation, preserve the source
-     master and persist the original or approved derivative in the project with
-     hash-bound selection evidence. Stage the selected footage through the
-     provider's accepted upload or asset route. Bind it as the primary reference
-     for the timing, motion, or staging to preserve. In Studio, record a reason
-     to skip `storyboard-visual-plan` when the stage is open (`pending` or
-     `review`), out of scope, and its prerequisites are complete.
+     master and select the original or approved derivative. In Studio, persist
+     that file with hash-bound selection evidence. Upload the selected file
+     through the verified route and bind it as the primary reference for
+     timing, motion, or staging. In Studio, record a reason to skip
+     `storyboard-visual-plan` when the stage is open (`pending` or `review`),
+     out of scope, and its prerequisites are complete.
    - **Storyboard.** Use `seedream-storyboard` to map at least one panel to each
      source scene. Add panels for significant action, framing, or staging
      changes. Compare the board with the source from opening to ending, fix
