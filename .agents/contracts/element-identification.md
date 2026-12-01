@@ -114,10 +114,11 @@ inspiration (as distinct from locking a logo/packshot still):
 1. Obtain a decodable copy of the reference and inspect timestamped keyframes
    for composition, action, and cuts. Inspect adjacent frames or native video
    playback when motion needs clarification.
-2. Use `template-factory` for direct video reference by default or for storyboard
-   planning on explicit request. In either mode, select supporting elements for
-   the requested changes. Route standalone media inspection through
-   [Routing](routing.md).
+2. For inspiration, record the observed visual or motion choices and
+   translate them into direction. Use `template-factory` when the user requests
+   an adaptation or remake. It defaults to direct video reference and uses
+   storyboard mode on explicit request. Follow [Routing](routing.md) for
+   standalone inspection.
 
 Inspiration footage is analysis/reference media, not automatic canon. Brand
 still acquisition above still governs logos and packshots used as locked

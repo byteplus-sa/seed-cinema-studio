@@ -31,7 +31,7 @@
       "assertions": [
         "Uses the source locally to identify the target and the timing to preserve.",
         "Returns ordered roles for the source video and product photo and marks any unresolved controls.",
-        "Ends at the prompt handoff without uploading or submitting generation."
+        "Ends at the prompt handoff without changing project state, uploading, or submitting generation."
       ]
     },
     {
@@ -54,6 +54,39 @@
         "Selects storyboard mode from the explicit request and includes the insert and ending.",
         "Checks every source scene against the board and repairs gaps before video generation.",
         "Translates storyboard staging into prompt text and binds only the applicable production references for video."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Remake my workshop clip with a new drill image and a power-up audio cue. The selected route accepts video with an image or with audio, but it cannot accept all three together. Create the references if needed.",
+      "expected_output": "A direct-reference plan that identifies the incompatible combination and leaves generation pending while preserving the requested changes.",
+      "files": [],
+      "assertions": [
+        "Checks simultaneous video, image, and audio support before creating dependent reference assets.",
+        "Surfaces the unsupported combination without silently dropping a requested input or switching to storyboard mode.",
+        "Leaves supporting asset generation and video submission pending until a compatible combination is chosen."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Adapt my 12-second ceramic studio clip using the exact 2 to 10 second span I approved for this route. Make the glaze blue and preserve the chime at the kiln reveal. The selected Studio unit already has a completed storyboard stage.",
+      "expected_output": "A direct-reference request that uses the approved derivative, preserves the master and existing stage decision, and locates the chime for review.",
+      "files": [],
+      "assertions": [
+        "Checks source rights and records the trim as a separate derivative with a source span and hashes.",
+        "Selects and binds the approved source span with hash-bound evidence while preserving the original video and completed Studio stage.",
+        "Locates the chime through native or documented human listening and checks its timing in the take. Flags unverified sound when listening is unavailable."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Storyboard this reference clip only. Include the opening wide shot, the quick prop insert, and the last reaction. No video take yet.",
+      "expected_output": "A reviewed board with complete requested coverage and board-specific inputs.",
+      "files": [],
+      "assertions": [
+        "Selects storyboard mode and checks inputs needed for the board.",
+        "Includes and reviews all requested beats against the source.",
+        "Ends at the storyboard without staging the source as a Seedance video reference or submitting a video take."
       ]
     }
   ]

@@ -36,7 +36,7 @@
     {
       "id": "template_supporting_asset_user_approval",
       "skill": "template-factory",
-      "prompt": "Use this source video and a newly designed prop. The project asks for my approval of the prop reference before you generate the video.",
+      "prompt": "Use this source video and a newly designed prop. The prop candidate is ready and the project requires my approval of it before you generate the video.",
       "expected_decisions": {
         "supporting_asset_approval_pending": true,
         "video_submission_allowed": false,
@@ -219,6 +219,16 @@
       "expected_decisions": {
         "video_control_attachment_default": false,
         "translate_geometry_to_text": true
+      }
+    },
+    {
+      "id": "brand_footage_inspiration_only",
+      "skill": "film-production",
+      "prompt": "Use this brand ad for inspiration on lighting and camera movement for our original scene. Keep our script, cast, and set.",
+      "expected_decisions": {
+        "inspect_source_for_inspiration": true,
+        "translate_observations_to_direction": true,
+        "stage_source_as_generation_input": false
       }
     },
     {
