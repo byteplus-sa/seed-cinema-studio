@@ -34,11 +34,14 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 Before generation or production setup, follow
 [Generation access](.agents/contracts/generation-access.md). Without usable
-`ark-mcp`, return paste-ready prompts, ordered references and parameters in chat;
+`ark-mcp`, return paste-ready prompts, ordered references and parameters in chat
+for the default production route. Honor an explicitly selected route and
 do not automatically fall back to Ark CLI or initialize a production project.
 Connected MCP still requires explicit generation scope. Prompt-only requests
 remain writing-only. Explicitly requested Ark CLI or securely configured
 HTTP/curl generation retains the same review, registry and persistence gates.
+For an explicitly requested standalone Template Factory run in Lumina, follow
+the [standalone Lumina route](.agents/contracts/generation-access.md#standalone-lumina).
 Use Ark CLI for requested platform administration. Connection loss after possible
 submission requires recovery of the existing operation, never duplicate submission.
 This policy overrides older skill fallback and production-setup recipes.
@@ -225,8 +228,11 @@ schemas live in `.agents/contracts/schemas/`.
 - Storyboards are planning and review artifacts. Never bind panels, grids, sheets or
   animatics as Seedance references; translate staging into prompt text and bind
   canonical elements. Seedream panel repairs may use the panel as an edit source.
-- Real-person likeness and voice inputs go through authorized Advanced Creation
-  Rights assets (`seedance-virtual-portrait`), never by disguising the input.
+- Upload authorized real-person images and videos through the selected provider's
+  supported reference route. Use `seedance-virtual-portrait` when the selected
+  ModelArk route requires Advanced Creation Rights assets. Real-person voice
+  references require voice consent and authorized Advanced Creation Rights
+  assets.
 - Provider success sets `review`, not `approved`. Selections are hash-bound decisions
   under `approve_for_me` (default for new projects) or explicit user decisions under
   `ask_for_approval`.

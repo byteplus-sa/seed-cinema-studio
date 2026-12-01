@@ -1,6 +1,6 @@
 # Generation Access
 
-**Without usable `ark-mcp`, deliver prompts instead of starting generation.**
+**Use Ark MCP by default. Use a documented alternative when requested and usable.**
 Apply this contract before generation, production intake or Studio setup. It
 takes precedence over older skill recipes that permit MCP-to-CLI fallback.
 This is an agent instruction contract, not a new runtime mode or CLI flag.
@@ -20,6 +20,9 @@ MCP is usable. Preserve explicit generation consent for the current scope; do
 not repeat consent for already authorized actions or carry it into unrelated
 tasks. `review_mode` controls review depth and `approval_mode` controls creative
 selection; neither enables generation or authorizes a transport fallback.
+
+Use this table for registered production. An explicitly requested standalone
+Template Factory run can use the [Lumina route](#standalone-lumina).
 
 | MCP availability | Request | Action |
 | --- | --- | --- |
@@ -66,9 +69,18 @@ Explicitly requested repository maintenance, analysis, local editing/rendering
 of existing assets and platform administration remain in scope without MCP;
 they do not authorize new generation or an automatic generation fallback.
 
+## Standalone Lumina
+
+Use Lumina for an explicitly requested standalone Template Factory generation
+when the selected model and account support the inputs. Follow the saved
+execution mode, generation authorization, and Lumina's upload and submission
+workflow. Save the prompt, ordered references, settings, task ID, and result.
+Use the table above for registered Studio production and the recovery rules
+below for interrupted submissions.
+
 ## Generation And Recovery
 
-Authorized generation retains the [production policy](production-policy.md):
+Authorized Studio production retains the [production policy](production-policy.md):
 registration before submission, immutable prompts, current reference hashes,
 capability checks, native draft-first video, required review, rights/consent,
 creative selections, local persistence and duplicate-submission protection.
