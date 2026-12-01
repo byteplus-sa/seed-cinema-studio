@@ -274,7 +274,7 @@ Edit skills only under `.agents/skills/`.
 | **seedream-prop-asset** | Writes structured Seedream prompts for prop and product identity sheets after the prop threshold and acquisition-first check. Shows front and back views by default, adding a side view when the user asks or the object needs it. Use for held, recurring, story-critical, or scene-variant objects that Seedance must reproduce. |
 | **seedream-storyboard** | Create, revise, and optionally generate production-ready cinematic storyboards—from one hero panel with alternatives to a multi-panel continuity sequence—with BytePlus Seedream. Boards are planning and review artifacts, never Seedance references. |
 | **showcase-html** | Maintain the HTML production canvas of pre-Studio canvas projects and build ad-hoc comparison pages (optional for Studio projects). |
-| **template-factory** | Native-first narrative reference recipes with permitted tool fallbacks; preserve selected units, script-led format and draft-ledger contracts. |
+| **template-factory** | Adapt one video using direct reference by default or storyboard on explicit request. Prepare supporting assets as needed and compare the take with the source. |
 | **setup** | Interview users and remember safe workspace or production preferences across sessions without starting generation. |
 | **update** | Preview Git or staged ZIP updates, preserve local work and preferences, and apply only reviewed changes with backups. |
 | **blocking-map** | Tigran's project-agnostic method for giving Seedance character DISPOSITION via a color-coded outline schematic — a "staging reference" (blocking map). |

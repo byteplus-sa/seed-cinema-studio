@@ -123,7 +123,7 @@ between modalities.
 | Production need | Primary skill |
 | --- | --- |
 | Brief intake, directorial defaults, audio route, look intent | `brief-intake` |
-| Narrative reference-video inspiration | `template-factory` for native-first reverse-engineering; native/local inspection and timing evidence for lighter analysis, with permitted MCP fallbacks when needed. Preserve the selected unit, supplied script, quiet holds and confirmed format |
+| Reference-led video adaptation or remake | `template-factory` uses direct video reference by default and storyboard mode on explicit request. Both modes use change-specific assets as needed and compare the take with the source. Preserve the selected unit, supplied script, quiet holds, and confirmed format |
 | Explicit micro-drama format | `micro-drama` (with a market writer such as `filipino-micro-drama`) |
 | General premise, treatment, outline or script-led scene list | `story-development`; preserve supplied writing and compose `scene-craft` separately for scene craft |
 | Character intentions, listening and performance beats | `acting-direction`; required for new or revised character-performance scenes |

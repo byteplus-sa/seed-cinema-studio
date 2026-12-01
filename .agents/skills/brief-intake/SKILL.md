@@ -67,15 +67,12 @@ When a tone or genre reference is a **concrete brand video ad or other footage**
 (URL, campaign name, or user-supplied file) meant for visual or motion
 inspiration, record it under constraints or creative intent and **hand off** —
 this skill does not download or analyze media. Downstream work must obtain
-decodable local media for native-first inspection, with timestamped visual
-evidence and local timing measurements. Full reverse-engineering belongs to
-`template-factory`; lighter passes may use capable native inspection or permitted
-MCP understanding tools when needed. Audio needs verified audio perception or
-documented human listening; ASR and separation may assist but do not replace it.
-Honor privacy, cost and explicit offline constraints. Preserve the selected
-production format and unit brief rather than importing the reference's structure.
-Transcripts, scripts, and article write-ups may note claims or dialogue
-but must not replace watching the video.
+decodable local media for native inspection, with timestamped visual evidence
+and local timing measurements. Route a reference-led remake or adaptation to
+`template-factory` for native keyframe inspection and direct video reference
+by default. Use storyboard mode if the user explicitly requests it. Prepare
+supporting assets as needed and preserve the selected production format, unit
+brief, and privacy constraints.
 
 An absent genre is not a blocker. If intent is clear, derive a proposal from it.
 Ask a focused question only when missing information materially changes the

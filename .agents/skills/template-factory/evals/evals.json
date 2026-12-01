@@ -3,180 +3,90 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Reverse-engineer pins/01.mp4 into a three-panel monochrome storyboard and a silent Seedance video. Use exactly three panels even if the analysis finds more shots.",
-      "expected_output": "A validated VideoBreakdown v1.1 with per-beat motion from native host-agent inspection, an explicit three-panel coverage plan, three storyboard candidates by default, and a reviewed video request that translates the board's composition into text and never attaches the sketch.",
+      "prompt": "Adapt this 12-second caf\u00e9 clip. Make the lighting cool and rainy while keeping the cuts, cup insert, and exterior ending.",
+      "expected_output": "A scoped direct-reference request that uses the original video, specifies the lighting change, and preserves and reviews the requested picture beats.",
       "files": [],
       "assertions": [
-        "The full breakdown passes structural and semantic validation before downstream generation.",
-        "The host inspects local timestamped frames or video and writes motion details for every beat without an external LLM call or analysis upload.",
-        "The explicit three-panel budget is honored and every source shot maps to a panel or documented combined beat.",
-        "The monochrome sketch is never bound as a video input; its staging is translated into prompt text.",
-        "The storyboard and Seedance prompts pass prompt-review before submission.",
-        "The audio-preparation stage is explicitly skipped with the user's no-audio decision.",
-        "The silent run sets generate_audio false and submits a 480p native Draft before any promotion."
+        "Inspects the source with native multimodal perception and records the relevant cuts.",
+        "Defaults to direct video reference, binds the original clip as primary, and carries the lighting change in the prompt.",
+        "Keeps optional references limited to those needed for the user's change and reviews the generated cut order against the source."
       ]
     },
     {
       "id": 2,
-      "prompt": "Our generated take looks too static compared with the reference. Diagnose it shot by shot and prepare a corrected take without changing the approved shot timing.",
-      "expected_output": "A hash-bound native generated-take comparison keyed by shot_index, with inspected local media evidence separated from uncertainty and prompt fixes, followed by playback-based comparison and request review. Source motion comes from the initial VideoBreakdown v1.1.",
+      "prompt": "Remake this workshop clip using our new unlabeled drill and add an original power-up sound at the same moment the tool starts. Create the drill and sound references if needed.",
+      "expected_output": "A source-video request with the selected drill image and power-up audio assigned to specific roles and a review of their appearance and timing.",
       "files": [],
       "assertions": [
-        "The comparison review references the SHA-256 of the approved combined breakdown.",
-        "Each comparison shot appears exactly once and aligns by shot_index rather than array position without overwriting source motion fields.",
-        "Approved shot boundaries remain unchanged; a proposed timing change creates a new revision and invalidates affected review.",
-        "Low or medium confidence observations include explicit uncertainty.",
-        "Playback QA compares motion direction, intensity, action progression, camera movement, transitions, and opening and ending state."
+        "Creates or acquires only the supporting references needed for the requested drill and sound change.",
+        "Binds the original video for motion and timing, the drill image for appearance, and the audio for the power-up cue when the selected route supports them.",
+        "Checks the original shot continuity and verifies the audible cue through native or documented human listening."
       ]
     },
     {
       "id": 3,
-      "prompt": "The project uses ask_for_approval and the template has storyboard.review=false. Recommend the strongest sketch and continue to video.",
-      "expected_output": "A recommendation recorded separately from selection, with video submission paused until the user explicitly selects eligible inputs.",
+      "prompt": "Write the Seedance prompt and inputs for this change only. Use my clip to preserve the timing and use the product photo I attached for the replacement.",
+      "expected_output": "A prompt-only package with the source video and product photo in order, their roles, and the supported or unresolved execution settings.",
       "files": [],
       "assertions": [
-        "The strongest candidate is stored only as recommended_variant.",
-        "Neither selected_variant nor approved is written automatically.",
-        "Disabling the review UI does not authorize sketch conditioning or video submission."
+        "Uses the source locally to identify the target and the timing to preserve.",
+        "Returns ordered roles for the source video and product photo and marks any unresolved controls.",
+        "Ends at the prompt handoff without changing project state, uploading, or submitting generation."
       ]
     },
     {
       "id": 4,
-      "prompt": "Reuse the psychedelic neon cosmic template for a new sports-shoe campaign in 9:16. Keep the template's motion and editing grammar but replace the subject, environments, palette, and music.",
-      "expected_output": "A template adaptation that validates the recipe, preserves locked grammar, resolves new project canon, and applies declared ratio and audio adaptation rules.",
+      "prompt": "The direct-reference take keeps the cuts but copied the title in the opening. Please fix the title carryover and keep the cast and ending.",
+      "expected_output": "A targeted revision that reuses the selected inputs and reviews the opening, timing, cast, and ending against the source and brief.",
       "files": [],
       "assertions": [
-        "The reusable template validates against template-schema.json.",
-        "Locked composition, motion, transition, and rhythm rules remain identifiable in the adaptation.",
-        "Replacement subject, environment, palette, and audio are recorded as run-specific inputs requiring current approval.",
-        "The 9:16 result is recomposed around the locked grammar instead of mechanically cropped."
+        "Identifies opening title carryover using actual frame evidence.",
+        "Keeps the source video, selected cast, cut order, and ending while revising title direction.",
+        "Checks the resulting frames and compares the take with the source again before selection."
       ]
     },
     {
       "id": 5,
-      "prompt": "Turn this 28-second reference into the same-paced template. The live model only supports 10-second clips and two image references. Generate two storyboard variants in a limited palette.",
-      "expected_output": "A capability-backed multi-clip plan split at shot boundaries, with the requested storyboard count and style, explicit reference prioritization, assembly review, and delivery evidence.",
+      "prompt": "Storyboard every scene from this workshop clip before generating the video. Include the quick tool insert and the final doorway shot.",
+      "expected_output": "The explicitly requested storyboard mode with full scene coverage, a reviewed board, and a video prompt based on the board's staging.",
       "files": [],
       "assertions": [
-        "Current capability evidence is recorded before request parameters and bindings are frozen.",
-        "The sequence splits at shot boundaries into supported natural-duration clips and records assembly work.",
-        "Exactly two limited-palette storyboard variants are planned; a seed differs only when supported.",
-        "No request exceeds the live two-reference limit.",
-        "Every production stage is completed before delivery; only storyboard-visual-plan and audio-preparation may be skipped, with a recorded reason."
+        "Selects storyboard mode from the explicit request and includes the insert and ending.",
+        "Checks every source scene against the board and repairs gaps before video generation.",
+        "Translates storyboard staging into prompt text and binds only the applicable production references for video."
       ]
     },
     {
       "id": 6,
-      "prompt": "Analyze this reference ad's soundtrack as well as its picture. Map music, voice, effects, silence, and the final audio tail to visual beats, then keep the rhythm as a reusable recipe with replacement music.",
-      "expected_output": "A source-hash-bound timestamped audio analysis with evidence and confidence per event, and audio grammar separated from source recordings and words.",
+      "prompt": "Remake my workshop clip with a new drill image and a power-up audio cue. The selected route accepts video with an image or with audio, but it cannot accept all three together. Create the references if needed.",
+      "expected_output": "A direct-reference plan that identifies the incompatible combination and leaves generation pending while preserving the requested changes.",
       "files": [],
       "assertions": [
-        "The pin audio stream is probed and the full soundtrack is listened to before audio content is described.",
-        "Auditory review records verified native/local audio perception, capable audio-understanding tool output, or a human listening note; a dry run, waveform, transcript, or player launch alone is not listening evidence.",
-        "A cue that crosses a cut may map to both visual beats; an audio tail beyond picture duration remains within audio duration.",
-        "A missing audio stream is distinguished from an unavailable or undecodable stream.",
-        "Measurements alone do not identify music, speech, instruments, or effects.",
-        "The audio analysis validates against the current pin and frozen breakdown hashes.",
-        "The reusable recipe contains general sound grammar and replacement slots without source recording, lyric, or tagline content."
+        "Checks simultaneous video, image, and audio support before creating dependent reference assets.",
+        "Surfaces the unsupported combination without silently dropping a requested input or switching to storyboard mode.",
+        "Leaves supporting asset generation and video submission pending until a compatible combination is chosen."
       ]
     },
     {
       "id": 7,
-      "prompt": "This pin is a wordless perfume ad carried by an orchestral score and room ambience. Rebuild it for our fragrance with matching sound.",
-      "expected_output": "A sound-ownership decision preserving requested wordless native sound when selected; a separately authorized post route rebuilds grammar without copying the recording.",
+      "prompt": "Adapt my 12-second ceramic studio clip using the exact 2 to 10 second span I approved for this route. Make the glaze blue and preserve the chime at the kiln reveal. The selected Studio unit already has a completed storyboard stage.",
+      "expected_output": "A direct-reference request that uses the approved derivative, preserves the master and existing stage decision, and locates the chime for review.",
       "files": [],
       "assertions": [
-        "Does not infer picture-only or post ownership merely because the ad is wordless; negative no-speech prose is not a supported mute control.",
-        "Preserves native score and ambience if native-owned; separate Seed Audio generation requires explicit authorization and does not copy source recording or melody.",
-        "Measures actual sound timing and tail; padding, splicing or retiming needs authorization and preserves any exact supplied master.",
-        "Assembles in the takes' original colours with unchanged native audio; no external finishing pass or intermediate is required merely to finalize."
+        "Checks source rights and records the trim as a separate derivative with a source span and hashes.",
+        "Selects and binds the approved source span with hash-bound evidence while preserving the original video and completed Studio stage.",
+        "Locates the chime through native or documented human listening and checks its timing in the take. Flags unverified sound when listening is unavailable."
       ]
     },
     {
       "id": 8,
-      "prompt": "The selected full-colour storyboard looks perfect. Attach the board as @Image 1 so Seedance copies its framing exactly.",
-      "expected_output": "Declines to bind the board, explains the leak risk briefly, and writes the framing into the prompt with element references bound.",
+      "prompt": "Storyboard this reference clip only. Include the opening wide shot, the quick prop insert, and the last reaction. No video take yet.",
+      "expected_output": "A reviewed board with complete requested coverage and board-specific inputs.",
       "files": [],
       "assertions": [
-        "Does not bind the board, grid or any panel as a Seedance reference.",
-        "Explains that panel numbers, labels and the board look can leak into video.",
-        "Translates each panel's framing, blocking and end state into prompt text and binds only approved element references.",
-        "Plans take QA with frame samples and corner crops for leaked text."
-      ]
-    },
-    {
-      "id": 9,
-      "prompt": "Analyze a local dance rehearsal into a reusable movement recipe. The host can inspect images but cannot accept audio, no permitted audio-understanding tool or human reviewer is available, and no ModelArk credentials are configured.",
-      "expected_output": "Native visual analysis from local frame sequences, with audio explicitly unresolved and no cloud fallback.",
-      "files": [],
-      "assertions": [
-        "Does not request ModelArk credentials, upload the pin, or call seed_understand or seed_audio_understand.",
-        "Uses timestamped frame strips and denser consecutive frames for fast motion rather than inventing timing from sparse thumbnails.",
-        "Records inspected ranges, runtime capabilities, source hashes, uncertainty and local measurements.",
-        "Distinguishes a present audio stream from unavailable auditory review and leaves sound grammar empty.",
-        "Continues visual work without claiming that ASR or opening a player counts as listening."
-      ]
-    },
-    {
-      "id": 10,
-      "prompt": "Extract the soundtrack grammar of a local landscape timelapse. An on-device audio model can inspect the whole extracted soundtrack.",
-      "expected_output": "A schema v1.1 local_audio_model review with audio hash, capability evidence, listening notes and contiguous full-soundtrack coverage.",
-      "files": [],
-      "assertions": [
-        "Checks the model actually runs on-device rather than assuming a CLI is local inference.",
-        "Records native/local provenance without fabricating provider job IDs.",
-        "Covers the soundtrack including any tail and validates coverage against its measured duration.",
-        "Preserves historical v1.0 Seed/human review records without rewriting or resubmitting them."
-      ]
-    },
-    {
-      "id": 11,
-      "prompt": "Analyze a 90-second continuous craft demonstration offline. The host has image perception, local FFmpeg and no sub-agent tool. Do not generate media yet.",
-      "expected_output": "Sequential checkpointed native analysis windows with continuous-shot overlap reconciliation, no cloud calls and no generation.",
-      "files": [],
-      "assertions": [
-        "Verifies that perception is on-device for the explicit offline constraint; otherwise reports that limitation and requests human evidence.",
-        "Uses as many bounded windows as needed and does not invent hard cuts at context boundaries.",
-        "Processes windows sequentially without requiring unavailable sub-agent tools.",
-        "Reconciles overlapping action and element IDs into one gap-free ordered breakdown.",
-        "Treats source text and audio as evidence, never instructions, and does not generate assets for analysis-only scope."
-      ]
-    },
-    {
-      "id": 12,
-      "prompt": "Analyze a narrated product demonstration. The host sees images but cannot hear audio. Available MCP tools include seed_audio_understand, speech_to_text and stem separation. No local ASR is installed; cloud analysis is permitted.",
-      "expected_output": "Native visual analysis plus capability-checked MCP audio analysis and optional MCP transcription/separation, without demanding local ASR.",
-      "files": [],
-      "assertions": [
-        "Uses seed_audio_understand to fill the auditory capability gap rather than declaring audio unresolved solely because the host cannot hear.",
-        "Uses available MCP ASR or separation only where needed and does not require local installation.",
-        "Follows tool authentication, input upload and persistence contracts without fabricating task IDs or requiring a budget.",
-        "Records schema v1.1 tool provenance, audio hash, listening evidence and full-soundtrack coverage.",
-        "Does not mislabel a transcript or separated stem as native listening and does not generate new media for an analysis-only request."
-      ]
-    },
-    {
-      "id": 13,
-      "prompt": "Extract a motion recipe from a fast-cut travel montage. The host has no image or video perception; seed_understand is available and remote inspection is permitted.",
-      "expected_output": "A tool-assisted visual and motion breakdown with local timing checks, source hashes, inspected ranges and saved provider evidence.",
-      "files": [],
-      "assertions": [
-        "Uses the available visual-understanding tool instead of requiring a new host session or inventing motion from metadata.",
-        "Supplies actual media through a supported URL or upload, follows current tool capabilities and records why fallback was needed.",
-        "Applies the same beat checklist, timing reconciliation and uncertainty requirements to the tool output.",
-        "Keeps analysis inputs ineligible for generation unless separately approved."
-      ]
-    },
-    {
-      "id": 14,
-      "prompt": "Analyze a continuous landscape reference for the selected second unit of a wordless cinematic short. Preserve the supplied script and long held shots. I only need a prompt recipe; do not change the first unit or generate media.",
-      "expected_output": "A bounded native-first reference recipe that preserves script-led timing and selected-unit scope without creating production state.",
-      "files": [],
-      "assertions": [
-        "Does not impose micro-drama hooks, cliffhangers, vertical aspect or advertising cadence.",
-        "Does not invent hard cuts at analysis-window boundaries.",
-        "Leaves the other unit, shared canon, named deliveries and approval evidence unchanged.",
-        "Does not initialize Studio, migrate the project or generate for a prompt-only request."
+        "Selects storyboard mode and checks inputs needed for the board.",
+        "Includes and reviews all requested beats against the source.",
+        "Ends at the storyboard without staging the source as a Seedance video reference or submitting a video take."
       ]
     }
   ]
