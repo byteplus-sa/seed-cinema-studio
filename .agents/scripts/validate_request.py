@@ -6,6 +6,7 @@ import importlib
 import json
 import math
 import re
+import subprocess
 import sys
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -461,6 +462,109 @@ def approval_matches(root: Path, ref: dict[str, Any], target: Path) -> bool:
         return False
 
 
+def packet_interval(path: Path, stream_index: int, origin: float) -> tuple[float, float]:
+    result = subprocess.run([
+        "ffprobe", "-v", "error", "-select_streams", str(stream_index), "-show_packets",
+        "-show_entries", "packet=pts_time,duration_time", "-of", "json", str(path),
+    ], capture_output=True, text=True, check=True, timeout=20)
+    start, end = math.inf, -math.inf
+    for packet in json.loads(result.stdout)["packets"]:
+        if "pts_time" not in packet:
+            continue
+        pts = float(packet["pts_time"]) - origin
+        duration = float(packet.get("duration_time", 0))
+        if math.isfinite(pts) and math.isfinite(duration) and duration >= 0:
+            start, end = min(start, pts), max(end, pts + duration)
+    return start, end
+
+
+def observation_intervals(path: Path) -> dict[str, list[tuple[float, float]]]:
+    result = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries", "format=start_time,duration:stream=index,codec_type,start_time,duration",
+        "-of", "json", str(path),
+    ], capture_output=True, text=True, check=True, timeout=20)
+    data = json.loads(result.stdout)
+    container = data["format"]
+    origin = float(container.get("start_time", 0))
+    duration = float(container["duration"])
+    if not math.isfinite(origin) or not math.isfinite(duration) or duration <= 0:
+        raise ValueError("Invalid playback duration")
+    intervals: dict[str, list[tuple[float, float]]] = {"picture": [], "sound": []}
+    for stream in data["streams"]:
+        channel = {"audio": "sound", "video": "picture"}.get(stream["codec_type"])
+        if channel is None:
+            continue
+        if stream.get("duration") not in (None, "N/A") and stream.get("start_time") not in (None, "N/A"):
+            start = float(stream["start_time"]) - origin
+            end = start + float(stream["duration"])
+        else:
+            start, end = packet_interval(path, stream["index"], origin)
+        if math.isfinite(start) and math.isfinite(end):
+            intervals[channel].append((max(0.0, start), min(duration, end)))
+    return intervals
+
+
+def shot_critical_events(root: Path, subject_path: str) -> dict[str, str]:
+    subject = Path(subject_path)
+    if subject.suffix.lower() not in {".mp4", ".mov", ".webm", ".mkv"}:
+        return {}
+    manifest = subject.with_name("shot.md")
+    if manifest.parts[0] != "scenes" or not ((root / manifest).exists() or (root / manifest).is_symlink()):
+        return {}
+    try:
+        text = contained_path(root, manifest.as_posix()).read_text()
+        events = parse_frontmatter(text).get("critical_events", {}) if text.startswith("---") else {}
+    except (OSError, ValueError, TypeError, YAMLError) as error:
+        raise ValueError("Unreadable shot criteria") from error
+    if not isinstance(events, dict) or not all(
+        isinstance(name, str) and name.strip() and channel in ("picture", "sound")
+        for name, channel in events.items()
+    ):
+        raise ValueError("critical_events must map each event to picture or sound")
+    return events
+
+
+def legacy_event_findings(root: Path, subject_path: str) -> list[Finding]:
+    try:
+        if shot_critical_events(root, subject_path):
+            return [Finding("approval.passing_review", "Declared shot events require a current review and selection decision")]
+    except ValueError as error:
+        return [Finding("approval.passing_review", str(error))]
+    return []
+
+
+def critical_event_findings(
+    root: Path, subject_path: str, checks: list[dict[str, Any]], method: str
+) -> list[Finding]:
+    try:
+        events = shot_critical_events(root, subject_path)
+    except ValueError as error:
+        return [Finding("approval.passing_review", str(error))]
+    if not events:
+        return []
+    try:
+        intervals = observation_intervals(contained_path(root, subject_path))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        return [Finding("approval.passing_review", f"Cannot verify critical-event playback times: {error}")]
+    methods = {step.strip().casefold() for step in method.split(",")}
+    findings = []
+    for name, channel in events.items():
+        rows = [row for row in checks if row["criterion"] == name]
+        observation = rows[0] if len(rows) == 1 else {}
+        timestamp = observation.get("observed_at_s")
+        if not (
+            observation.get("status") == "pass" and observation.get("perception") == channel
+            and (type(timestamp) is int or (type(timestamp) is float and math.isfinite(timestamp)))
+            and any(start <= timestamp < end for start, end in intervals[channel])
+            and (channel != "sound" or "listening" in methods)
+            and observation["evidence"].strip()
+        ):
+            findings.append(Finding(
+                "approval.passing_review", f"Critical event needs one in-range {channel} observation from the recorded inspection: {name}"
+            ))
+    return findings
+
+
 def candidate_review_findings(
     root: Path, review: Any, subject_path: str, subject_sha256: str
 ) -> list[Finding]:
@@ -488,6 +592,7 @@ def candidate_review_findings(
                 "Review contains a failed or incomplete check",
             )
         )
+    findings.extend(critical_event_findings(root, subject_path, review["checks"], review["inspection_method"]))
     method = review["inspection_method"].lower()
     suffix = Path(subject_path).suffix.lower()
     if suffix in (".mp4", ".mov", ".mkv", ".webm") and not any(
@@ -653,7 +758,7 @@ def approval_decision_findings(
         )
         return findings
     if evidence.get("evidence_type") == "legacy":
-        return legacy_approval_findings(root, ref)
+        return legacy_event_findings(root, path) + legacy_approval_findings(root, ref)
     try:
         metadata = frontmatter(root, evidence["manifest"])
         if (
@@ -904,6 +1009,7 @@ def draft_selected(
             profile_request = selected_profile_source(root, draft)
         except (ValueError, KeyError, TypeError, OSError, UnicodeError):
             return False
+    output = draft.get("extensions", {}).get("expected_output")
     if draft["review_status"] == "approved" and not require_decision and not scoped and profile_request is None:
         project = root / "project.md"
         project_text = (
@@ -912,9 +1018,9 @@ def draft_selected(
             else ""
         )
         metadata = parse_frontmatter(project_text) if project_text.startswith("---") else {}
-        if "approval_mode" not in metadata:
+        shot_output = output if output is not None else Path(draft["prompt_file"]).with_suffix(".mp4").as_posix()
+        if "approval_mode" not in metadata and not legacy_event_findings(root, shot_output):
             return True
-    output = draft.get("extensions", {}).get("expected_output")
     for path in sorted((root / "decisions").glob("*.json")):
         try:
             decision = json.loads(
@@ -1069,14 +1175,12 @@ def reference_findings(
                 findings.append(Finding("production.context_hash", "Unscoped reference approval cannot authorize scoped work", path))
             else:
                 findings.extend(approval_decision_findings(root, ref, target, context=context))
-        elif not approval_matches(root, ref, target):
-            findings.append(
-                Finding(
-                    "approval.explicit_choice",
-                    "Reference must match an explicit manifest selection",
-                    path,
-                )
-            )
+        else:
+            findings.extend(legacy_event_findings(root, path))
+            if not approval_matches(root, ref, target):
+                findings.append(Finding(
+                    "approval.explicit_choice", "Reference must match an explicit manifest selection", path,
+                ))
         media = (
             "Audio"
             if "audio" in ref["role"]

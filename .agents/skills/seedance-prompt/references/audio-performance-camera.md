@@ -192,9 +192,7 @@ Exact layout and readable UI copy remain deterministic post work.
 
 ## Camera language
 
-Put camera facts on every shot of a clip that cuts, and choose each shot's size,
-angle and move from the scene's shot plan; see [Shot Staging](shot-staging.md).
-A prompt with no camera line leaves the model free to choose the flattest default.
+Carry requested camera decisions into the shots they affect. An ordinary shot can describe the subject and the event directly. The [shot staging reference](shot-staging.md) covers selected cutting plans and spatial continuity.
 
 ### Basic terms
 

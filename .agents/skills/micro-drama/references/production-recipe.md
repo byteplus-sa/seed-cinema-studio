@@ -43,8 +43,7 @@ plan already carries the staging.
 
 ## Clip prompt
 
-Build with `seedance-prompt` from the scene's shot plan: each internal shot
-keeps its planned size, angle, camera move or hold and light direction. Optional
+Build an ordinary shot directly with `seedance-prompt` from the intended event and observable outcome. When a coverage plan exists, carry its selected framing, camera path and light direction. Optional
 hook/turn/cliffhanger templates do not require distinct shots or close-ups.
 Repeated `performance_hold` shots are valid when they serve the scene. Bind
 element references (character sheets, location plates, threshold props), plus
@@ -105,7 +104,7 @@ Review depth does not waive draft selection, assembly or promotion source safety
 
 | Gate | Evidence |
 | --- | --- |
-| Technical | ffprobe: 480p draft or market-card delivery target (1080×1920 by default), video-stream duration, audio stream |
+| Technical | ffprobe: 480p draft or resolved delivery target, video-stream duration, audio stream |
 | Picture | Frames about every 1 s plus top-left corner crops, viewed directly: identity, wardrobe, geography, anatomy, baked-in text or digits, black side bars |
 | Dialogue | Word-timed speech-to-text diff against locked lines: every word, correct speaker, order, and the tail after the last word; listen to disputed words because ASR can be wrong |
 | Temporal | Actual playback covering the full take when native video tools are available; otherwise supported video analysis such as `seed_understand` on an uploaded take. Check motion plausibility, unnatural head or body turns, duplicated props and visible lip sync; frame samples alone are insufficient |

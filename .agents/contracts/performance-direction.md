@@ -11,8 +11,7 @@ For new or materially revised character-performance scenes, both
    and performance beats.
 3. `seedance-fight-choreography` when staged fighting is in scope; exchange
    visibility requirements with shot design before finalizing either plan.
-4. `seedance-shot-design` to make those beats readable with the approved
-   framing, timing, camera and light.
+4. Carry the critical beat into the ordinary shot directly. Select `seedance-shot-design` for difficult staging, requested coverage or a specific readability problem.
 5. `seedance-acting-console` to encode the plan for Seedance, then the selected
    video prompt skill and dialogue skill to compose the final request.
 

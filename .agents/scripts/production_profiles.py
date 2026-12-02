@@ -19,7 +19,7 @@ _EPISODE_FIELDS = {
     "max_recurring_cast": ("production", "max_recurring_cast"),
 }
 _AUTHORITY_FIELDS = (
-    "approval_mode", "approval", "authorization", "rights", "locked", "locks",
+    "approval_mode", "approval", "authorization", "rights", "locked", "locks", "profile_revision",
 )
 _LEGACY_BUDGET_FIELDS = frozenset({"budget", "unit_budget", "spending_cap"})
 _MISSING = object()
@@ -47,13 +47,15 @@ def review_mode(metadata: dict[str, Any]) -> str:
     return value
 
 
-def load_profile(format_id: str | None = None) -> dict[str, Any]:
+def load_profile(format_id: str | None = None, revision: int = 1) -> dict[str, Any]:
     if format_id is not None and not isinstance(format_id, str):
         raise ValueError("format must be a supported profile id or None")
+    if type(revision) is not int:
+        raise ValueError("profile_revision must be an integer")
     for profile in _PROFILES:
-        if profile["id"] == format_id:
+        if profile["id"] == format_id and profile["revision"] == revision:
             return deepcopy(profile)
-    raise ValueError(f"Unsupported format profile: {format_id!r}")
+    raise ValueError(f"Unsupported format profile: {format_id!r}, revision {revision!r}")
 
 
 def _mapping(value: Any, path: str) -> dict[str, Any]:
@@ -99,6 +101,8 @@ def _validate_market(market: dict[str, Any]) -> None:
 def _normalize(metadata: dict[str, Any], label: str) -> dict[str, Any]:
     result = deepcopy(_mapping(metadata, label))
     review_mode(result)
+    if "profile_revision" in result and type(result["profile_revision"]) is not int:
+        raise ValueError(f"{label}.profile_revision must be an integer")
     if "locks" in result:
         raise ValueError(f"{label}.locks is unsupported; use shared.locked")
     for group in (
@@ -276,13 +280,22 @@ def resolve_brief(
     shared_settings = _normalize(shared, "shared")
     unit_settings = _normalize({} if unit is None else unit, "unit")
     selected = _select_format(shared_settings, unit_settings, format_id, workflow)
-    profile = load_profile(selected)
+    profile = load_profile(selected, shared_settings.get("profile_revision", 1))
     _check_authority(shared_settings, unit_settings)
     explicit = _merge(shared_settings, unit_settings)
     if "budget" in shared_settings:
         explicit["budget"] = deepcopy(shared_settings["budget"])
     _apply_locks(shared_settings, explicit, explicit)
-    effective = _merge(profile["defaults"], explicit)
+    defaults = profile["defaults"]
+    for settings in (shared_settings, unit_settings, explicit):
+        if "episode_recipe" in settings and (
+            selected != "micro-drama" or profile["revision"] != 2
+            or settings["episode_recipe"] not in ("serial", "none")
+        ):
+            raise ValueError("episode_recipe requires micro-drama revision 2 and serial or none")
+    if explicit.get("episode_recipe") == "serial":
+        defaults = load_profile("micro-drama", 1)["defaults"]
+    effective = _merge(defaults, explicit)
     if (
         "target_duration_s" in explicit["production"]
         and "duration_range_s" not in explicit["production"]

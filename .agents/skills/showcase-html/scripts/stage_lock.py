@@ -15,6 +15,7 @@ import argparse
 import copy
 import datetime
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,7 @@ from selection_service import (
     add_stage_sources,
     commit_targets,
     contained_path,
+    integrity_module,
     read_project_mode,
     record_stage_decision,
     recover_selection,
@@ -93,9 +95,25 @@ def build_review(root: Path, args: argparse.Namespace) -> dict[str, Any]:
     problem = evidence_problem(args.artifact, args.method)
     if problem:
         raise SelectionError(problem)
-    checks = [parse_check(item) for item in args.check]
+    checks: list[dict[str, Any]] = [dict(parse_check(item)) for item in args.check]
+    for channel, seconds, event in args.event:
+        try:
+            timestamp = float(seconds)
+        except ValueError as error:
+            raise SelectionError("--event seconds must be a number") from error
+        if channel not in ("picture", "sound") or not math.isfinite(timestamp) or timestamp < 0:
+            raise SelectionError("--event needs picture or sound and a nonnegative finite time")
+        checks.append({**parse_check(event), "perception": channel, "observed_at_s": timestamp})
+    if not checks:
+        raise SelectionError("Provide at least one --check or --event")
     failing = [check["criterion"] for check in checks if check["status"] not in {"pass", "not_applicable"}]
-    status = "pass" if checks and not failing else "fail"
+    status = "fail" if any(check["status"] == "fail" for check in checks) else (
+        "incomplete" if failing or not any(check["status"] == "pass" for check in checks) else "pass"
+    )
+    if status == "pass":
+        findings = integrity_module().critical_event_findings(root, args.artifact, checks, args.method)
+        if findings:
+            raise SelectionError(findings[0].message)
     review = {
         "schema_version": 1,
         "artifact_path": args.artifact,
@@ -282,7 +300,10 @@ def parser() -> argparse.ArgumentParser:
     review.add_argument("--out", required=True)
     review.add_argument("--method", required=True, help="how it was inspected; video needs playback/temporal, audio needs listening")
     review.add_argument("--coverage", required=True)
-    review.add_argument("--check", action="append", default=[], required=True, help="criterion=pass: evidence")
+    review.add_argument("--check", action="append", default=[], help="criterion=pass: evidence")
+    review.add_argument("--event", action="append", nargs=3, default=[],
+                        metavar=("CHANNEL", "SECONDS", "CHECK"),
+                        help="timecoded picture or sound observation, e.g. --event picture 2.5 'Latch catches=pass: hook closes'")
     review.add_argument("--observation", action="append", default=[], required=True)
     review.add_argument("--limitation", action="append", default=[])
     review.add_argument("--recommendation", required=True)

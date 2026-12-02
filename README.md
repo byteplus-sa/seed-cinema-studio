@@ -64,25 +64,14 @@ re-preparation instead of silently migrating old hashes or approvals.
 | Intent | Owner |
 | --- | --- |
 | Cinematic short, film, episodic show, custom narrative, or unspecified production format | `film-production`; follow the supplied script or treatment |
-| Explicit micro-drama format | `micro-drama`; retain market writers and episode conventions |
+| Explicit micro-drama format | `micro-drama`; choose market and episode structure from the brief |
 | Existing composition edit or render | HyperFrames domain skills and `studio_project.py` |
 
 The project-local HyperFrames entry point applies this routing before its upstream
 workflow table. Narrative work does not need the absent `general-video` workflow.
-Hook/Turn/Cliffhanger, 45-60 s episodes, 9:16 and to-be-continued cards are
-micro-drama defaults only, not requirements for a cinematic short.
+New micro-drama briefs use `profile_revision: 2`. Add `episode_recipe: serial` for the conventional hook, turn, cliffhanger and cards. Existing unversioned productions retain revision 1.
 
-Scene craft and performance have separate owners in both narrative workflows:
-`scene-craft` writes or audits scenes under the selected framework; its five-element
-engine is optional. `acting-direction` supplies the scene's `## Performance plan`
-before `seedance-shot-design`, and `seedance-acting-console` encodes the supplied
-intentions, triggers and responses for Seedance. `seedance-fight-choreography`
-adds readable staged exchanges when fights are in scope, preserving the selected
-style, medium and outcome. `blocking-map` supplies planning geometry, not a
-default video reference. These leaves do not invoke one another or submit media.
-Quiet holds and source-preserving edits retain their approved intent. See the
-[performance contract](.agents/contracts/performance-direction.md) for
-`acting.plan_bound`, `fight.readable_exchange` and actual-take review requirements.
+Write an ordinary shot directly from its action or sustained state and what the viewer should see or hear. For requested coverage or difficult staging, `seedance-shot-design` can plan the shots. Scene, acting and staged-exchange guidance is available when the brief calls for it. See the [performance contract](.agents/contracts/performance-direction.md) for applicable evidence and actual-take review.
 
 Shared choices and compatibility rules live in the
 [production brief contract](.agents/contracts/production-brief.md) and
@@ -246,7 +235,7 @@ Edit skills only under `.agents/skills/`.
 | **microdrama-story-formats** | Offer micro-drama story formats for the requested market and language; preserve custom structures, confirmed scripts and subtitle choices. |
 | **microdrama-localize** | Orchestrates localizing a delivered episode to another language: register-preserving translation, subtitles, route choice (subtitles only, line-scoped re-voice, full regenerate), and approval, reconciliation and QA gates. |
 | **microdrama-subtitles** | Writes per-language SRT/WebVTT sidecars from locked dialogue and measured timing, with CJK and right-to-left safe wrapping, reading-speed and cue-length limits, and episode offsets. |
-| **micro-drama** | Produce source-led vertical micro-drama with optional templates, mode-aware review, native drafts, multilingual subtitles and Studio delivery. |
+| **micro-drama** | Produce source-led micro-drama episodes with optional serial recipes, mode-aware review, native drafts, multilingual subtitles and Studio delivery. |
 | **prompt-review** | Review BytePlus prompts in strict review_mode or for explicit review/required rules; default generation uses minimal inline preflight without full checklists. |
 | **scene-board-sheet** | Derive a scene's storyboard record from its shot plan at L1, L2 (default) or L3, register generated and edited panels, plan panel-only repairs, and build annotated sheets, an animatic and a static review page. |
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
@@ -263,7 +252,7 @@ Edit skills only under `.agents/skills/`.
 | **seedance-prompt-25-dialogue** | Direct spoken dialogue for Seedance in any language: native-language check, register and accent, code-switching, and word-scoped repairs. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **seedance-restyle** | Restyle whole-frame intent while preserving source motion, cuts and fractional timeline; review optional same-place imagery and explicitly authorized, capability-verified probes. |
-| **seedance-shot-design** | Plan per-shot coverage for Seedance scenes: shot count and jobs, size, framing, angle, camera move, lens intent and light per shot, with variety rules and an energy level. |
+| **seedance-shot-design** | Design requested coverage, resolve difficult staging and preserve the scene’s intended action, sound and source locks. |
 | **seedance-virtual-portrait** | Prepares authorized face and voice references for Seedance Advanced Creation Rights, reuses completed onboarding and active assets without repeating verification, binds asset:// references, and resolves Seedance privacy and guardrail flags on real-person inputs through the registered asset route. |
 | **seedream-character-outfit** | Writes Seedream image-to-image prompts that change the outfit on an approved character sheet, with always-worn accessories, a change contract, and identity-drift QA. |
 | **seedream-character-sheet** | Writes structured Seedream prompts for three-panel character sheets and identity references. Produces the canonical character turnarounds that Seedance uses as face anchors. |

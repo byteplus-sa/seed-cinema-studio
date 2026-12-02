@@ -18,7 +18,7 @@ requested_axes: <named axes>
 request_sha256: <canonical request hash>
 required_rule_ids: <IDs supplied by caller>
 reference_evidence: <ordered paths, hashes, roles, and approvals>
-shot_plan: <scene shot plan, or the recorded static_reason / exemption>
+shot_plan: <inline event, observable target and applicable locks, or the selected coverage plan>
 performance_plan: <current source path/hash, beat IDs, intentions, triggers, listener tasks and critical criteria; or applicability reason>
 fight_plan: <participant/prop state and exchange ledger when applicable>
 project_axes: <confirmed camera, lens, lighting, pacing and energy axes with sources, and any scene override>

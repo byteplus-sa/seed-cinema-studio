@@ -52,6 +52,13 @@
       "planning_outputs": ["episode brief", "ordered scene and shot plan", "continuity record"]
     },
     {
+      "id": "micro-drama",
+      "revision": 2,
+      "workflow": "micro-drama",
+      "defaults": {},
+      "planning_outputs": ["episode brief", "scene or shot direction", "continuity record"]
+    },
+    {
       "id": "custom",
       "revision": 1,
       "workflow": "film-production",

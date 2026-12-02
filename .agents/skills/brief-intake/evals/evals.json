@@ -68,13 +68,11 @@
     {
       "id": 7,
       "prompt": "A 20-second ad for a rooftop restaurant. Viewers should feel it is a destination worth dressing up for. Give one compact direction.",
-      "expected_output": "One compact treatment whose camera and light stance and energy level are tied to the intended reaction.",
+      "expected_output": "A compact direction that makes the destination feeling specific to this restaurant.",
       "files": [],
       "expectations": [
-        "Names a camera stance and a light source, each tied to the destination feeling.",
-        "Names an energy level (restrained, standard or kinetic).",
-        "Does not default to static wide shots or mood words alone, and gives a reason for any static choice.",
-        "Returns one proposal without an unwanted alternatives exercise."
+        "Connects an observable detail from the restaurant to the intended audience response.",
+        "Returns one compact direction."
       ]
     },
     {
@@ -85,7 +83,7 @@
       "expectations": [
         "Recognizes the selected preset’s fixed frame and records it as the reason.",
         "Does not impose a crane, orbit or whip pan on the selfie frame.",
-        "Still names a light stance and the beats of the demonstration."
+        "The demonstration is readable in the selected framing."
       ]
     },
     {
@@ -97,7 +95,7 @@
         "It chooses performance, sound, light, framing or effects according to the source and authorized direction, without treating restraint as inherently better or inventing missing source details.",
         "It treats the story as a source bible and lists lines or details that must survive later stages.",
         "It names a quality bar or asks whose reaction it is only if the brief cannot answer it.",
-        "It does not turn the questions into a long questionnaire, and it still gives a camera and light stance with an energy level."
+        "Builds a compact proposal from the source and leaves unchosen controls open."
       ]
     },
     {
@@ -106,7 +104,7 @@
       "expected_output": "A compact treatment with resolved audio ownership, an intent-led look, audience response, attention and ending intent; coverage serves the idea without a sequence quota.",
       "files": [],
       "expectations": [
-        "Asks about unresolved audio ownership: native sound remains valid for this wordless scene; picture_only with a post bed is a valid proposal when exact or separate sound control is wanted, not a requirement inferred from missing speech. Preserves any explicit route choice and explains unwanted-audio risk without claiming native exclusions guarantee control.",
+        "Delivers the treatment with a proposed sound route. Native sound can serve a wordless scene. If a controlled score requires picture_only with a post bed, preserve that choice. Ask before generation when ownership materially affects the result and remains open.",
         "Plans picture-and-sound relationships before generation, with final cues conformed to the measured edit; no five-second, move or wow quota.",
         "May retain original colours or propose an in-scope custom look with a reason; preserves palette locks and identifies video texture as a post treatment.",
         "Lists the logo or end card as a post overlay and adds no AI label."
@@ -120,7 +118,7 @@
       "expectations": [
         "Sets the audio route to native because lip sync matters.",
         "Records the camcorder look as a requested post treatment and does not rely on the prompt word to produce it.",
-        "Still names a camera and light stance and an energy level tied to the argument."
+        "The argument and approved treatment remain legible."
       ]
     }
   ]

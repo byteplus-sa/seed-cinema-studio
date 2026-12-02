@@ -1,33 +1,14 @@
 ---
 name: micro-drama
 description: >-
-  Produce vertical short-form micro-drama episodes end to end for any market:
-  with optional hook, reveal and cliffhanger templates and source-led delivery.
-  Orchestrates a market story writer when one exists (for example
-  filipino-micro-drama) or the market-neutral microdrama-story-formats, then canon sheets, planning-only storyboards,
-  Seedance 2.5 scene clips with native dialogue, dialogue-accuracy QA,
-  assembly, audio-preserving delivery, and an optional full-episode showreel,
-  all in a HyperFrames Studio project. Use for micro-dramas, vertical
-  dramas, ReelShort/DramaBox-style series, TikTok drama episodes, or batches of
-  several independent episodes produced in parallel. Do not use for a single
-  prompt, a non-episodic ad, a music video, or long-form film; use
-  film-production for general multi-scene work.
+  Orchestrate short-form episodic drama from an approved script or premise.
+  Support the requested market, language, pacing and ending, with optional serial
+  recipes, Studio review and delivery. Use for micro-drama episodes and series.
 ---
 
 # Micro-Drama
 
-Produce one or more vertical micro-drama episodes for any market, language and
-genre the user chooses. The 45–60 s, three-scene structure is an optional
-disclosed template, not an artistic gate. Select it under the existing approval
-mode only when it serves the premise. This skill owns
-the episode format and its production sequencing. Market story craft, such as
-tropes, dialogue register and cultural signifiers, belongs to a market writer
-skill. Stage, approval, Studio and submission rules come from `AGENTS.md` and
-the production contracts; this skill does not relax them.
-
-Confirmed scripts and custom episode formats override the creative defaults in
-this skill and its recipes, including hook timing, casting, scene count, ending
-and cards. They do not override approval, rights, review or submission gates.
+Produce episodes for the requested market, language and genre. The brief sets the structure, runtime, aspect, casting, ending and cards. A conventional vertical serial is available by choice. The production contracts govern stages, rights, approval and submission.
 
 Resolve `review_mode` separately from `approval_mode`. Missing is `default`;
 invalid fails. Default uses minimal inline preflight and final-output sanity,
@@ -42,16 +23,9 @@ sanity records for selections and locks, never fabricated listening or approval.
 
 Input: optionally a market card (user-defined, free-form; see
 [market card](references/market-card.md); never assume one), a premise or formula, the episode count, and any
-locked dialogue, cast or approval mode. When a market writer skill
-exists for the audience, obtain a locked episode brief from it first; for any
-other market or language use `microdrama-story-formats`. Otherwise draft the
-brief with the fields in [episode structure](references/episode-structure.md).
-Any language, genre and market is in scope.
+locked dialogue, cast or approval mode. Use an approved script directly. For story development, `microdrama-story-formats` supports any market. A market writer can help with requested local dialogue. [Episode structure](references/episode-structure.md) offers an optional serial recipe.
 
-Output per episode: a project under `projects/<slug>/` with all eight production
-stages closed, a final master (1080×1920 H.264/AAC unless the market card sets another
-aspect), a subtitle sidecar per language in the card (named `<master-stem>.<language-code>.srt`), locks, and an honest defect list. For a batch, also a portfolio page
-and an optional full-episode showreel.
+Deliver the episode master at the project’s selected dimensions with its Studio records, any requested subtitle languages and unresolved defects. A batch may include a portfolio and episode showreel.
 
 For manifest-backed productions, episodes are the selected units of the existing
 project, not new projects or legacy scene folders. Resolve `production.json`
@@ -62,14 +36,8 @@ Candidate validation does not authorize activation or migration.
 
 ## Workflow
 
-1. **Brief.** Lock logline, formula, recurring cast, locations, threshold props,
-   and exact dialogue per
-   scene within the word budget in [episode structure](references/episode-structure.md).
-   Default to at most three recurring characters and one or two locations unless
-   the confirmed episode plan specifies otherwise.
-   Record independent `approval_mode` and `review_mode`, format, the native-dialogue audio route and
-   look intent in `project.md`,
-   run `brief-intake` with a fast proposal, then run `studio_project.py init <project>` (see the
+1. **Brief.** Write new shared micro-drama briefs with `profile_revision: 2`. Select cast, locations, pacing, ending and exact dialogue from the story. Add `episode_recipe: serial` only for the selected conventional serial recipe. An existing unversioned production retains revision 1. Record locked lines and any selected recipe in [episode structure](references/episode-structure.md).
+   Record the approval and review modes, format and selected sound route. Develop unsettled creative choices only as needed. Then run `studio_project.py init <project>` (see the
    [production policy](../../contracts/production-policy.md)) (pre-Studio canvas projects with
    `showcase.json` keep the `showcase-html` canvas).
 2. **Breakdown.** Follow the confirmed episode or market-card scene plan.
@@ -78,10 +46,8 @@ Candidate validation does not authorize activation or migration.
    [performance contract](../../contracts/performance-direction.md).
    Use `scene-craft` for the selected scene framework, without forcing its
    five-element engine. Coordinate `seedance-fight-choreography` for fights.
-   When selected, the template uses Hook (about 15 s), Turn (about 20 s),
-   Cliffhanger (about 15 s). Split scenes into clips as needed for verified model limits and
-   dialogue timing. Each scene gets a shot plan (size, angle, move and light per
-   shot) from `seedance-shot-design` with energy derived from intent. Kinetic
+   Split scenes into clips as needed for verified model limits and
+   dialogue timing. Write an ordinary shot directly from the event, its locks and observable outcome. Use `seedance-shot-design` when specialist coverage is needed. Kinetic
    dialogue is valid when speech and performance remain readable. Keep actor
    energy, camera energy and edit rhythm separate. Walk every beat against the element-identification
    contract.
@@ -103,7 +69,7 @@ Candidate validation does not authorize activation or migration.
    Require `acting.plan_bound` and applicable `fight.readable_exchange` checks.
    Inspect actual registration, listening, response and delivery before
    selecting or promoting takes; a correct transcript alone is insufficient.
-   Write each clip prompt from its shot plan with `seedance-prompt` and the market's
+   Write each clip prompt from the confirmed scene or its selected coverage plan with `seedance-prompt` and the market's
    dialogue partner skill (`seedance-prompt-25-dialogue` for any language; a
    market pack such as `seedance-prompt-25-filipino` adds language depth). Apply
    the prompt, dialogue-timing and QA rules in the
@@ -150,7 +116,7 @@ legacy-only for existing series without a manifest.
   post from deterministic sources.
 - Storyboards are planning artifacts only. Bind approved element references and
   any separately approved blocking map; carry board staging in shot prompt text.
-- When the default hook formula is selected, the hook lands within the first
+- When the timed serial-hook recipe is selected, the hook lands within the first
   3 s and a title card does not consume that window. A confirmed script's
   opening and timing take precedence.
 - In strict, every spoken line is checked word by word against locked dialogue with

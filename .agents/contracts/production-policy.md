@@ -396,7 +396,9 @@ listening and delivery, not only camera fidelity or transcript accuracy.
 Missing a declared critical performance beat blocks the take. Preserve quiet
 holds and source-preserving edits; static assets do not require acting plans.
 
-Narrative, ad, micro-drama, music-video and showcase shots also need a recorded shot plan before prompt authoring: for each shot, duration, size, angle, camera move, lens intent, and a named light source with its key side, produced by `seedance-shot-design` and stored with the scene. A static camera or an unchanging light needs a recorded `static_reason`. Exemptions are recorded, never assumed: a user lock, a setup fixed by the brief, source or selected camera preset, an explicit per-shot camera plan from another skill (a pin plan; a music-video genre lock is vocabulary, not an exemption), a plate for cutdown, a source-preserving edit, an extension continuation, or no video shot at all. A confirmed (`agent_confirmed` or `user_confirmed`) camera, lens, lighting, pacing or energy axis recorded in `directorial_axes` or the `locked` block must reach the shot prompts, or the scene records an override with its reason; `proposed` and `defaulted` axes may be revised freely. A user-confirmed lock is never replaced by the plan.
+For an ordinary shot, record its intended event or sustained state, the supplied locks and the evidence the viewer must see or hear in the existing scene and shot records. The agent can author the prompt directly. Add shot design for requested coverage, difficult staging, continuity problems or a demonstrated failure. Carry confirmed axes and explicit camera, lighting, timing or sound locks. Retain existing detailed plans and authorized scene overrides. The same source, performance, Draft, registration and approval rules apply to both routes.
+
+When the success of a take depends on a specific event, put it in `shot.md` frontmatter before generation. The optional `critical_events` mapping uses each self-contained expected event as the key and `picture` or `sound` as the value. For example, a story may require the latch to catch visibly and its second click to be heard. Give each event its own candidate-review check. Copy the criterion exactly, report the observed result in `evidence`, and for a passing event set `perception` to its channel and `observed_at_s` to its playback timestamp inside the measured picture or sound interval. For audible events, record listening as a separate inspection step, for example `--method "temporal playback, listening"`. Mark a changed ending as failed and unavailable listening as incomplete. A separately approved revision can change the expected ending. The review helper accepts `--event picture 2.5 "Latch catches=pass: hook closes behind keeper"` or an ordinary incomplete check when playback is unavailable. A style score cannot compensate for a failed pivotal event. Historical shots without the mapping retain their existing review format.
 
 Inspect each take against its plan and project-specific artistic criteria at the selected review depth. A lost critical event, response or explicit lock is a hard failure; a missing optional camera move or turn marker is not. Coverage serves audience attention with repeated framing, equal lengths and held shots available. Record less material differences without imposing variety quotas. A native 480p draft is required in both review modes before final-resolution generation. A project whose scene breakdown is already complete plans only new or revised shots, proposes a migration preview for older scenes, and never invents a plan for takes that already exist.
 
@@ -559,12 +561,8 @@ The manifest is authoritative; selection.json is derived and selection.log is an
 
 Run validate_request.py with --project, --request and --capabilities. `--review`
 is optional in default mode, mandatory in strict or with `--required-rule`.
-In strict mode, for a generation-bound narrative, ad, micro-drama, music-video
-or showcase shot with no recorded exemption, pass `shot.plan_bound`,
-`shot.variety` and `shot.axis_carry`; do not add this full check set in default.
-An exempt shot records `not_applicable` with its reason unless the rule was
-explicitly required. A required rule needs a truthful `pass`, never fabricated
-evidence. The command is read-only and never submits a provider task.
+In strict mode, review the intended event, the applicable coverage and any confirmed axes under `shot.plan_bound`, `shot.variety` and `shot.axis_carry`. For an ordinary shot, the direct prompt and its brief supply the evidence. A special plan or exemption is unnecessary. Record genuinely inapplicable checks as such. An explicitly required rule needs a truthful pass. The command is read-only.
+
 Capability evidence uses capability-evidence.schema.json and self-contained
 parameter schemas; external schema URLs are rejected.
 

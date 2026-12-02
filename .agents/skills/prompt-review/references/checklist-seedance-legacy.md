@@ -77,9 +77,7 @@ operation and destination; historical API snapshots are not current evidence.
     shot; no event-count quota or named heading is required.
 
 12a. **Shot plan carried (`shot.plan_bound`, `shot.variety`, `shot.axis_carry`).**
-    The Seedance 2.5 shot-plan items (`shot.plan_bound`, `shot.variety`, `shot.axis_carry` in [the 2.5 checklist](checklist-seedance-25.md#shot-plan-and-structure)) apply to a 2.0 prompt: each shot line carries
-    its size, angle, camera move (or a recorded static reason) and a declared
-    light source with its key side, and coverage serves the approved intent.
+    The Seedance 2.5 shot-plan items (`shot.plan_bound`, `shot.variety`, `shot.axis_carry` in [the 2.5 checklist](checklist-seedance-25.md#shot-plan-and-structure)) apply to a 2.0 prompt. Carry the event, observable target and existing locks. Validate a more detailed plan when the brief selects it.
 
 13. **Per-shot ownership.** Keep applicable bindings unambiguous across cuts;
     repeat a reference only where needed to clarify ownership.

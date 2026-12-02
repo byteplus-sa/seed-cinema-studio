@@ -57,8 +57,7 @@ episode:
   max_recurring_cast: <number>
 ```
 
-Every field may be omitted. `episode` defaults to the format in [episode structure](episode-structure.md) only
-when the user states no preference; any value the user gives overrides it.
+The card is optional. The project sets episode structure and delivery. Use the [serial recipe](episode-structure.md) only when selected or inherited from a revision 1 project.
 
 ## Who reads the card
 

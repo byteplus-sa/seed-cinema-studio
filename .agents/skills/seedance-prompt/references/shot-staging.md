@@ -13,22 +13,7 @@ mode selection and caller responsibilities.
 
 ## Shots or stages
 
-A clip that cuts is staged by **shot**: each shot is one camera setup with its
-own size, angle, move and light. A clip that never cuts is staged by **stage**
-(see [Scene staging](scene-action.md#scene-staging)). A shot or stage may carry
-readable ordered actions, reveals or a sustained state; it is not a single-event
-container. State the camera path or hold for the continuous take.
-
-| Clip | Stage by | The camera fact lives |
-|---|---|---|
-| Several cuts, one scene | Shot | On every shot line |
-| One continuous take | Stage | In the take's camera path, ordered by space and event |
-| A held reaction or a static-by-design format | Single shot | In one stated hold with its reason recorded |
-
-The six-part formula requires only Subject and Action to be valid. A narrative
-shot is not finished at that minimum: its Camera and light source are craft
-requirements, and a missing camera line leaves the model free to pick the
-flattest default.
+Use shot lines for requested cuts and [stages](scene-action.md#scene-staging) when they clarify a continuous take. An ordinary shot can be a sentence naming its subject, ordered actions or sustained state, and what should be visible or audible. Carry supplied camera paths, source locks or lighting decisions wherever they apply.
 
 ## Building a spot from sequences
 
@@ -37,8 +22,7 @@ recipe. A held setup or repeated framing is not evidence of flatness.
 
 - Choose natural clip boundaries from performance, editorial intent and verified
   model limits. Short sequences are optional; no five-second or shot-count quota.
-- Each shot carries its action, lens intent, move or hold and motivated light;
-  depth layers are useful when they serve the composition.
+- Add lens, light, movement or depth when they resolve a specific need.
 - A standout image is optional, not a required substitute for an effective scene.
   Additional generated clips require creative authorization.
 - Density estimates are provisional; preserve requested rhythm within verified
@@ -49,46 +33,9 @@ Presets refine timing and holds; they do not create energy on their own.
 
 ## Per-shot template
 
-State the subjects, shared scene and brief-derived treatment once, then one
-line per shot. Scope look transitions to their intended shots or intervals;
-preserve locked palettes and unchanged looks.
+For a cutting plan, introduce the subjects, selected references and shared scene once. At each cut, describe the next event and carry the approved facts that make it legible. Preserve source direction, prop ownership, wardrobe and agreed timings when relevant. Scope a brief-derived look transition to its specified shots or interval. Preserve a locked palette throughout its approved scope.
 
-```text
-<Subjects with reference bindings and the shared scene, stated once.>
-The visuals feature <brief-derived treatment, with any scoped look transitions>.
-
-Shot 1 (0-3 s): <size>, <angle>; <camera move with subject, start and end>.
-<Subject> <critical action, ordered events or sustained state>. Light: <source, key side
-relative to the lens, quality, colour temperature when it matters>.
-Shot 2 (3-6 s): <size>, <angle>; <camera move>. <Subject> <action>. Light:
-<source, key side, quality>.
-Shot 3 (6-10 s): <size>, <angle>; <static hold, or camera move>. <Subject>
-<action>. Light: <source, key side, quality>.
-
-Audio includes <dialogue, ambience, sound effects or music>.
-```
-
-Rules:
-
-1. Open each shot line with the camera facts, then the action, then the light.
-   Camera moves use the vocabulary in
-   [Camera language](audio-performance-camera.md#camera-language).
-2. Prefer a clear primary camera path; compatible compound paths are valid
-   when requested, ordered and readable. Reject contradictory simultaneous
-   directions, not move count alone. Preserve the planned rhythm without a
-   fixed shot-count ceiling or duration floor.
-3. Name the scene's light sources once, then give each shot a source and a key
-   side. A cut changes which side of a source the camera sees, or a stated event
-   adds a source; it never introduces a source the scene did not declare.
-4. Describe an action once, in the shot where it happens. Do not repeat it in the
-   shared opening.
-5. A cut resets relationships. Restate the invariants that matter in each shot:
-   head count, screen direction, prop ownership and wardrobe. Bind each reference
-   once in the opening and name the subject in the shot lines.
-6. Time ranges are consecutive and non-overlapping and are a time budget, not
-   frame-accurate cut points. Use bare ranges inside the shot line parentheses.
-7. Keep generation parameters (duration, resolution, aspect ratio) out of the
-   prompt.
+A camera move can give its start and endpoint. If a light cue matters, give its source and trigger. Consecutive time ranges can express a requested rhythm; they remain provisional until checked in playback. Keep generation parameters in the request.
 
 ## Carrying a shot plan
 
@@ -117,10 +64,7 @@ confirmed project axis appears in the shot lines or carries a scene override.
 Storyboard grids and blockout images are planning aids; the plan's facts go in
 the prompt text.
 
-When no plan exists and the shot is not static by design, write the plan first
-or return the prompt as a draft with the missing camera and light decisions
-labelled. Do not pad the Camera slot with unrequested competing presets; fill it
-from the plan or the user's request.
+If no shot plan is supplied, write directly from the brief. Add a coverage plan when requested or when the intended event would otherwise be hard to see.
 
 ## Dialogue inside shots
 
@@ -188,11 +132,4 @@ button. Light: street daylight at the door, cooler lobby fill at the end.
 
 ## Checks
 
-Before submitting a cutting clip, confirm:
-
-1. Every shot line carries size, angle, a move or a recorded static hold, and a
-   light fact from a declared source, matching the shot plan.
-2. The shot count and lengths fit requested rhythm and verified request limits; a single shot
-   across a long clip is a recorded one-take or hold choice.
-3. Every spoken line fits inside its shot with the speech budget above.
-4. No shot stacks competing moves.
+Make sure the viewer can follow the event, the supplied cuts and locks survive, and any dialogue fits. Check a selected camera path for incompatible directions.

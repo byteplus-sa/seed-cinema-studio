@@ -12,7 +12,7 @@ rights, cost reporting and durable submission.
 Import `.agents/scripts/production_profiles.py`:
 
 ```python
-def load_profile(format_id: str | None = None) -> dict[str, Any]: ...
+def load_profile(format_id: str | None = None, revision: int = 1) -> dict[str, Any]: ...
 
 def resolve_brief(
     shared: dict[str, Any],
@@ -122,7 +122,7 @@ hide them.
 Equal legacy and modern values are accepted. Conflicting values produce an
 error naming both paths. An episode block alone does not imply micro-drama.
 
-Only explicit micro-drama selection supplies the 45-60 second range, three
+Unversioned or explicit revision 1 micro-drama selection supplies the 45-60 second range, three
 timed scenes, hook/turn/cliffhanger beats, three recurring characters, vertical
 aspect and title/to-be-continued cards. Explicit duration removes the default
 duration range only when no explicit or locked range exists. An explicit or
@@ -201,6 +201,8 @@ remain binding in both modes. Neither mode changes rights or approvals.
 
 Profile defaults contain creative settings only. No profile can waive rights,
 review, non-budget locks or durable submission.
+For each new micro-drama production, author `profile_revision: 2` in the shared project brief before the first Studio initialization. Its default production and delivery settings are empty. The writer may add `episode_recipe: serial` after selection to inherit the compatibility recipe, or `none` to clear an inherited recipe for a unit. Explicit settings and locks retain precedence. Versioning is production-wide. An existing unversioned brief resolves as revision 1, keeping its context and request hashes stable. Deliberately changing a production's revision is a creative context change requiring normal reconciliation.
+
 Micro-drama's compatibility defaults are optional template proposals, not
 artistic acceptance gates. Before creative execution, disclose and settle their
 use against the premise under the existing approval mode. Preserve explicit

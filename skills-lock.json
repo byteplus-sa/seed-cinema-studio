@@ -48,7 +48,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "7d97fc1f8b52859c66e33169ffa6323854a9fa7a417781b3a01b097cdde7ebb6"
+      "computedHash": "d9d4bac5cf717d0d809b31e412ec376d57a6544bad193138c0b68d46fb1ba2c3"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -66,13 +66,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/filipino-micro-drama/SKILL.md",
-      "computedHash": "45e702f0c32bca46c222ee34c867d68f0542385ff8c111a6a94995ad63478bbc"
+      "computedHash": "4bb0ee57e78487f6dc63ed3d1735bd14bacc5730e3af98db96977a7b34f7a294"
     },
     "film-production": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "97f1a5b5c8a7a95e03302f9103abb7db468c0e8be98184211b02f4a084c011a3"
+      "computedHash": "cbb5d41be548f6429eb7369508b16af24a76bae08a4891e23d222d18c51e1194"
     },
     "html-graphic-render": {
       "source": "./local",
@@ -144,7 +144,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/micro-drama/SKILL.md",
-      "computedHash": "2643b3005427b4836aaa28d2130b3c4af1019a7486a5885ee7faa203ed596b06"
+      "computedHash": "7fa4667357acd6c33f6c97283d2368ba4cb79fdba82bbf54c688e2306802ec68"
     },
     "microdrama-localize": {
       "source": "./local",
@@ -156,7 +156,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-story-formats/SKILL.md",
-      "computedHash": "a2c7bd9bd3f05e5cacf4ad3c0bc5d1d9cd921b14dc4a1417cb05ef153231925b"
+      "computedHash": "99cbc39613ae8775d358fc52feb9b754126a5bdd142bcb5b645235edfb4b38da"
     },
     "microdrama-subtitles": {
       "source": "./local",
@@ -168,7 +168,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "b553e0eb101e6ab436225b7e9012ebf5bb72e5a276ca9a1bc2f74644ae4c4039"
+      "computedHash": "88956ca405c75be6406a426d0142db246c90f8aed3baf036ead3827f27f97b8a"
     },
     "seed-audio-prompt": {
       "source": "./local",
@@ -230,13 +230,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-pacing-presets/SKILL.md",
-      "computedHash": "5a995b06418e0c7f4a9696d747d6660a8eb937783019c7004b573adaea6c7b64"
+      "computedHash": "0fbbc94f2461881bfcc9b2eac3cb11a59e6d8711b5d31a2f3365cc913aef56d1"
     },
     "seedance-prompt": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "d5159387576701fe0b1d9d590a4598c290bb76f2802f83d188cf2e8261d3ecf2"
+      "computedHash": "54b1b41d18d76cae9b2c60001d31694a053ca5943f008606ee54defd6b17ac2a"
     },
     "seedance-prompt-25-dialogue": {
       "source": "./local",
@@ -260,7 +260,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-shot-design/SKILL.md",
-      "computedHash": "bd00e137d939b008caf1c7ec10643a37f6470f75e5c1075871ec38bf191db018"
+      "computedHash": "00f91c674b1698a796e2fdf002a10cac9dd64af4078bed9b3270e65f2492efca"
     },
     "seedance-virtual-portrait": {
       "source": "./local",

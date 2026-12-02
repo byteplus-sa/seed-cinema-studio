@@ -96,7 +96,7 @@ fit a framing label.
 
 - Every shot in a scene with two or more characters carries a `framing` value
   and its `featured` subjects. Other scenes may omit it.
-- Framing type is checked by V10 for readable evidence, not a contrast count.
+- Choose framing that shows the intended relationship or event.
   A dirty single, over-the-shoulder and over-the-hip framing record
   `angle: over-the-shoulder` and a point-of-view framing records `angle:
   first-person`; these compatibility labels do not impose angle variety.

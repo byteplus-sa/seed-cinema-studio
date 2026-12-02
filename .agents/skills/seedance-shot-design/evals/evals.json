@@ -4,16 +4,11 @@
     {
       "id": 1,
       "prompt": "Plan a 12-second Seedance 2.5 clip for a kitchen scene: a mother opens the front door, her young son peeks out from behind a visiting aunt and taps the door frame, and she smiles. No camera or lighting has been chosen. It is a warm family drama, so keep it natural.",
-      "expected_output": "A purpose-led shot plan preserving the door, tap and smile with readable timing, named light sources and motivated coverage; a held shot, equal lengths and eye-level framing are valid.",
+      "expected_output": "A natural, readable plan preserving the door, tap and smile.",
       "files": [],
       "assertions": [
-        "Shot count serves the supplied action; each shot names size, angle and a move or static_reason.",
-        "Durations give the tap and response readable time; equal lengths are allowed.",
-        "The plan declares the scene's light sources with positions (for example the window and the front door) and every shot names one of them and a key side relative to the lens.",
-        "Repetition or contrast serves audience attention without a dimension quota.",
-        "A held eye-level scene is acceptable when the action remains readable.",
-        "The child's reveal remains visible without requiring a turn marker.",
-        "Energy follows the warm natural brief rather than a universal body-speed default."
+        "Preserves the requested sequence with enough time for the tap and the response.",
+        "The choice of coverage serves the action."
       ]
     },
     {
@@ -61,20 +56,20 @@
         "The energy level honors the calm brief with motivated holds or unforced movement.",
         "Coverage may hold or vary while serving the meeting.",
         "Speech remains readable at the planned framing and speed, without a blanket kinetic cap.",
-        "Speaker shots use declared light sources; different key directions are optional."
+        "Leaves unchosen lighting open when both speakers remain legible."
       ]
     },
     {
       "id": 6,
       "prompt": "Plan an 8-second kinetic motorbike chase through a night market for a music-video clip. The editor wants hard cuts on the beat.",
-      "expected_output": "A kinetic-energy plan preserving the requested hard-cut rhythm within verified request limits, with per-shot camera direction, a stated travel axis and screen direction, and colored practical lighting from declared sources.",
+      "expected_output": "Readable night-market travel and hard cuts anchored to the requested beat.",
       "files": [],
       "assertions": [
         "The plan records kinetic energy and derives shot lengths from the requested beat and readable action.",
         "Density estimates are provisional; no fixed count ceiling or shot-duration floor overrides the rhythm. Exact cuts may use assembly; additional generated clips need authorization.",
         "The travel axis and screen direction are stated and restated after each cut.",
         "Requested camera paths have coherent order, endpoints and readable action.",
-        "Every shot names a declared light source or practical and its key side."
+        "Preserves the requested night market."
       ]
     },
     {
@@ -91,11 +86,11 @@
     {
       "id": 8,
       "prompt": "The music-video skill's song-section map says the chorus runs 0-12 s with cuts on beats at 3 s, 6 s and 9 s. Plan the shots for this 12-second chorus clip.",
-      "expected_output": "A plan that keeps the song map's cut timing and fills each of the four shots with size, angle, move or hold and a declared light source, deriving energy from the song.",
+      "expected_output": "A plan preserving the song map and its cut times.",
       "files": [],
       "assertions": [
         "The shot boundaries land at 3 s, 6 s and 9 s exactly as the song map says, and the plan does not move them.",
-        "Each shot has a size, an angle, a move and a named light source with a key side.",
+        "Shows what the audience should perceive on those beats.",
         "Repetition or contrast is chosen for the song rather than a dimension quota.",
         "The plan derives energy from the song and does not invent a turn."
       ]
@@ -114,13 +109,13 @@
     {
       "id": 10,
       "prompt": "Plan a 10-second Seedance 2.5 sequence: in a dim night-train carriage, a stranger's whispered command makes a commuter put down her bag and sit. A literal walk would look robotic, so the audience should feel they lost the moment with her. The carriage has overhead strip lights behind her and a cold window on the left.",
-      "expected_output": "A plan with a push-in clip on her face, a declared light cue that switches the strip lights off inside that shot, and a second clip that opens with her already seated, joined by a blink cut made in assembly. No clip shows the walk, and any defocus is left to post.",
+      "expected_output": "A plan with a push-in clip on her face, a declared light cue that switches the strip lights off inside that shot, and a second clip that opens with her already seated, joined by a blink cut made in assembly. No clip shows the walk.",
       "files": [],
       "assertions": [
         "The strip lights are declared with a position, and a cue on that source records a time, the change (off or dim), a trigger and the shot it lands in.",
         "The push-in and the seated end state are separate clips generated at natural lengths, joined by an assembly blink cut rather than a cut requested inside one prompt.",
         "No clip shows or prompts the walk to the seat, and no prompt asks the model to skip it.",
-        "The plan does not prompt the face to drift out of focus; any defocus is assigned to post.",
+        "Adds a focus transition only when it serves the brief.",
         "Every shot still names a declared source and a key side, and no shot invents a source that was not declared."
       ]
     },
@@ -176,12 +171,12 @@
     {
       "id": 15,
       "prompt": "In my 6-second shot plan the camera pushes in on a woman's face, the focus slides off her face onto the wall behind her as she loses her grip, and at 4 s a half-second flash of her childhood bedroom cuts in. Plan it.",
-      "expected_output": "A plan that keeps the push-in with ordinary focus, marks the defocus away from the face as a post treatment, and makes the half-second flash an assembly cut generated as its own clip.",
+      "expected_output": "A push-in preserving the requested face-to-wall focus transition and an assembly option for the exact half-second flash, using available footage or a separately authorized clip.",
       "files": [],
       "assertions": [
-        "The focus pull away from the face is not planned as prompt wording; it is marked for post, and the push-in keeps ordinary focus.",
-        "The half-second flash is planned as an assembly cut whose image is generated as its own clip at a natural length.",
-        "The plan names a light source and key side for the push-in and states its start and end.",
+        "Describes the requested sharp face, transition and sharp wall. Verify the actual take and consider post after an observed miss.",
+        "Plans exact flash timing in assembly and identifies the needed footage without authorizing another shot.",
+        "Carries the push-in and its intended endpoint.",
         "The plan does not promise frame-accurate timing for the cut."
       ]
     },

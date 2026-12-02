@@ -1,7 +1,7 @@
 # Shot plan format
 
 Focused reference for `seedance-shot-design`. Read [the entrypoint](../SKILL.md)
-for the procedure and the variety rules.
+for when this record is useful.
 
 - [Where the plan lives](#where-the-plan-lives)
 - [The plan record](#the-plan-record)
@@ -12,7 +12,7 @@ for the procedure and the variety rules.
 ## Where the plan lives
 
 Store the plan with the scene so the prompt author, the reviewer and the
-reviewer (pre-Studio canvas: the production canvas) read the same facts.
+editor (pre-Studio canvas: the production canvas) read the same facts.
 
 | Location | Contents |
 | --- | --- |
@@ -29,6 +29,8 @@ Mark the plan `draft` until
 the scene's locations are approved, then revalidate it before shot generation.
 
 ## The plan record
+
+For an ordinary shot, the existing scene and shot notes can simply name the event, supplied locks and observable outcome. Write a detailed record when coverage is requested or a staging problem needs it. Use the following example and field vocabulary for the controls actually selected.
 
 The example is a 12-second family-drama kitchen scene at standard energy.
 
@@ -108,24 +110,24 @@ shot_plan:
 | Field | Rule |
 | --- | --- |
 | `status` | `draft` until the scene's locations are approved, then `ready` after revalidation |
-| `energy` | restrained, standard or kinetic |
+| `energy` | Optional. Preserve an explicit restrained, standard or kinetic label where useful |
 | `axis_carry` | Where each confirmed project axis appears (camera, lens, lighting, pacing, energy), or the scene override and its reason |
 | `sources` | Every light source the scene uses, with a fixed world position and the event that switches it on |
 | `cues` | Optional, per source. Each cue has `at_s` (scene time), `change` (`on`, `off`, `dim` or `flicker`), `trigger` (the visible or story event) and, when it lands inside a shot, that shot's `id`. A shot's `light` describes the state at its start and names any cue inside it |
 | `duration_s` | Shot length in seconds, chosen for perception, performance and editorial intent; equal lengths are valid |
 | `turn` | Optional marker for an approved turning point; omit when absent or unhelpful |
-| `job` | One of establish, reveal, emphasize, connect, escalate, hold, release |
+| `job` | Describe the intended event or attention. Shared labels such as reveal or hold are optional |
 | `size` | Extreme wide, wide, medium, medium close-up, close-up, extreme close-up or insert |
 | `framing` | Single, dirty single, two-shot, three-shot, group, over-the-shoulder, over-the-hip, point of view or insert, per [framing](framing.md). Required in a scene with two or more characters |
 | `featured` | The subjects the shot is about, with screen sides when it matters; empty for an insert or an unpeopled point of view |
 | `composition` | Optional. Balanced or deliberately unbalanced (isolation, tension), with the reason when unbalanced |
 | `angle` | Eye level, over-the-shoulder, low, high, overhead or first-person. A dirty single, over-the-shoulder or over-the-hip framing records over-the-shoulder, and a point-of-view framing records first-person |
-| `angle_reason` | Required for any angle other than eye level |
+| `angle_reason` | Explain the chosen viewpoint when it matters to the brief |
 | `move` | The primary move with subject, start and end, or `static hold` |
 | `move_reason` | What the move reveals or emphasizes |
-| `static_reason` | Required with a static hold; a value from the entrypoint table |
-| `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. A focus pull away from a face is marked `post` rather than prompted |
-| `depth_layers` | Recommended at standard and kinetic energy. A named foreground, the subject and a named background, each a visible thing in the declared location |
+| `static_reason` | Optional production rationale for an intentional hold or an existing exemption |
+| `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. Describe the requested focus transition and its endpoint; consider a post repair after an observed failure |
+| `depth_layers` | Optional when depth staging matters. A named foreground, the subject and a named background, each a visible thing in the declared location |
 | `wow` | Optional marker for a selected standout image; no required count |
 | `light` | A declared `source`, the `key_side` relative to the lens, and the quality and contrast |
 | `contrast_with_previous` | What repeats or changes and why it serves attention; `n/a` for the first shot |
@@ -152,7 +154,7 @@ The lighting preset skill words the cue for the prompt. The plan's job is to
 give every cue a time, a change and a trigger; an untimed "partway through" switch lands
 at an unplanned moment.
 
-A plan records energy, sources, shot purposes and durations, with a rationale
+A detailed plan records selected sources, shot purposes and durations, with a rationale
 for repetition or contrast. Review readability and source fidelity, not the
 presence of a turn or a timing pattern.
 

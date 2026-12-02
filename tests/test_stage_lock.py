@@ -82,6 +82,24 @@ class StageLockTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('--replace', result['error'])
 
+    def test_review_cli_records_decisive_events_and_refuses_an_omitted_event(self):
+        folder = self.root / 'scenes/scene-01/shot-010'
+        folder.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(self.root / 'master.mp4', folder / 'take.mp4')
+        (folder / 'shot.md').write_text('---\ncritical_events:\n  Dial stops: picture\n---\n')
+        common = ('review', str(self.root), '--artifact', 'scenes/scene-01/shot-010/take.mp4',
+                  '--out', 'review.json', '--method', 'temporal playback', '--coverage', 'whole take',
+                  '--observation', 'observed', '--recommendation', 'compare')
+        code, result = self.run_cli(*common, '--check', 'Technical=pass: decodes')
+        self.assertEqual(code, 1, result)
+        self.assertFalse((self.root / 'review.json').exists())
+        code, result = self.run_cli(*common, '--event', 'picture', 'oops', 'Dial stops=pass: cue')
+        self.assertEqual(code, 1, result)
+        code, result = self.run_cli(*common, '--event', 'picture', '0.7', 'Dial stops=pass: dial still')
+        self.assertEqual(code, 0, result)
+        check = json.loads((self.root / 'review.json').read_text())['checks'][0]
+        self.assertEqual((check['observed_at_s'], check['perception']), (0.7, 'picture'))
+
     def test_advance_requires_lock_then_moves_to_next_stage(self):
         code, result = self.run_cli('advance', str(self.root), '--stage', 'assembly-review')
         self.assertEqual(code, 1)

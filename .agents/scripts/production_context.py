@@ -357,7 +357,7 @@ def _fingerprint(root: Path, data: dict[str, Any], unit: dict[str, Any]) -> str:
         "format": data["format"],
         "unit_brief_sha256": hashlib.sha256(unit_brief.encode()).hexdigest(),
         "scene_ids": unit["scene_ids"],
-        "profile": _creative_data(load_profile(data["format"]), ("profile",)),
+        "profile": _creative_data(load_profile(data["format"], shared.get("profile_revision", 1)), ("profile",)),
         "effective_settings": _creative_data(effective, ("effective_settings",)),
         "shared_inputs": inputs,
     })
@@ -413,13 +413,14 @@ def _shared_payload(root: Path, data: dict[str, Any]) -> dict[str, Any]:
         {key: shared[key] for key in SHARED_FIELDS if key in shared}, ("shared_inputs",),
     )
     inputs["body_sha256"] = hashlib.sha256(body.encode()).hexdigest()
+    effective = resolve_brief(shared, format_id=data["format"])
     return {
         "context_version": 2,
         "kind": "production",
         "format": data["format"],
-        "profile": _creative_data(load_profile(data["format"]), ("profile",)),
+        "profile": _creative_data(load_profile(data["format"], shared.get("profile_revision", 1)), ("profile",)),
         "effective_settings": _creative_data(
-            resolve_brief(shared, format_id=data["format"]), ("effective_settings",),
+            effective, ("effective_settings",),
         ),
         "shared_inputs": inputs,
     }
