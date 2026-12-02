@@ -109,7 +109,7 @@ Record capacity gaps and require measured trials; alternate cuts remain deferred
    upstream hash. Shared canon uses explicit production scope, not the unit.
    Follow [production versions](../../contracts/production-versions.md).
 7. State the current stage, the next safe objective, required specialist
-   skills, and any unresolved creative, rights or consent decision.
+   skills, and any unresolved creative or production decision.
 
 Read [stage contracts](references/stage-contracts.md) for entry evidence,
 required outputs and exit conditions, and
@@ -136,7 +136,7 @@ between modalities.
 | Source-preserving language versions of delivered work | `production-localize`; retain `microdrama-localize` for explicit micro-drama |
 | Character identity asset | `seedream-character-sheet` |
 | Character sheet cleanup | `seedream-character-sheet-cleanup` |
-| Authorized face or voice asset (`asset://` Virtual Portrait) | `seedance-virtual-portrait` |
+| Portrait reference or managed character asset | `seedance-virtual-portrait` |
 | Location identity asset | `seedream-location-asset` |
 | Prop or product identity asset (acquire an authorized real brand or product first) | `seedream-prop-asset` |
 | Exact static typography, poster, title/end card, UI, product grid, price/CTA treatment, or transparent overlay | `html-graphic-render` |
@@ -192,9 +192,7 @@ paid video submission and again at assembly. In short:
    micro-drama beats are not general narrative requirements.
 4. **Storyboards plan; they are never bound** as Seedance references. Bind
    element references and write staging in the prompt.
-5. **People in video inputs** (extension, video-to-video) need `asset://`
-   Virtual Portrait identities; otherwise use short single passes and a
-   blocking map.
+5. **Video inputs.** Bind the source in an input form supported by the selected extension or editing operation.
 6. **Text-free footage.** Overlays, end cards and any required labels are added
    in post; add a disclosure label only when the user, platform or brief requires one.
 7. **Ungraded assembly** in original colours, preserving source timing and sound.
@@ -270,8 +268,7 @@ production policy. The orchestration-specific rules are:
   Promote only selected drafts.
 - A tie between passing candidates uses stable operation ID and
   variation-index order. Do not promote the least-bad output merely to advance.
-- Rights, real-person likeness or voice consent, external delivery and
-  publishing need their own scope in
+- External delivery and publishing need their own scope in
   either mode. An approval to generate never approves its result.
 - Record estimated and confirmed cost separately.
 

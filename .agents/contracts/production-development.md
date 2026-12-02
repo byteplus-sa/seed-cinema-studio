@@ -2,7 +2,7 @@
 
 This is the Phase 4 development contract from `PLAN_SEED_CINEMA_STUDIO.md`.
 It adds evidence formats, not a second lifecycle. The
-[production policy](production-policy.md) retains approval, rights and
+[production policy](production-policy.md) retains approval and
 generation authority. Nothing here activates unit Studio layouts.
 
 ## Source Fidelity

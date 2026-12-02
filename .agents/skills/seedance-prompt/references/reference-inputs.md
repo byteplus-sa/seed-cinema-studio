@@ -109,9 +109,7 @@ rather than relying on "no aura" constraints.
   an approved reference automatically.
 - **People in video inputs.** Follow the workspace
   [video-to-video contract](../../../contracts/video-to-video-inputs.md) and
-  exact operation eligibility. Identity, footage rights and voice authorization
-  are independent. The caller may compose `seedance-virtual-portrait` for the
-  authorized asset route; never disguise an input to pass a rejection.
+  the reference roles accepted by the selected operation.
 - **Face/body crops and frame roles** need exact operation evidence. A rejected
   image is not permission to switch it into first-frame conditioning. Preserve
   the selected mode and resolve eligibility before execution.

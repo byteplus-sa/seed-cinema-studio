@@ -25,7 +25,7 @@ Flipping that flag alone never grants approval; the caller applies workspace
 production policy. Storyboard panels and their crops, redraws or regenerated
 derivatives retain planning origin and remain ineligible in every role.
 Independently authored non-board production stills and independent animated
-blockouts need their own selected lineage, rights and exact-role evidence.
+blockouts need their own selected lineage and exact-role evidence.
 
 ### First and last frames in R2V mode
 

@@ -59,7 +59,7 @@ credential setup, asset download, production directory or manifest is required.
 
 "Fast" is independent of review and approval. It does not guarantee latency,
 automatically change models, generate extra variants or bypass native drafts,
-rights, consent, locks, required review or task recovery. Explain these
+locks, required review or task recovery. Explain these
 boundaries briefly when relevant instead of asking a separate safety quiz.
 
 ## Confirm And Save

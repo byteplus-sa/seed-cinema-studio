@@ -4,57 +4,12 @@ This contract covers identity references, source footage and audio preservation
 for Seedance video-to-video work: Motion Transfer
 (`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
 (`seedance-restyle`) and the Seedance VFX shot runner (not included in this workspace).
-Template Factory follows the source footage and audio guidance. The asset-library
-instructions apply to ModelArk routes that require registered assets.
+Template Factory follows the source footage and audio guidance.
 
-- [Identity references: Virtual Portrait assets](#identity-references-virtual-portrait-assets)
-- [Source footage](#source-footage)
-- [Audio preservation](#audio-preservation)
-- [Post audio](#post-audio)
-- [Provider rejections](#provider-rejections)
-
-## Identity references: Virtual Portrait assets
-
-When a ModelArk workflow requires a managed character identity, bind the
-invented character as a Seedance Virtual Portrait using
-`asset://<asset_id>`. For an authorized real person on this route, use the
-provider's authorized real-person asset process.
-
-- **What qualifies.** An approved invented character element, either a
-  Seedream sheet view or a user-supplied invented design. A Virtual Portrait
-  must not resemble a real, identifiable person.
-- **One subject per group.** Register with
-  `ark_asset_create(subject="<exact element name>", sources=[...])`. Never mix
-  two characters in one group. A medium-specific design, such as a clay or
-  anime version of a character, is its own subject (`"Mara (claymation)"`).
-- **Sources.** One image per view, never a collage or turnaround strip. The
-  best set is a front-facing close-up plus a full-body view in portrait
-  orientation. Sources are public HTTPS URLs or `media_upload` object keys.
-- **Activation.** Wait for `all_active`, or `ark_asset_get` status `Active`,
-  before binding. Assets work only with endpoints in the same `project_name`.
-- **Order of work.** Seedream rejects `asset://` inputs, so design and approve
-  the sheet first, then register the approved views.
-- **Record.** In the element manifest, store the subject name, `group_id`, each
-  view's `asset_id`, the source file path and SHA-256, the status and the
-  registration time. Approval binds to the source hash. When the approved
-  source changes, register a new asset and invalidate dependent reviews.
-- **Prompt wording.** Refer to each asset by its binding position
-  (`@Image 1`), never by asset ID. A short production label tied to that
-  binding (`Mara: @Image 1 and @Image 2`) may name the character in later
-  lines.
-
-Non-identity references (products, props, locations, style frames) upload
-normally through `media_upload`. Choose views without people. When a garment or
-product exists only on a model, use a flat-lay, mannequin or packshot view, or
-register that model as a Virtual Portrait when the model is an invented
-character.
+Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
 
 ## Source footage
 
-- **Rights.** The user records a rights decision that covers the footage and the
-  people visible in it, with its scope (for example, private test or client
-  delivery). Unknown rights stop the work. Creative approval mode never
-  supplies this decision.
 - **Inspection.** Record duration, frame rate, aspect ratio, resolution, audio
   streams, cut times and SHA-256 before writing a prompt.
 - **Length.** Check the selected model and route's current documented input
@@ -80,17 +35,8 @@ character.
     -c:v libx264 -crf 16 -preset slow -c:a pcm_s24le source/<stem>_trim.mov
   ```
 
-- **Upload and binding.** Upload the authorized footage directly when the
-  selected model and account accept it, including footage that shows people.
-  For a ModelArk route that requires a registered video asset, use the
-  authorized video asset and bind its `asset://` URI. Record the asset ID
-  alongside the selected source hash. Verify support for the selected video
-  itself, since authorization for a separate portrait image does not authorize
-  that video input.
-- **Derivatives.** The original source hash stays the identity of the take: a
-  subject map and the rights decision bind to it. Any authorized trim, mute
-  or audio extract is recorded as a derivative of that hash, with
-  their own SHA-256 and the command that produced them.
+- **Derivatives.** Bind the subject map to the original source hash. Record the source hash,
+  derivative SHA-256 and command for each approved picture or audio change.
 
 ## Audio preservation
 
@@ -144,20 +90,9 @@ ffmpeg -i <generated>.mp4 -i <source>.mp4 -map 0:v:0 -map 1:a:0 \
 - When a person speaks on screen, the mouth follows the source mouth motion.
   Check plosives and open vowels. Report visible drift and offer a scoped
   repair or retake; do not automatically re-voice it.
-- Voice reuse or timbre cloning of a real person needs that person's recorded
-  voice consent, separate from footage rights.
 
 ## Provider rejections
 
-A `PrivacyInformation` or other sensitive-content rejection is evidence to
-diagnose. Report the request ID and the flagged input, and follow the
-moderation rule in the [production policy](production-policy.md).
+Report the provider’s error, affected input and request ID when available. Stop the rejected submission and preserve the input. Do not alter media or switch providers to bypass the decision.
 
-- For a ModelArk route that accepts Virtual Portraits, an invented character
-  flagged as a raw image can be submitted as a registered Virtual Portrait
-  under a new reviewed request.
-- When the flagged input is source footage or shows a real person, stop. Keep
-  the rejected input intact and explain the authorized options for the selected
-  provider. Resubmit a supported input only on the user's explicit decision.
-  For ModelArk real-person assets, see `seedance-virtual-portrait` for the
-  authorization process and records.
+Only when the provider reports that the account lacks access to real-person inputs, ask the user to enable BytePlus Advanced Creation Rights (ACR) on ModelArk, or complete [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) if they used Lumina CLI. For other errors, address the reported cause.

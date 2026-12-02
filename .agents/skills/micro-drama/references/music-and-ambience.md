@@ -49,5 +49,4 @@ Only when the user explicitly requests or approves a separate bed:
   limiter or carve is required (see the audio-video alignment contract).
 - A music identity reused across a series is one asset with one hash; do not
   regenerate it per episode.
-- Music and voices from real people or recognizable songs need rights clearance;
-  generated beds carry no such clearance for a named artist or track.
+- Preserve the selected voice, master recording and any specified music-use limits.

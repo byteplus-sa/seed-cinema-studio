@@ -5,7 +5,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/acting-direction/SKILL.md",
-      "computedHash": "fbd8899b65b8b5769a0a0cfd4401ce12bbd25d4eaa2b5b2869f9b05178638530",
+      "computedHash": "90ca12ff98528d402967c7868320f41a638306a04497710240bb8e139a52895b",
       "sourceNotes": "Local prompt-only adaptation of existing workspace acting analysis and the user-supplied higgsfield-acting-skill.skill, whose entrypoint attributes the shared-direction method to Tigran. No external revision or hash is asserted; no downloaded source library is bundled."
     },
     "story-development": {
@@ -42,13 +42,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/production-localize/SKILL.md",
-      "computedHash": "d9bcfd4571336219e3b0378ae81a9c361a40add6745e5ec1da7e4b1f1a7b3b21"
+      "computedHash": "24080efa2fa16761aeabad2d088038d0e0271a4294d50efa7f8baf1a92414b91"
     },
     "brief-intake": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "d9d4bac5cf717d0d809b31e412ec376d57a6544bad193138c0b68d46fb1ba2c3"
+      "computedHash": "51d77f08f2a734ee45e7f5c7af51011a73d2dd810be7ab95a8a30eecb74c2230"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -66,13 +66,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/filipino-micro-drama/SKILL.md",
-      "computedHash": "4bb0ee57e78487f6dc63ed3d1735bd14bacc5730e3af98db96977a7b34f7a294"
+      "computedHash": "56b3fe8b3aeeb34bdd43fe6145332e991cb7c0b3b84eb1f54da85e2124148835"
     },
     "film-production": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "cbb5d41be548f6429eb7369508b16af24a76bae08a4891e23d222d18c51e1194"
+      "computedHash": "ebd1a6a531e826bd69ae8a35297bb2f5abab6ebe1f2bc0ccd71091b8eba710ae"
     },
     "html-graphic-render": {
       "source": "./local",
@@ -144,19 +144,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/micro-drama/SKILL.md",
-      "computedHash": "7fa4667357acd6c33f6c97283d2368ba4cb79fdba82bbf54c688e2306802ec68"
+      "computedHash": "1330d4d2dd980ae63e45ac87449af428c9878615475cb569680f98e2b384dd75"
     },
     "microdrama-localize": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-localize/SKILL.md",
-      "computedHash": "7cbd5446ed3d876da9d4a8d6e038fc3ef81a01ee71fcd392282a7edd77850ed6"
+      "computedHash": "f03a41302039a6946d38d4e423f7ceda054d1c4c67f068179d8031b26259fcab"
     },
     "microdrama-story-formats": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-story-formats/SKILL.md",
-      "computedHash": "99cbc39613ae8775d358fc52feb9b754126a5bdd142bcb5b645235edfb4b38da"
+      "computedHash": "e9c085af560f6dd01542c37f1099491d717e49294e0270f09d3a8c9ba3eec032"
     },
     "microdrama-subtitles": {
       "source": "./local",
@@ -187,7 +187,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-acting-console/SKILL.md",
-      "computedHash": "e808f20f6535d90f7da5115c877142f5995d47f07e4580cb30f71cece98d433c"
+      "computedHash": "c5b86a8cf90423a305c1250ab5af1929256cb883475d3354c72a9fc165a1bad5"
     },
     "seedance-camera-presets": {
       "source": "./local",
@@ -199,32 +199,32 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-fight-choreography/SKILL.md",
-      "computedHash": "03718307381ed3b0daf7ee10cd21f1d9f80375a3cc9483c6dc6b2541a0cab361",
+      "computedHash": "6d4178c3c599c53697ea6c121a8f0c3947cc649df591224cf8d8268d5bb8cd99",
       "sourceNotes": "Independently authored local prompt-only screen direction informed by the user-supplied higgsfield-fight-scene.skill archive, whose entrypoint identifies v2.4. No external revision, hash or license grant is asserted. Source libraries and real-world combat instruction are excluded; see references/source-notes.md."
     },
     "seedance-lens-presets": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lens-presets/SKILL.md",
-      "computedHash": "dafd36aedaf39598dc8ea3f78d0d3603285ff3c5c177fcbbcaf60529bf61a162"
+      "computedHash": "0f29c396e92d92ca994f28d8e98944ea2efb3d6d670c61f1f607f3b8f6750238"
     },
     "seedance-lighting-presets": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lighting-presets/SKILL.md",
-      "computedHash": "d21249381157f6a337dd9c0a125ac8b4c99fa140480d6ff161c476bc4b3866c6"
+      "computedHash": "5719b1e09b5f017f68f51bc7e9378063784d3107b2a64b813b37348377eb4beb"
     },
     "seedance-motion-recast": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-motion-recast/SKILL.md",
-      "computedHash": "210cc849ba6e0be7844a53ef7913001417b0a12bc28a8e21730338838621931e"
+      "computedHash": "0d1d76597f37519b4095be9945c93ad070cd39d0095c9779dec9ba19f6954567"
     },
     "seedance-object-swap": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-object-swap/SKILL.md",
-      "computedHash": "1abf0f5f583afed4a88c00d39c179b7165a8da235b752a8f36308a29862e5d8b"
+      "computedHash": "cf06b1e0b285fb5f16f619601acc93d4f67f26b0296659283424e54ed60d0597"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -236,7 +236,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "54b1b41d18d76cae9b2c60001d31694a053ca5943f008606ee54defd6b17ac2a"
+      "computedHash": "2e9567796403e4688dd4f01af77d9376923704204e6424673bc42389f546b1d4"
     },
     "seedance-prompt-25-dialogue": {
       "source": "./local",
@@ -254,7 +254,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-restyle/SKILL.md",
-      "computedHash": "9f40255e034949382fcce33d9abaab2deb2beb9e927b5977b70859784b9bccd5"
+      "computedHash": "e7f3bc2364c0999d60ded3e3f06b569cfc3bca4d27af4fddb32af34a8d9ffc49"
     },
     "seedance-shot-design": {
       "source": "./local",
@@ -266,13 +266,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-virtual-portrait/SKILL.md",
-      "computedHash": "663af867660c697e746f22d3efa9da40395fda6e7c1ff271d313f4d3bff8fa6c"
+      "computedHash": "98a50868556b38fd46f1074c6253d1f295b2a7745b8c054ed80ab3074ca730f3"
     },
     "seedream-character-outfit": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-outfit/SKILL.md",
-      "computedHash": "b7f826290e2cb298decda782ae445ada1b15879bdf0a45d07e1131793b4397b9"
+      "computedHash": "64b11b44f8caf535b70e1e50dc297eba4b403ef3974a3feb88bc100177635198"
     },
     "seedream-character-sheet": {
       "source": "./local",
@@ -321,7 +321,7 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/setup/SKILL.md",
       "sourceNotes": "Project-local preference onboarding, not global configuration or production authorization.",
-      "computedHash": "ae09aacc23008922706f6d27217788a1f1ccb3b01c2d962826b074a2fb6ba2ab"
+      "computedHash": "bed54a2aaf0621db463fd9c0dca56cf77f0192e5f6e04869c219abb11b29da80"
     },
     "update": {
       "source": "./local",
@@ -340,19 +340,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "06b984c54c4057db3176eeaeff294da38cf2bfa21641d50ac571fade7e3c2763"
+      "computedHash": "3be0c8e68c12c1256fe64135feaff381ae7a889a74b2281ad33cb0f449c978bc"
     },
     "blocking-map": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/blocking-map/SKILL.md",
-      "computedHash": "fdbe8675ae7aa0fb93dd8e9e3ccbfa4f81f06e3c122cafa60c8b36d80afec72d"
+      "computedHash": "e0e49908a51aed25a7c9147925ac7841d4e1a8a21bc80358d930572c6ec5ce32"
     },
     "scene-craft": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/scene-craft/SKILL.md",
-      "computedHash": "8a0dfa2a3b04ab3083f1f12f9bffd8ffda868e5f9232dce28a334afdeb110d74"
+      "computedHash": "006cb27f1707f6b5e6f46d035b9351713e9622a4218a9a57849fffdd735a9458"
     },
     "scene-board-sheet": {
       "source": "./local",

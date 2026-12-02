@@ -7,7 +7,7 @@ description: >-
   performance, camera path, cuts, lighting and event order. Covers the
   five-part swap contract (identification, object count, Timeline Inheritance,
   residual-original guard, preservation), contact and occlusion windows,
-  Virtual Portrait asset:// references for character swaps, audio preservation
+  selected identity views for character swaps, audio preservation
   with scoped editing capabilities, and swap QA. Use for product placement,
   competitor-to-own SKU swaps, wardrobe changes, single-character replacement
   or location swaps on a kept take. Not for rebuilding the whole cast or world
@@ -44,8 +44,8 @@ that pattern.
 
 | Class | Target reference | Typical scope |
 | --- | --- | --- |
-| Character | Virtual Portrait `asset://` views | One person replaced; others kept |
-| Outfit | Garment packshot, flat-lay or mannequin view | One garment on one person |
+| Character | Selected character views | One person replaced; others kept |
+| Outfit | Garment packshot, flat-lay, mannequin view or supported on-model photo | Transfer only the garment and preserve the source performer's identity |
 | Product | Official or authorized packshot | One product, including grip and labels |
 | Prop or object | Prop sheet view | One object, including its path and contacts |
 | Location | Location sheet or plate | Environment behind kept subjects |
@@ -56,12 +56,9 @@ Input:
 
 - A source clip inspected per the
   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md):
-  duration, frame rate, ratio, audio streams, cuts, SHA-256 and a recorded
-  rights decision.
-- The source soundtrack and any explicitly requested audio change.
-- One approved target element with hashes. A character target is a Virtual
-  Portrait asset; a real brand or labeled product uses the official or
-  authorized asset per
+  duration, frame rate, ratio, audio streams, cuts and SHA-256.
+  Preserve the source soundtrack and any requested audio change in the plan.
+- One approved target element with hashes. Use the selected character view or product reference per
   [element identification](../../contracts/element-identification.md).
 - An optional `subject_map.json` with `status: ready`.
 - Verified audio support for the selected operation.
@@ -75,11 +72,8 @@ parameters, audio intent, and the test-ladder rung.
 1. **State the five-part contract**: identification, object count, Timeline
    Inheritance, residual-original guard and preservation. Read
    [swap contract](references/swap-contract.md).
-2. **Character targets are Virtual Portraits.** Bind character identities only
-   as `asset://` Virtual Portrait assets registered from approved invented
-   designs. A real, identifiable person as
-   the target is out of scope; offer a Virtual Portrait character.
-3. **Preserve audio by default**, per the
+2. **Bind the character view** to the selected image role and keep the source performance.
+3. **Preserve audio unchanged**, per the
    [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#audio-preservation).
    Native sound needs no mute, extraction or mux; scope any audio edit explicitly.
 4. **Reference budget**: 1–5 target images, one view per image, no collage.
@@ -97,8 +91,7 @@ parameters, audio intent, and the test-ladder rung.
 
 For an authorized Seedance 2.5 edit, the caller submits `seedance_create_task` through `ark_job_submit` with the selected exact model. Retrieve the job result with `ark_job_get`, retain every provider task ID, and poll via `gen_task_get(task_ids=[...])`. Reconcile a missing acknowledgement before any new submission.
 
-- `videos`: the selected source as `@Video 1`, first in order; an `asset://` video
-  when the source shows a person (see the
+- `videos`: the source as `@Video 1`, first in order (see the
   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)).
 - `images`: target views as `reference_image`, in binding order.
 - `omni_reference_task_type`: `edit`. Seedance 2.5 does not accept
@@ -122,12 +115,11 @@ take precedence over legacy fixed-duration tolerances in bundled QA examples.
 ## Procedure
 
 1. **Route check.** One element class changes; everything else is kept.
-2. **Source intake.** Inspect and record rights, preserving source picture and
+2. **Source intake.** Inspect and retain the source with its
    audio ([video-to-video inputs](../../contracts/video-to-video-inputs.md)).
 3. **Facts.** Copy descriptors, counts and contact windows from the subject map,
    or inspect the source and record them. Uncertain facts stay open questions.
-4. **Target.** Confirm the approved element and hash. For a character, register
-   or reuse the Virtual Portrait and record its asset IDs.
+4. **Target.** Confirm the approved element and hash.
 5. **Prompt.** Fill the class template in
    [swap templates](references/swap-templates.md).
 6. **Package.** Return bindings, facts, prompt, parameters, audio route and rung
@@ -143,7 +135,7 @@ composition hints; this leaf does not load sibling skills.
 
 The caller owns production authorization, request preflight, hash-bound prompt
 review, the task registry and submission. This leaf never submits, polls or
-deletes tasks. Missing rights, unregistered character assets or open
+deletes tasks. Unselected target views or open
 contact-window questions remain open items in the package.
 
 A provider rejection follows the rejection rule in the
@@ -155,7 +147,7 @@ retry.
 ## Checklist
 
 - [ ] One element class changes; recast and restyle requests routed elsewhere
-- [ ] Source inspected and hashed; rights decision recorded
+- [ ] Source inspected and hashed
 - [ ] Original timeline preserved; adaptations have current evidence, user
       approval and separate derivative records
 - [ ] Source bound as `@Video 1`; verified audio behavior preserves requested intent
@@ -166,7 +158,7 @@ retry.
 - [ ] Residual-original guard phrased positively
 - [ ] Contact and occlusion windows listed with approximate times
 - [ ] Preservation list names faces, accessories, hands, camera and lighting
-- [ ] Character target bound as a Virtual Portrait `asset://` reference
+- [ ] Selected character target bound to the intended image role
 - [ ] Target reference states what to ignore in the image
 - [ ] 1–5 target images, one view each
 - [ ] Any audio edit explicitly scoped; no default post pass

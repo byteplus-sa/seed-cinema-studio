@@ -41,9 +41,7 @@ audio needs no separate preparation, post route or mix evidence.
 
 Voice rules:
 
-- Keeping a real person's recorded voice, or cloning its timbre for a new
-  character, requires that person's recorded voice consent, separate from
-  footage rights. See the
+- Cloning a person's timbre for new speech follows the voice workflow. See the
   [production policy](../../../contracts/production-policy.md).
 - Separate lip-sync audio is opt-in. When the user asks for it, follow the
   [audio-video alignment contract](../../../contracts/audio-video-alignment.md).

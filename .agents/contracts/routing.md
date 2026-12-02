@@ -32,7 +32,7 @@ Use [production brief](production-brief.md) and
 [production profiles](../catalog/production-profiles.json) for shared settings,
 disclosed defaults and legacy compatibility. General production follows confirmed creative
 choices, without imposed Hook/Turn/Cliffhanger beats, duration, aspect or cards.
-Rights, approval, review and registration gates remain universal.
+Generation follows the applicable approval, review and operation registration requirements.
 
 `project.md` is the canonical shared brief; a validated `production.json`
 selects unit briefs and ordered scenes. Without a manifest, retain root Studio
@@ -145,5 +145,4 @@ One or two camera moves is a simplicity heuristic, not a cap on requested or
 delegated choreography; a held camera remains valid. Clarify genuine
 simultaneous contradictions, not mere differences between scoped treatments.
 Source-preserving edits and conform change only authorized `may_change` axes,
-including any palette changes. Delegation supplies no rights, consent,
-generation approval or verified capabilities.
+including any palette changes. Keep generation approval and capability checks separate from creative delegation.

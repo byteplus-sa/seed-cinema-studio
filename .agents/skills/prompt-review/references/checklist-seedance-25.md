@@ -48,7 +48,7 @@ does not create a native draft; confirm the live tool supports `draft: true`.
    preserves exact masters and places critical hits in assembly; a bed is not
    automatically frame-synced. Silence adds no bed and requires verified removal
    if native audio cannot be disabled. Check supported model/mode controls,
-   reference roles, rights and approvals. Missing or conflicting ownership is
+   reference roles and approvals. Missing or conflicting ownership is
    unresolved, not an inferred route. A contradicted route or reliance on prompt
    wording alone to guarantee silence is MAJOR. Require playback and listening
    for unwanted audio, sync and master fidelity, again after promotion. Reject
@@ -116,14 +116,9 @@ does not create a native draft; confirm the live tool supports `draft: true`.
     scoped repair; do not change approved intent or replace an approved asset
     automatically.
 
-15. **People in video and face inputs (`model.supported_mode`).** An extension
-    or video input that shows generated or real people binds them as
-    `asset://` Virtual Portrait assets; a raw clip with people is rejected
-    (CRITICAL). Real-person photos without an authorized asset are CRITICAL.
-    A rejected face/body crop is not permission to switch to a first-frame
-    role. Verify crop eligibility, last-frame prerequisites and mixed frame/
-    reference combinations for the exact operation. Unknown support remains
-    unresolved; preserve rights, independent voice authorization and mode locks.
+15. **People in video and face inputs (`model.supported_mode`).** Use the face or video input form supported by the selected operation. Surface provider denials. A rejected face/body crop or last-frame role is not permission
+    to switch to a full sheet, first frame or new role combination. Verify and
+    authorize any proposed input change without disguising the original input.
 
 ## Shot plan and structure
 

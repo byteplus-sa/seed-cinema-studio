@@ -26,7 +26,7 @@ catalog named in `rule-provenance.json`; record one check per required ID.
 
 ## Severity guide
 
-- **CRITICAL** — generation failure, a provider or rights rejection, identity
+- **CRITICAL** — generation failure, a provider rejection, identity
   drift, or fundamentally broken output. Fix before submission.
 - **MAJOR** — degraded quality, inconsistency, or a violated directing rule.
   Resolve before submission.

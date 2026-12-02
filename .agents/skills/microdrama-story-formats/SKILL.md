@@ -59,9 +59,10 @@ language. For batches, preserve selected season signatures. Vary structure when 
    normal volume rather than shouted or whispered. When dialogue language is
    not natively supported by the video model, flag it for the dialogue partner
    skill rather than writing around it.
-6. **Dress the world.** Everything is fictional: no real brands, no legible
-   signage, no celebrity likeness. Use local signifiers from the market
-   adaptation notes.
+6. **Cast and dress the world.** Write fictional roles and preserve the user's
+   casting of real performers. Use supplied references in supported roles and
+   follow the provider's public-figure policy when applicable. Use fictional
+   brands, unlettered signage and local signifiers from the market adaptation notes.
 7. **Present the brief for approval.** State the selected format, logline and
    ending intention (a cliffhanger question only when applicable). A draft
    becomes locked only through the existing approval process.

@@ -6,7 +6,7 @@ description: >-
   miniature, stylized 3D, pixel art, woodblock, film noir and 20+ more, or a
   custom style reference image) while keeping its performance, subject
   positions, motion, camera path, cuts and timing. Covers the style catalog, the
-  style-only reference role, medium-matched Virtual Portrait identity anchors,
+  style-only reference role, medium-matched identity anchors,
   an environment-image recipe that restyles the background while keeping the
   same place, edit and reference routes, unchanged native audio and scoped
   audio edits, a 480p test ladder, and restyle QA. Use to turn live
@@ -32,21 +32,19 @@ changes.
 | Grade, relight, weather or effects on the original look | a Seedance VFX workflow (not included here) | The photographed medium |
 
 When the style should also change who appears (for example, the restyled
-figures should not depict the source people), map them to Virtual Portrait
-characters: that is a Motion Transfer.
+figures should not depict the source people), map them to selected character references: that is a Motion Transfer.
 
 ## Input and output contract
 
 Input:
 
 - A source clip inspected per the
-  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md),
-  with a recorded rights decision covering the footage and the people in it.
+  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md).
 - The source soundtrack and any explicitly requested audio change.
 - One style: a catalog ID from the [style catalog](references/style-catalog.md),
   or one to three custom style reference images (user-owned or approved
   generated frames, each hashed).
-- Optional identity anchors: Virtual Portrait `asset://` views of recurring
+- Optional identity anchors: selected views of recurring
   characters, designed in the target style.
 - Verified audio support for the selected operation.
 
@@ -68,8 +66,7 @@ audio intent, and the test-ladder rung.
 4. **No studio, artist or franchise names**, and no frames from copyrighted
    productions as style references. Copyright IP enters only as an authorized
    Copyright Library asset.
-5. **Identity anchors are Virtual Portraits** designed in the target medium.
-   Liveness verification is not used. A photoreal sheet under a drawn style
+5. **Use identity anchors designed in the target medium.** A photoreal sheet under a drawn style
    leaks photoreal skin.
 6. **Preserve audio by default**, per the
    [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#audio-preservation).
@@ -106,8 +103,7 @@ change. Record approved derivatives, source spans, hashes and audio consequences
 preserve sound outside the authorized change. Measure returned timing
 rather than relying on a frame-count recipe.
 
-Both routes bind `@Video 1` as an `asset://` video when the source shows a
-person (see the
+Bind the selected source as `@Video 1` (see the
 [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)).
 Bind only selected environment images, style images and identity anchors in
 supported roles after `@Video 1`; omit absent roles and number actual bindings.
@@ -141,16 +137,14 @@ claims. Omit absent image roles and keep the source layout authoritative.
 ## Procedure
 
 1. **Route check.** The request changes the look, not the cast or one element.
-2. **Source intake.** Inspect and record rights, preserving source picture and
-   audio without mandatory derivatives.
+2. **Source intake.** Inspect and retain the source with its audio.
 3. **Content inventory.** List subjects with observable descriptors, key
    props, set layout, cuts, fast-motion windows and on-screen text.
 4. **Style.** Pick a catalog entry or write a custom recipe from the user's
    style images; confirm the cadence note for stop-motion styles.
    Include an environment image only when selected for the current case
    (see Environment image).
-5. **Anchors.** For recurring characters, register or reuse medium-matched
-   Virtual Portraits.
+5. **Anchors.** For recurring characters, select medium-matched views.
 6. **Prompt.** Assemble the route template in
    [restyle grammar](references/restyle-grammar.md).
 7. **Package** for prompt-review and submission by the caller.
@@ -165,7 +159,7 @@ composition hints, and this leaf does not load sibling skills.
 
 The caller owns production authorization, request preflight, hash-bound prompt
 review, the task registry and submission. This leaf never submits, polls or
-deletes tasks. An unverified route, missing rights or an unapproved style
+deletes tasks. An unverified route or an unapproved style
 reference stays an open item. A provider rejection follows the rejection rule
 in the
 [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#provider-rejections).
@@ -174,8 +168,8 @@ in the
 
 - [ ] Request changes the medium and keeps the place; cast or element changes
       routed elsewhere
-- [ ] Source inspected and hashed; rights decision recorded
-- [ ] Source bound as `@Video 1`; verified audio behavior preserves requested intent
+- [ ] Source inspected and hashed
+- [ ] Source bound as `@Video 1`; audio preserved with capability-verified handling
 - [ ] Content inventory covers every subject, key prop, cut and text surface
 - [ ] Background takes the medium; any environment image is justified and
       approved, with source place and geometry preserved
@@ -184,7 +178,7 @@ in the
 - [ ] One style with a medium lock that names people, props, set and effects
 - [ ] Style image role limited to medium, palette, line, texture and light
 - [ ] No studio, artist or franchise names
-- [ ] Identity anchors are medium-matched Virtual Portraits, when used
+- [ ] Identity anchors are medium-matched views, when used
 - [ ] Stop-motion cadence note present when the style steps motion
 - [ ] Source text disposition stated; no new copy requested
 - [ ] Verified route and ladder rung stated; any probe addresses a current need

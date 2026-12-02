@@ -3,7 +3,7 @@
 Read [the entrypoint](../SKILL.md). Use this reference from canon through
 delivery. These are working practices, not provider guarantees. Confirmed
 casting, medium, scene structure and timing override creative defaults here;
-approval, rights, review and submission gates remain unchanged.
+approval, review and submission gates remain unchanged.
 
 `review_mode: default` (also when absent) uses minimal inline preflight and
 final-output sanity, not the full QA gates below. Strict retains those gates.

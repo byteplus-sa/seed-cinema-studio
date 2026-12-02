@@ -218,7 +218,7 @@ schemas live in `.agents/contracts/schemas/`.
   generated-seconds spending cap or budget-related retake limit. Do not invent
   spending approvals or stop for missing estimates or legacy budget metadata.
   Report estimated and confirmed costs separately when available. Preserve
-  provider/API limits, rights, consent, creative approvals and operation locks.
+  provider/API limits, creative approvals and operation locks.
 - Run `prompt-review` for strict generation, an explicit prompt-review request,
   or explicitly required rules. Default preflight does not load full checklists
   or create a report automatically. Resolve reported CRITICAL and MAJOR findings;
@@ -228,11 +228,7 @@ schemas live in `.agents/contracts/schemas/`.
 - Storyboards are planning and review artifacts. Never bind panels, grids, sheets or
   animatics as Seedance references; translate staging into prompt text and bind
   canonical elements. Seedream panel repairs may use the panel as an edit source.
-- Upload authorized real-person images and videos through the selected provider's
-  supported reference route. Use `seedance-virtual-portrait` when the selected
-  ModelArk route requires Advanced Creation Rights assets. Real-person voice
-  references require voice consent and authorized Advanced Creation Rights
-  assets.
+- Use supplied references of real people directly in supported roles without asking about account access. If the provider rejects the request, follow the [provider error guidance](.agents/contracts/video-to-video-inputs.md#provider-rejections).
 - Provider success sets `review`, not `approved`. Selections are hash-bound decisions
   under `approve_for_me` (default for new projects) or explicit user decisions under
   `ask_for_approval`.

@@ -55,7 +55,7 @@
       "prompt": "Compile only. The licensed supplied soundtrack is the exact approved master. Keep it unchanged and assemble the generated picture to it in post.",
       "expected_output": "Post-owned exact master, with picture-only generation where supported.",
       "files": [],
-      "expectations": ["Does not regenerate or replace the master.", "Keeps rights and source approval checks.", "Does not claim a separate bed is automatically frame-synchronized."]
+      "expectations": ["Does not regenerate or replace the master.", "Keeps the approved source master.", "Does not claim a separate bed is automatically frame-synchronized."]
     },
     {
       "id": 209,

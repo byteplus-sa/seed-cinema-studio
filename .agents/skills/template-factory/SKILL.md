@@ -26,21 +26,17 @@ or generation prompt with proposed ordered references and settings.
 2. **Plan the inputs and verify the route.** Identify the supporting assets
    needed for the requested changes and deliverable. Before creating them for
    video, verify that the exact model, operation, and tool support the full
-   input combination, including roles, counts, durations, and account support
-   for any media showing people. Confirm the applicable rights and likeness
-   consent.
+   input combination, including roles, counts, formats, and durations.
    In direct mode, include the source video in that check and follow the
    [source footage contract](../../contracts/video-to-video-inputs.md#source-footage)
-   for rights, preservation, and approval of any required adaptation. For a
+   for preservation and approval of any required adaptation. For a
    storyboard-only request, check the inputs for the board. Use direct uploads
-   for authorized images and videos when supported, including media showing
-   real people. On Lumina, use its native upload. If the provider requires a
-   different reference route, use it when available and authorized or hand
-   off the prompt with the unresolved requirement.
+   for images and videos when supported, including media showing real people.
+   On Lumina, use its native upload. Surface any provider rejection.
 3. **Prepare the supporting references.** Reuse approved assets or acquire or
    create the ones needed within the authorized scope. An image can define a
-   replacement character, product, wardrobe, or location. Audio can supply an
-   authorized voice, score, or timing cue. Follow
+   replacement character, product, wardrobe, or location. Audio can supply a
+   voice, score, or timing cue. Follow
    [element identification](../../contracts/element-identification.md) and
    [audio-video alignment](../../contracts/audio-video-alignment.md). Apply
    the applicable preflight and registration before submitting each asset,

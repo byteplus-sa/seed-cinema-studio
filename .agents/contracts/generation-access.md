@@ -64,7 +64,7 @@ No Studio initialization, production manifests, task registration, asset
 generation, production locks or render pipeline is required for prompt delivery.
 Keep brief, shot and performance direction inline when needed. Save prompt drafts only when requested.
 Do not invent task IDs, approvals, review evidence or generated outputs.
-Prompt drafting still preserves rights, consent, exact dialogue and claims.
+Preserve exact dialogue, claims and user-specified use limits in the prompt.
 Explicitly requested repository maintenance, analysis, local editing/rendering
 of existing assets and platform administration remain in scope without MCP;
 they do not authorize new generation or an automatic generation fallback.
@@ -72,9 +72,12 @@ they do not authorize new generation or an automatic generation fallback.
 ## Standalone Lumina
 
 Use Lumina for an explicitly requested standalone Template Factory generation
-when the selected model and account support the inputs. Follow the saved
-execution mode, generation authorization, and Lumina's upload and submission
-workflow. Save the prompt, ordered references, settings, task ID, and result.
+when the selected model and operation support the input roles, formats and
+combination. Follow the saved execution mode and generation authorization.
+For generation, upload supplied human references through Lumina's normal flow.
+Use the [provider error guidance](video-to-video-inputs.md#provider-rejections)
+if Lumina rejects an input. Save the prompt, ordered references, settings, task
+ID, and result.
 Use the table above for registered Studio production and the recovery rules
 below for interrupted submissions.
 
@@ -82,7 +85,7 @@ below for interrupted submissions.
 
 Authorized Studio production retains the [production policy](production-policy.md):
 registration before submission, immutable prompts, current reference hashes,
-capability checks, native draft-first video, required review, rights/consent,
+capability checks, native draft-first video, required review,
 creative selections, local persistence and duplicate-submission protection.
 
 After possible submission, connection loss is recovery, not a new generation:
