@@ -179,9 +179,9 @@ V1. **Audio preservation (`v2v.audio_preservation`).** Keep audio unchanged
 
 V2. **Reference roles (`v2v.virtual_portrait_identity` for library assets).**
     Use the direct image or video input accepted by the operation for the
-    selected subject, including real people. Apply the library-asset rule only
-    for an explicitly selected library asset. Verify its usable status and
-    project, and record its source hash and ordered reference role.
+    selected subject, including real people. When the user selects a managed
+    asset or the exact operation requires that input form, verify the asset's
+    usable status and project, and record its source hash and ordered role.
 
 V3. **Provider response.** Stop and report a rejected request. Preserve its
     input and request ID. Never modify or re-route the input to bypass the block.

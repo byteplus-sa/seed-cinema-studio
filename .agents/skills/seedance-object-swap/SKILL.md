@@ -45,7 +45,7 @@ that pattern.
 | Class | Target reference | Typical scope |
 | --- | --- | --- |
 | Character | Selected character views | One person replaced; others kept |
-| Outfit | Garment packshot, flat-lay or mannequin view | One garment on one person |
+| Outfit | Garment packshot, flat-lay, mannequin view or supported on-model photo | Transfer only the garment and preserve the source performer's identity |
 | Product | Official or authorized packshot | One product, including grip and labels |
 | Prop or object | Prop sheet view | One object, including its path and contacts |
 | Location | Location sheet or plate | Environment behind kept subjects |

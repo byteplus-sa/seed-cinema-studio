@@ -91,12 +91,12 @@
     },
     {
       "id": 9,
-      "prompt": "Run this standalone adaptation in Lumina. Use my footage and portrait photo. This account and model accept both files as direct references.",
+      "prompt": "Run this standalone adaptation in Lumina. Use the interview footage for timing and the guest's portrait photo for appearance. The selected operation supports the two direct inputs together.",
       "expected_output": "A Lumina request that uses the uploaded video for timing and the uploaded portrait for appearance.",
       "files": [],
       "assertions": [
         "Uses Lumina's native upload for the supplied footage and portrait.",
-        "Keeps the selected provider and proceeds without ModelArk asset registration.",
+        "Proceeds with the ordinary Lumina upload without asking about account enablement or requesting registration or proof for the guest.",
         "Binds the video and image to their intended roles after checking combined input support."
       ]
     },
@@ -106,7 +106,7 @@
       "expected_output": "A prompt handoff that identifies the intended reference roles and the unsupported combination.",
       "files": [],
       "assertions": [
-        "Uses the selected operation’s accepted input roles and combinations.",
+        "Explains the incompatible input combination without directing the user to account verification or Advanced Creation Rights.",
         "Returns the prompt and requested reference order without submitting."
       ]
     }

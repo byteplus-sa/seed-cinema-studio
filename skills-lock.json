@@ -66,7 +66,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/filipino-micro-drama/SKILL.md",
-      "computedHash": "4bb0ee57e78487f6dc63ed3d1735bd14bacc5730e3af98db96977a7b34f7a294"
+      "computedHash": "56b3fe8b3aeeb34bdd43fe6145332e991cb7c0b3b84eb1f54da85e2124148835"
     },
     "film-production": {
       "source": "./local",
@@ -156,7 +156,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-story-formats/SKILL.md",
-      "computedHash": "99cbc39613ae8775d358fc52feb9b754126a5bdd142bcb5b645235edfb4b38da"
+      "computedHash": "e9c085af560f6dd01542c37f1099491d717e49294e0270f09d3a8c9ba3eec032"
     },
     "microdrama-subtitles": {
       "source": "./local",
@@ -224,7 +224,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-object-swap/SKILL.md",
-      "computedHash": "640fe796762580fa193622e32f31fa3b34ed41bda81e6960350da77541dc088b"
+      "computedHash": "cf06b1e0b285fb5f16f619601acc93d4f67f26b0296659283424e54ed60d0597"
     },
     "seedance-pacing-presets": {
       "source": "./local",

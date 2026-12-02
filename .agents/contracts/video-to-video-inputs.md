@@ -6,7 +6,7 @@ for Seedance video-to-video work: Motion Transfer
 (`seedance-restyle`) and the Seedance VFX shot runner (not included in this workspace).
 Template Factory follows the source footage and audio guidance.
 
-Use direct image and video references, including real people, in the input form supported by the selected operation. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
+Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.
 
 ## Source footage
 
@@ -93,4 +93,6 @@ ffmpeg -i <generated>.mp4 -i <source>.mp4 -map 0:v:0 -map 1:a:0 \
 
 ## Provider rejections
 
-Stop the affected request, preserve its input, and report the provider’s error and request ID. Follow the moderation rule in the [production policy](production-policy.md).
+Report the provider’s error, affected input and request ID when available. Stop the rejected submission and preserve the input. Do not alter media or switch providers to bypass the decision.
+
+Only when the provider reports that the account lacks access to real-person inputs, ask the user to enable BytePlus Advanced Creation Rights (ACR) on ModelArk, or complete [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) if they used Lumina CLI. For other errors, address the reported cause.

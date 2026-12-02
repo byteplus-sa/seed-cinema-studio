@@ -36,7 +36,7 @@ staircase, one window layout per location; do not change it between episodes.
 - Dialogue lines that must be paid off later.
 
 ## Limits
-Fictional cast, no real brands or legible signage, non-injurious conflict.
+Fictional characters may be played by real performers selected in the brief. No real brands or legible signage, non-injurious conflict.
 ```
 
 ## Rules

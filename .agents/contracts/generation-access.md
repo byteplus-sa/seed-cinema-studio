@@ -72,9 +72,12 @@ they do not authorize new generation or an automatic generation fallback.
 ## Standalone Lumina
 
 Use Lumina for an explicitly requested standalone Template Factory generation
-when the selected model and account support the inputs. Follow the saved
-execution mode, generation authorization, and Lumina's upload and submission
-workflow. Save the prompt, ordered references, settings, task ID, and result.
+when the selected model and operation support the input roles, formats and
+combination. Follow the saved execution mode and generation authorization.
+For generation, upload supplied human references through Lumina's normal flow.
+Use the [provider error guidance](video-to-video-inputs.md#provider-rejections)
+if Lumina rejects an input. Save the prompt, ordered references, settings, task
+ID, and result.
 Use the table above for registered Studio production and the recovery rules
 below for interrupted submissions.
 

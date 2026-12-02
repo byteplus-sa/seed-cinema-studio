@@ -37,10 +37,10 @@ translations merely because dialogue contains Tagalog. Preserve recurring format
    Tagalog words. Do not assign content to English or feeling to Tagalog by
    default. Keep lines speakable in the chosen register; use listening evidence
    to diagnose delivery problems, not language density or ASR difficulty alone.
-5. **Cast the characters.** Carry confirmed identities and choose observable distinctions that serve their roles, including shared resemblance when called for.
+5. **Cast the characters.** Write fictional roles and carry any real performers the user casts in them. Use supplied references in supported roles and follow the provider's public-figure policy when applicable. Choose observable distinctions that serve the story, including shared resemblance when called for.
 6. **Dress the world.** Use [visual signifiers](references/visual-signifiers.md)
-   for settings, props, wardrobe and look. Everything is fictional: no real
-   brands, plain unlettered surfaces instead of signage, no celebrity likeness.
+   for settings, props, wardrobe and look. Use fictional brands and plain
+   unlettered surfaces.
 7. **Lock the brief.** Use [the episode brief template](references/episode-brief.md)
    and state the logline, intended ending and any selected season signature. Dialogue becomes locked through the production’s approval mode.
 

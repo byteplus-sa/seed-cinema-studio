@@ -228,7 +228,7 @@ schemas live in `.agents/contracts/schemas/`.
 - Storyboards are planning and review artifacts. Never bind panels, grids, sheets or
   animatics as Seedance references; translate staging into prompt text and bind
   canonical elements. Seedream panel repairs may use the panel as an edit source.
-- Users can generate with real people through BytePlus Advanced Creation Rights or [Lumina KYC](https://docs.byteplus.com/en/docs/seedream/lumina-kyc-verification) where enabled for their account.
+- Use supplied references of real people directly in supported roles without asking about account access. If the provider rejects the request, follow the [provider error guidance](.agents/contracts/video-to-video-inputs.md#provider-rejections).
 - Provider success sets `review`, not `approved`. Selections are hash-bound decisions
   under `approve_for_me` (default for new projects) or explicit user decisions under
   `ask_for_approval`.

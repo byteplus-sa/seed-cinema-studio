@@ -29,7 +29,7 @@ S3 Cliffhanger (<N> s): <action>; hold on <character>'s face.
 - <Speaker>: {<exact line>}
 
 Subtitles: "<source phrase>" = "<translation>"; ...
-Limits: fictional cast, no real brands or legible signage, non-injurious conflict.
+Limits: fictional characters may be played by real performers selected in the brief. No real brands or legible signage, non-injurious conflict.
 ```
 
 ## Worked example

@@ -76,5 +76,5 @@ A market writer skill or the author supplies:
    `{braces}` with speaker, the spoken word count, any supplied turn or proof beat, and
    the final visible state.
 7. Subtitle translations for any non-English words.
-8. Content limits: fictional characters only, no real brands, plain unlettered
-   surfaces instead of signage, non-injurious conflict.
+8. Write fictional characters and retain any real performers cast in those roles.
+   Use fictional brands, plain unlettered surfaces and non-injurious conflict.
