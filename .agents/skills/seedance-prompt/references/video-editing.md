@@ -27,8 +27,8 @@ The caller applies the workspace
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md):
 bind the supplied footage in the supported source role and preserve its soundtrack.
 Only create a muted derivative for a specifically requested or approved audio change.
-Narrower edit families retain `seedance-object-swap`, `seedance-motion-recast`
-and `seedance-restyle`; the caller owns composition and execution.
+Specialized source transformations use the object-swap, motion-recast and
+restyle modes of `seed-genjutsu`; the caller owns composition and execution.
 
 ### General editing pattern
 

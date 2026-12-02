@@ -1,6 +1,6 @@
 # Multi-Subject Mapping
 
-Focused reference for `seedance-motion-recast`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (motion-recast mode). Read [the mode guide](motion-recast.md) and [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
 - [Source analysis](#source-analysis)
@@ -85,7 +85,8 @@ Notes:
 
 - Removing a subject whose motion drives contact (a partner lift, a handoff)
   leaves the other subject's motion unexplained. Prefer mapping or background
-  extra, or trim the clip.
+  extra. A timing adaptation requires current requirement evidence and specific
+  user approval; never trim the clip as an automatic repair.
 - A background extra has no reference image and no identity continuity across
   shots. If the same extra recurs or matters to the story, map them instead.
 - Branded, recurring or story-critical objects need a locked reference; generic
@@ -117,15 +118,17 @@ Rules:
 
 ## Reference budget
 
-Count before writing:
+Count before writing. Historical planning ranges are not provider limits or
+account-access evidence. Verify current reference roles, counts and source
+constraints for the exact model, operation and transport before packaging
+parameters; preserve the full measured fractional source timeline.
 
-| Item | Recommended | Hard limit |
-| --- | --- | --- |
-| Distinct mapped subjects (R2V) | 1–8 | 30 images total |
-| Reference images per subject | 1–3 views (front, profile, back when needed) | — |
-| Reference images in edit mode (plan B) | 1–5 | 30 images total |
-| Source video | under 20 s for edit mode; 4–30 s for R2V | 10 videos, combined 30 s |
-| Total materials | — | 50 |
+| Item | Historical planning range |
+| --- | --- |
+| Distinct mapped subjects (R2V) | 1-8 |
+| Reference images per subject | 1-3 selected views, when needed |
+| Reference images in edit mode (plan B) | 1-5 |
+| Source video and total materials | Current verified operation limits only |
 
 Background extras, removed subjects and generic objects add no images. The
 location usually takes one image.
@@ -144,15 +147,17 @@ range or silently drop subjects.
 
 ## More than eight subjects
 
-When more than eight subjects must keep individual identities:
+When more than eight subjects must keep individual identities, propose options,
+not automatic derivatives or generation:
 
-1. **Split by time.** Cut the source at its own hard cuts, or at a moment where
-   the featured group changes. Each piece maps only the subjects visible in it.
-2. **Split by priority.** Keep the featured subjects mapped and move the rest to
-   background extras.
-3. **Assemble.** Generate each piece at its natural duration with the same
-   location and style references, then assemble. Check the seams for identity,
-   wardrobe and lighting continuity.
+1. **Split by time.** Propose spans at source cuts or changes in the featured
+   group, with separate mappings and unchanged source masters. Timing
+   adaptations need current requirement evidence and specific user approval.
+2. **Split by priority.** Propose which subjects could become background
+   extras; do not change an approved disposition without authorization.
+3. **Assemble.** The caller owns any authorized generation and assembly.
+   Preserve each approved fractional span and its audio tails, record hashes
+   and inspect seams for identity, wardrobe, timing and lighting continuity.
 
 Never fold several subjects into one collage image to save slots.
 

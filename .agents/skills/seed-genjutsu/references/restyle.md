@@ -1,22 +1,7 @@
----
-name: seedance-restyle
-description: >-
-  Write Seedance 2.5 Restyle prompts that redraw an entire existing clip in a
-  new visual style (2D cel anime, watercolor, claymation, needle felt, toy
-  miniature, stylized 3D, pixel art, woodblock, film noir and 20+ more, or a
-  custom style reference image) while keeping its performance, subject
-  positions, motion, camera path, cuts and timing. Covers the style catalog, the
-  style-only reference role, medium-matched identity anchors,
-  an environment-image recipe that restyles the background while keeping the
-  same place, edit and reference routes, unchanged native audio and scoped
-  audio edits, a 480p test ladder, and restyle QA. Use to turn live
-  action into animation, change the medium of an animated clip, or match a
-  house style. Not for replacing the cast or world (seedance-motion-recast),
-  swapping one element (seedance-object-swap), grading or relighting the
-  original look (not covered here), or task submission.
----
-
 # Seedance Restyle
+
+Apply the [shared contract](../SKILL.md#shared-contract) before this mode's
+recipes. Return a prompt package; production execution belongs to the caller.
 
 Restyle redraws every frame in a new medium. The same people do the same things
 in the same place with the same camera; only the way the world is rendered
@@ -24,12 +9,12 @@ changes.
 
 ## Boundary
 
-| Need | Skill | What survives from the source |
+| Need | Mode or caller route | What survives from the source |
 | --- | --- | --- |
-| Same shot in a new visual medium | this skill | Content, layout, identity cues, motion, camera, cuts, timing |
-| New cast or world doing the same performance | `seedance-motion-recast` | Motion, camera and timing only |
-| One element replaced | `seedance-object-swap` | Every pixel outside the element |
-| Grade, relight, weather or effects on the original look | a Seedance VFX workflow (not included here) | The photographed medium |
+| Same shot in a new visual medium | this mode | Content, layout, identity cues, motion, camera, cuts, timing |
+| New cast or world doing the same performance | [Motion recast mode](motion-recast.md) | Motion, camera and timing only |
+| One element replaced | [Object swap mode](object-swap.md) | Every pixel outside the element |
+| Grade, relight, weather or effects on the original look | `seedance-prompt` general editing | The photographed medium |
 
 When the style should also change who appears (for example, the restyled
 figures should not depict the source people), map them to selected character references: that is a Motion Transfer.
@@ -39,9 +24,9 @@ figures should not depict the source people), map them to selected character ref
 Input:
 
 - A source clip inspected per the
-  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md).
+  [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 - The source soundtrack and any explicitly requested audio change.
-- One style: a catalog ID from the [style catalog](references/style-catalog.md),
+- One style: a catalog ID from the [style catalog](style-catalog.md),
   or one to three custom style reference images (user-owned or approved
   generated frames, each hashed).
 - Optional identity anchors: selected views of recurring
@@ -58,7 +43,7 @@ audio intent, and the test-ladder rung.
    screen positions, actions, props, the furniture they use and identity cues
    (hair shape, wardrobe colours, silhouettes). The background keeps its place
    and geometry while taking the requested medium. Read
-   [restyle grammar](references/restyle-grammar.md).
+   [restyle grammar](restyle-grammar.md).
 2. **One style per take, applied to everything.** People, props, set, sky and
    effects share one medium lock. Blends happen only on request.
 3. **A style reference supplies style only**: medium, palette, line, texture
@@ -69,7 +54,7 @@ audio intent, and the test-ladder rung.
 5. **Use identity anchors designed in the target medium.** A photoreal sheet under a drawn style
    leaks photoreal skin.
 6. **Preserve audio by default**, per the
-   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#audio-preservation).
+   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md#audio-preservation).
    Native sound needs no mute, extraction or mux; scope any audio edit explicitly.
 7. **No baked text.** Source signage becomes abstract shapes in the style;
    captions and copy are added in post.
@@ -104,7 +89,7 @@ preserve sound outside the authorized change. Measure returned timing
 rather than relying on a frame-count recipe.
 
 Bind the selected source as `@Video 1` (see the
-[video-to-video inputs contract](../../contracts/video-to-video-inputs.md)).
+[video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
 Bind only selected environment images, style images and identity anchors in
 supported roles after `@Video 1`; omit absent roles and number actual bindings.
 Resolve the live tool schema, reference budget, model ID and supported
@@ -146,14 +131,13 @@ claims. Omit absent image roles and keep the source layout authoritative.
    (see Environment image).
 5. **Anchors.** For recurring characters, select medium-matched views.
 6. **Prompt.** Assemble the route template in
-   [restyle grammar](references/restyle-grammar.md).
+   [restyle grammar](restyle-grammar.md).
 7. **Package** for prompt-review and submission by the caller.
-8. **QA and audio.** Run [restyle QA](references/restyle-qa.md) on the actual
+8. **QA and audio.** Run [restyle QA](restyle-qa.md) on the actual
    output. Native audio is sufficient unchanged.
 
-Look presets in
-`seedance-motion-recast` share vocabulary with this catalog; they are
-composition hints, and this leaf does not load sibling skills.
+The local [style presets](style-presets.md) share vocabulary with this catalog.
+Use them only when relevant to the requested look; no sibling skill is required.
 
 ## Submission boundary and failure behavior
 
@@ -162,7 +146,7 @@ review, the task registry and submission. This leaf never submits, polls or
 deletes tasks. An unverified route or an unapproved style
 reference stays an open item. A provider rejection follows the rejection rule
 in the
-[video-to-video inputs contract](../../contracts/video-to-video-inputs.md#provider-rejections).
+[video-to-video inputs contract](../../../contracts/video-to-video-inputs.md#provider-rejections).
 
 ## Checklist
 

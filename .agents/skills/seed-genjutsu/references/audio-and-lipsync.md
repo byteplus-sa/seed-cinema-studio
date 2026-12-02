@@ -1,6 +1,6 @@
 # Audio and Lip-Sync
 
-Focused reference for `seedance-motion-recast`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (motion-recast mode). Read [the mode guide](motion-recast.md) and [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
 - [Audio preservation](#audio-preservation)

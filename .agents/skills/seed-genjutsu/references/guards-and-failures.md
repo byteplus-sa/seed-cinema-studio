@@ -1,12 +1,17 @@
 # Guards and Failures
 
-Focused reference for `seedance-motion-recast`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (motion-recast mode). Read [the mode guide](motion-recast.md) and [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
 Add a guard only for a risk present in this source. Each failure below has a
 prompt guard, a QA check and a repair. Guards are written as observable end
 states; necessary exclusions name the exact source item that must not carry
 over.
+
+Repairs are proposals within the caller's authorized scope, not execution.
+Timing adaptations require current requirement evidence and specific user approval.
+New references, route changes, extra generation and post passes need their own
+authorization; preserve source masters, fractional timing and native audio.
 
 - [QA baseline](#qa-baseline)
 - [Accessory and wardrobe bleed](#accessory-and-wardrobe-bleed)
@@ -31,8 +36,8 @@ For every take:
    with the references.
 4. Count people in every cut.
 5. Check motion correspondence: the same pose at the same beat, the same screen
-   position, the same camera move and cut timing, within the model's
-   approximate timing.
+   position, the same camera move and cut timing. Measure and report mismatches;
+   approximate model timing does not relax the source lock.
 
 Contact sheets support review but cannot verify motion, timing or audio.
 
@@ -73,8 +78,9 @@ For crowds, add the approximate count and region from the group disposition.
 
 **QA:** count people per cut; check reflections and background windows too.
 
-**Repair:** make the per-cut presence explicit, reduce background extras, or
-trim the source so crowd-heavy moments are a separate shot.
+**Repair:** make the per-cut presence explicit. Propose a disposition change
+or a separately approved source span if needed; do not silently remove subjects
+or crowd-heavy moments.
 
 ## Identity drift on profiles and turns
 
@@ -126,8 +132,9 @@ facing the camera, one phone throughout.
 **QA:** step through each contact window; count objects; check fingers and the
 object silhouette.
 
-**Repair:** trim to fewer contact events per shot, add a clear product view, or
-move a fast handoff into its own shot.
+**Repair:** clarify the contact window or use a selected clear product view.
+Propose a separately approved span only when current requirement evidence
+warrants it; preserve the original contacts and timing until approved.
 
 ## Residual originals and source appearance leak
 
@@ -145,8 +152,9 @@ any frame.
 object, and scan for source colors or architecture.
 
 **Repair:** a local leak is a prompt repair. A whole-frame leak on the default
-route is the signal to try the next route (explicit reference task type,
-then plan B full-frame edit). Record the result.
+route warrants a supported alternative, such as plan B full-frame edit.
+An explicit reference task type is optional and needs capability evidence and
+authorization; no extra probe is mandatory. Record the selected route and result.
 
 ## Flicker from over-broad scene prompts
 

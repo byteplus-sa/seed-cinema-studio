@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Source-video swap, recast and restyle prompt packages"
+  default_prompt: "Use $seed-genjutsu to choose object-swap, motion-recast or restyle mode for this source clip and return a prompt package preserving the requested source locks, timeline and audio. Do not submit generation tasks."

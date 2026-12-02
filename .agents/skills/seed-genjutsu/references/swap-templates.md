@@ -1,6 +1,6 @@
 # Swap Templates
 
-Focused reference for `seedance-object-swap`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (object-swap mode). Read [the mode guide](object-swap.md) and [the entrypoint](../SKILL.md)
 for routing and parameters, and [swap contract](swap-contract.md) for the facts
 each template needs.
 

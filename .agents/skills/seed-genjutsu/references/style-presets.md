@@ -1,6 +1,6 @@
 # Style Presets
 
-Focused reference for `seedance-motion-recast`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (motion-recast mode). Read [the mode guide](motion-recast.md) and [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
 Each preset is a `[Style]` fragment plus what it changes and what it must keep.
@@ -10,11 +10,14 @@ unless the user asks for a blend. Chain look phrases in the order lighting →
 lens → grade → sensor or medium.
 
 These presets apply to a new cast and world. Redrawing the same cast and place
-in a new medium is a restyle (`seedance-restyle`), not a recast.
+in a new medium is a restyle ([Restyle mode](restyle.md)), not a recast.
 
-Character, product and location references must already be designed in the
-preset's look. A photoreal sheet under a clay preset leaks photoreal skin, so
-build or select elements in the target medium first.
+Preserve supplied direct references and selected asset locks. Prefer
+medium-matched views when already supplied or selected; a photoreal view may
+leak photographic surfaces under a clay preset. Report that risk and offer
+scoped wording or reference options without replacing the user's input.
+The caller owns any explicitly requested or approved reference generation,
+extra probes and post treatments. A preset never authorizes those operations.
 
 For medium-driven looks (claymation, toy miniature, handcrafted 3D, painterly
 2D), describe the medium's material and motion behavior directly in the prompt
@@ -87,9 +90,11 @@ texture, slight chroma bleed and warm auto-white-balance shifts.
 - **Keeps:** every staged element and the camera path; handheld shake stays as
   the source moved, no extra shake.
 - **Note:** no date stamp or on-screen display; add one in post if wanted.
-- **Note:** camcorder or MiniDV wording in a generation prompt tends to
-  produce clean cinematic footage instead of the look. If a 480p probe also
-  stays clean, render the scene cleanly and add the camcorder texture in post.
+- **Note:** if the current result stays clean instead of taking the requested
+  texture, report the observed failure and propose a scoped wording repair or
+  an explicitly requested or approved post treatment. A partial native Draft
+  probe is optional, needs a current uncertainty and approved span, and never
+  replaces full-duration QA. Prior runs do not prove this case's limitations.
 
 ## film-noir
 

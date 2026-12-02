@@ -1,6 +1,6 @@
 # Style Catalog
 
-Focused reference for `seedance-restyle`. Read [the entrypoint](../SKILL.md) for
+Focused reference for `seed-genjutsu` (restyle mode). Read [the mode guide](restyle.md) and [the entrypoint](../SKILL.md) for
 routing, rules and caller responsibilities.
 
 Each entry is a `[Style]` fragment plus what to watch. A fragment names the

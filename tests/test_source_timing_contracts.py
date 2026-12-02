@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".agents" / "skills"
+RECAST = SKILLS / "seed-genjutsu"
 TIMING_CLAUSES = {
     "measurement": (
         "preserve the full measured source", "fractional duration", "frame count",
@@ -85,7 +86,7 @@ def timing_contract_errors(document: object) -> list[str]:
 
 class SourceTimingContractsTests(unittest.TestCase):
     def documents(self) -> list[Path]:
-        return [SKILLS / "seedance-motion-recast" / "SKILL.md"]
+        return [RECAST / "references" / "motion-recast.md"]
 
     def test_shipped_instructions_cover_all_timing_and_approval_branches(self) -> None:
         for path in self.documents():
@@ -140,15 +141,16 @@ class SourceTimingContractsTests(unittest.TestCase):
 
     def test_evals_cover_fractional_tails_approval_and_failure_paths(self) -> None:
         for path in self.documents():
-            eval_path = path.parent / "evals" / "evals.json"
+            eval_path = RECAST / "evals" / "evals.json"
             data = json.loads(eval_path.read_text())
-            self.assertEqual(data["skill_name"], path.parent.name)
+            self.assertEqual(data["skill_name"], RECAST.name)
             cases = {case["id"]: case for case in data["evals"]}
             self.assertEqual(len(cases), len(data["evals"]))
             for case_id, clauses in EVAL_CLAUSES.items():
-                with self.subTest(skill=path.parent.name, case=case_id):
-                    self.assertIn(case_id, cases)
-                    case = cases[case_id]
+                with self.subTest(skill=RECAST.name, case=case_id):
+                    identifier = f"motion-recast-{case_id}"
+                    self.assertIn(identifier, cases)
+                    case = cases[identifier]
                     self.assertTrue(case["prompt"].strip())
                     self.assertEqual(case["files"], [])
                     assertions = " ".join(" ".join(case["assertions"]).lower().split())
@@ -159,13 +161,13 @@ class SourceTimingContractsTests(unittest.TestCase):
 
     def test_legacy_evals_no_longer_reward_destructive_recipes(self) -> None:
         for path in self.documents():
-            data = json.loads((path.parent / "evals" / "evals.json").read_text())
+            data = json.loads((RECAST / "evals" / "evals.json").read_text())
             for case in data["evals"]:
                 text = " ".join(
                     (case["expected_output"] + " " + " ".join(case["assertions"])).lower().split()
                 )
                 for pattern in UNSAFE_RECIPES:
-                    with self.subTest(skill=path.parent.name, case=case["id"], pattern=pattern):
+                    with self.subTest(skill=RECAST.name, case=case["id"], pattern=pattern):
                         self.assertNotRegex(text, pattern)
 
 

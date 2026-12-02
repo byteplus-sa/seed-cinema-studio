@@ -15,7 +15,10 @@ from jsonschema.exceptions import SchemaError
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
-RETIRED_SKILLS = frozenset({"seedance-prompt-20", "seedance-prompt-25"})
+RETIRED_SKILLS = frozenset({
+    "seedance-prompt-20", "seedance-prompt-25",
+    "seedance-object-swap", "seedance-motion-recast", "seedance-restyle",
+})
 
 
 @dataclass(frozen=True)
@@ -241,7 +244,7 @@ def validate_workspace(
                 Finding(
                     "catalog.retired_skill",
                     name,
-                    "Retired general prompt skill must not be reintroduced",
+                    "Retired skill must not be reintroduced",
                 )
             )
     if known != set(lock) or known != set(catalog):

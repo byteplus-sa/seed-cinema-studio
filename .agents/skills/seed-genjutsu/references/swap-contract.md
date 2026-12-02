@@ -1,6 +1,6 @@
 # Swap Contract
 
-Focused reference for `seedance-object-swap`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (object-swap mode). Read [the mode guide](object-swap.md) and [the entrypoint](../SKILL.md)
 for routing, rules and caller responsibilities.
 
 - [The five parts](#the-five-parts)
@@ -29,7 +29,8 @@ cause of a failed swap.
    negative only for a residual original seen in review.
 5. **Preservation.** Everything outside the swapped element stays as in
    `@Video 1`: identity, wardrobe, hands, performance, mouth movement, camera,
-   cuts and lighting. Sound is not part of the edit; it returns in post.
+   cuts and lighting. Preserve source sound; unchanged native audio needs no
+   post pass.
 
 Target reference rules:
 

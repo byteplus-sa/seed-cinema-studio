@@ -1,21 +1,7 @@
----
-name: seedance-object-swap
-description: >-
-  Write Seedance 2.5 Object Swap prompts that replace one named element in
-  existing footage (a character, outfit, product, prop or object, or the
-  location behind the subjects) and preserve everything else as filmed:
-  performance, camera path, cuts, lighting and event order. Covers the
-  five-part swap contract (identification, object count, Timeline Inheritance,
-  residual-original guard, preservation), contact and occlusion windows,
-  selected identity views for character swaps, audio preservation
-  with scoped editing capabilities, and swap QA. Use for product placement,
-  competitor-to-own SKU swaps, wardrobe changes, single-character replacement
-  or location swaps on a kept take. Not for rebuilding the whole cast or world
-  around the source motion (seedance-motion-recast), whole-frame style changes
-  (seedance-restyle), new T2V/I2V shots, or task submission.
----
-
 # Seedance Object Swap
+
+Apply the [shared contract](../SKILL.md#shared-contract) before this mode's
+recipes. Return a prompt package; production execution belongs to the caller.
 
 Object Swap changes **one named element** in existing footage and keeps the
 rest of the shot as filmed. `@Video 1` is the sole editing master; one or more
@@ -23,12 +9,12 @@ reference images define only the target's appearance.
 
 ## Boundary
 
-| Need | Skill | What survives from the source |
+| Need | Mode or caller route | What survives from the source |
 | --- | --- | --- |
-| Replace one character, outfit, product, prop, object or the location | this skill | Every pixel outside the swapped element |
-| New cast and world doing the same performance | `seedance-motion-recast` | Motion, camera and timing only |
-| Same shot redrawn in a new visual medium | `seedance-restyle` | Content, layout, motion and camera; the look changes |
-| Added creature, effect, weather, relight, or a background rebuild that relights the subjects | a Seedance VFX workflow (not included here) | Everything except the edit |
+| Replace one character, outfit, product, prop, object or the location | this mode | Every pixel outside the swapped element |
+| New cast and world doing the same performance | [Motion recast mode](motion-recast.md) | Motion, camera and timing only |
+| Same shot redrawn in a new visual medium | [Restyle mode](restyle.md) | Content, layout, motion and camera; the look changes |
+| Added creature, effect, weather, relight, or a background rebuild that relights the subjects | `seedance-prompt` general editing | Everything except the edit |
 
 Swap one element class per request. Two unrelated changes run as two sequential
 swaps with inspection between them. When most of the frame changes, the job is
@@ -55,11 +41,11 @@ that pattern.
 Input:
 
 - A source clip inspected per the
-  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md):
+  [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md):
   duration, frame rate, ratio, audio streams, cuts and SHA-256.
   Preserve the source soundtrack and any requested audio change in the plan.
 - One approved target element with hashes. Use the selected character view or product reference per
-  [element identification](../../contracts/element-identification.md).
+  [element identification](../../../contracts/element-identification.md).
 - An optional `subject_map.json` with `status: ready`.
 - Verified audio support for the selected operation.
 
@@ -71,10 +57,10 @@ parameters, audio intent, and the test-ladder rung.
 
 1. **State the five-part contract**: identification, object count, Timeline
    Inheritance, residual-original guard and preservation. Read
-   [swap contract](references/swap-contract.md).
+   [swap contract](swap-contract.md).
 2. **Bind the character view** to the selected image role and keep the source performance.
 3. **Preserve audio unchanged**, per the
-   [video-to-video inputs contract](../../contracts/video-to-video-inputs.md#audio-preservation).
+   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md#audio-preservation).
    Native sound needs no mute, extraction or mux; scope any audio edit explicitly.
 4. **Reference budget**: 1–5 target images, one view per image, no collage.
    Several views of one target state that the output contains only one.
@@ -89,10 +75,12 @@ parameters, audio intent, and the test-ladder rung.
 
 ## Route and parameters
 
-For an authorized Seedance 2.5 edit, the caller submits `seedance_create_task` through `ark_job_submit` with the selected exact model. Retrieve the job result with `ark_job_get`, retain every provider task ID, and poll via `gen_task_get(task_ids=[...])`. Reconcile a missing acknowledgement before any new submission.
+For an authorized edit, the caller selects and verifies the exact model,
+operation and transport under Cinema's production policy. This mode only
+packages supported parameters; the caller owns submission and recovery.
 
 - `videos`: the source as `@Video 1`, first in order (see the
-  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)).
+  [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
 - `images`: target views as `reference_image`, in binding order.
 - `omni_reference_task_type`: `edit`. Seedance 2.5 does not accept
   `edit_video`. Confirm the accepted value from current capability evidence for
@@ -116,15 +104,15 @@ take precedence over legacy fixed-duration tolerances in bundled QA examples.
 
 1. **Route check.** One element class changes; everything else is kept.
 2. **Source intake.** Inspect and retain the source with its
-   audio ([video-to-video inputs](../../contracts/video-to-video-inputs.md)).
+   audio ([video-to-video inputs](../../../contracts/video-to-video-inputs.md)).
 3. **Facts.** Copy descriptors, counts and contact windows from the subject map,
    or inspect the source and record them. Uncertain facts stay open questions.
 4. **Target.** Confirm the approved element and hash.
 5. **Prompt.** Fill the class template in
-   [swap templates](references/swap-templates.md).
+   [swap templates](swap-templates.md).
 6. **Package.** Return bindings, facts, prompt, parameters, audio route and rung
    to the caller for prompt-review and submission.
-7. **QA and audio.** Run [swap QA](references/swap-qa.md) on the actual output
+7. **QA and audio.** Run [swap QA](swap-qa.md) on the actual output
    and check sync. Native audio is sufficient unchanged.
 
 The canonical 2.5 edit blocks and face-protection lines come from
@@ -139,7 +127,7 @@ deletes tasks. Unselected target views or open
 contact-window questions remain open items in the package.
 
 A provider rejection follows the rejection rule in the
-[video-to-video inputs contract](../../contracts/video-to-video-inputs.md#provider-rejections).
+[video-to-video inputs contract](../../../contracts/video-to-video-inputs.md#provider-rejections).
 When a take fails QA, record the locked decisions, the one requested delta and
 the observed failure, then change only one of wording, reference or route per
 retry.

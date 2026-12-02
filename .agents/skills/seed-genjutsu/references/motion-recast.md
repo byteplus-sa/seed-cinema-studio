@@ -1,23 +1,7 @@
----
-name: seedance-motion-recast
-description: >-
-  Write Seedance 2.5 Motion Transfer (recast) prompts that keep a source clip's
-  body motion, pose sequence, screen positions, camera path, framing changes,
-  cuts and timing while rebuilding cast, wardrobe, product, location and style
-  from locked reference images. Covers the motion-only authority split, an
-  explicit mapping or disposition for every visible source subject, bleed and
-  extra-people guards, ordered identity references,
-  unchanged native audio and scoped audio edits, named look presets, and a 480p
-  key-beat probe ladder. Consumes a subject_map.json when available or
-  inspects the source itself. Use to recast performers, localize a take for
-  another market, or rebuild its world around the same performance. Not for
-  replacing one element while preserving source pixels (seedance-object-swap),
-  redrawing the same cast in a new medium (seedance-restyle), other edits
-  (not covered here), new T2V/I2V shots, or task submission; the caller
-  owns the generation lifecycle.
----
-
 # Seedance Motion Recast
+
+Apply the [shared contract](../SKILL.md#shared-contract) before this mode's
+recipes. Return a prompt package; production execution belongs to the caller.
 
 Motion Transfer rebuilds everything a viewer sees and keeps only how it moves.
 The source clip supplies body motion, pose sequence, screen positions, camera
@@ -26,12 +10,12 @@ new cast, wardrobe, products, location and style.
 
 ## Boundary
 
-| Need | Skill | Source pixels |
+| Need | Mode or caller route | Source pixels |
 | --- | --- | --- |
-| Rebuild cast, world and look around the same performance | this skill | Discarded; only motion and timing survive |
-| Replace one character, outfit, product, prop or location | `seedance-object-swap` | Preserved outside the swapped element |
-| Redraw the same cast and place in a new medium | `seedance-restyle` | Content kept; rendering replaced |
-| Add effects, weather or relight | a Seedance VFX workflow (not included here) | Preserved outside the edit scope |
+| Rebuild cast, world and look around the same performance | this mode | Discarded; only motion and timing survive |
+| Replace one character, outfit, product, prop or location | [Object swap mode](object-swap.md) | Preserved outside the swapped element |
+| Redraw the same cast and place in a new medium | [Restyle mode](restyle.md) | Content kept; rendering replaced |
+| Add effects, weather or relight | `seedance-prompt` general editing | Preserved outside the edit scope |
 
 If the user wants to keep the original people, faces or location and change
 only one thing, route to Object Swap. If they want the same people in a new
@@ -43,14 +27,16 @@ what the source people did, stay here.
 Input:
 
 - A source clip inspected per the
-  [video-to-video inputs contract](../../contracts/video-to-video-inputs.md)
+  [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)
   (duration, fps, aspect ratio, audio presence, cuts, SHA-256), retaining its source audio.
 - Either a `subject_map.json` from a separate subject-mapping step, or the
   agent's own inspection of the source (see
-  [multi-subject mapping](references/multi-subject-mapping.md)). Use a subject
+  [multi-subject mapping](multi-subject-mapping.md)). Use a subject
   map only when its `status` is `ready`; open ambiguities block prompt writing.
-- Approved target elements with hashes, one image per view. Use the selected character views; products, props and locations are
-  approved sheets or authorized downloads.
+- Target elements from supplied direct references or selected approved assets,
+  with available hashes and one image per view. Use real-person references
+  directly in supported roles without asking about account access; managed
+  sheets and library assets are optional unless selected or operation-required.
 - The requested style (a named preset or free text) and audio intent.
 
 Output: a recast prompt package containing the ordered `@Video`/`@Image`
@@ -115,22 +101,23 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 1. **Every visible source subject gets a disposition**: mapped to a reference,
    removed, or kept as a background extra. Never write "replace everyone" or
    any wording that leaves the model to guess who becomes whom.
-2. **References come only from approved elements** (Seedream sheets or
-   authorized downloads) with current SHA-256. Use separate images per view;
-   never collages or turnaround strips.
+2. **Preserve supplied references and selected asset locks.** Record current
+   SHA-256 when available; missing evidence stays open in a writing-only handoff.
+   Use separate images per view, never collages or turnaround strips.
 3. **Bind character views in request order.** Use the provider's supported image
    reference role for each selected subject. Brands and products follow
-   [element identification](../../contracts/element-identification.md).
+   [element identification](../../../contracts/element-identification.md).
 4. **Rejections are diagnosed, not routed around**, per the contract's
-   [rejection rule](../../contracts/video-to-video-inputs.md#provider-rejections).
-5. **Stay within recommended reference ranges**: 1–8 distinct subjects in R2V,
-   1–5 reference images in edit mode, source under 20 s for edit. Above those,
-   warn the user that stability drops and propose splitting into shots.
+   [rejection rule](../../../contracts/video-to-video-inputs.md#provider-rejections).
+5. **Check current reference limits** for the exact model, operation and
+   transport. Historical ranges in [multi-subject mapping](multi-subject-mapping.md)
+   are planning advice, not support evidence or mandatory source lengths.
+   Propose any count or timing change without applying it.
 6. **No baked text.** Keep generated footage free of captions, taglines, CTAs,
    end cards and legible signage copy; add text in post.
 7. **Preserve audio by default.** Native sound needs no mute, extraction or mux.
    Verify current operation support and scope any requested audio changes in
-   [audio and lip-sync](references/audio-and-lipsync.md).
+   [audio and lip-sync](audio-and-lipsync.md).
 8. **Native Draft first**: use the full measured source span with explicit
    `resolution: "480p"` and boolean `draft: true` in every review mode.
    An extra key-beat probe is optional, needs-based and explicitly approved;
@@ -155,9 +142,10 @@ route verification from another run or require an extra partial probe.
   derivative after checking current requirements; never silently switch routes.
   Measure returned picture and audio without assuming a mux is needed.
 - **Fallback plan B: full-frame edit.** If the output keeps the source's
-  people, clothing or location, switch to the edit task type the live tool
-  accepts for Seedance 2.5 and write the edit variant in
-  [recast grammar](references/recast-grammar.md#plan-b-full-frame-edit-variant).
+  people, clothing or location, propose the edit task type the live tool
+  accepts for the selected exact model, with caller authorization before any
+  route change or additional generation. Write the edit variant in
+  [recast grammar](recast-grammar.md#plan-b-full-frame-edit-variant).
   Its scope sentence is "replace all subjects and the environment", always
   followed by the per-subject mapping. Edit mode locks duration and aspect
   ratio to the source and prefers 1–5 reference images.
@@ -176,18 +164,18 @@ parameters; do not assume a `seed` parameter exists. Check the extension operati
    Any adaptation follows [Source timing](#source-timing).
 3. **Source analysis.** Load the subject map, or inspect the source yourself.
    Build the disposition table and per-cut presence.
-   Read [multi-subject mapping](references/multi-subject-mapping.md).
+   Read [multi-subject mapping](multi-subject-mapping.md).
 4. **Reference budget.** Count distinct subjects, views and total images; warn
-   or split per rule 5.
+   or propose a split per rule 5, preserving the full source until approved.
 5. **Prompt.** Assemble the template in
-   [recast grammar](references/recast-grammar.md). Add guards from
-   [guards and failures](references/guards-and-failures.md), a look from
-   [style presets](references/style-presets.md), and the audio intent from
-   [audio and lip-sync](references/audio-and-lipsync.md).
+   [recast grammar](recast-grammar.md). Add guards from
+   [guards and failures](guards-and-failures.md), a look from
+   [style presets](style-presets.md), and the audio intent from
+   [audio and lip-sync](audio-and-lipsync.md).
 6. **Package.** Return bindings, dispositions, prompt, route, parameters and
    ladder rung to the caller for prompt-review and submission.
 7. **QA after generation.** Apply the QA checks in
-   [guards and failures](references/guards-and-failures.md), retain native audio
+   [guards and failures](guards-and-failures.md), retain native audio
    unchanged unless editing was requested, and run the lip-sync checks when
    someone speaks on screen. Inspect the full span, including final words,
    audio tails and cut boundaries, before selection or promotion.
@@ -214,7 +202,7 @@ bundle or route per retry.
 ## Checklist
 
 - [ ] Request is a recast; single-element swaps and same-cast restyles routed
-      to `seedance-object-swap` and `seedance-restyle`
+      to [Object swap mode](object-swap.md) and [Restyle mode](restyle.md)
 - [ ] Full fractional source timing inspected: duration, fps, frame count,
       timestamps, ratio, audio, cuts, SHA-256; final word and tails kept
 - [ ] Any timing derivative has current requirement evidence, explicit user
@@ -224,7 +212,8 @@ bundle or route per retry.
 - [ ] Subject map ambiguities resolved, or own inspection covers every cut
 - [ ] Every visible source subject and swappable object has a disposition
 - [ ] Each mapped subject has an observable descriptor (position, clothing, action)
-- [ ] References approved, hashed, one image per view, ordered and role-bound
+- [ ] Supplied references and selected asset locks retained; available hashes,
+      one image per view, ordered and role-bound
 - [ ] Reference count within recommended range, or warning and split proposed
 - [ ] Motion Authority names what `@Video 1` supplies and excludes its appearance
 - [ ] Guards: exact people count, wardrobe only from references, residual originals

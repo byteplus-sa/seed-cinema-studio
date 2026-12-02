@@ -1,6 +1,6 @@
 # Restyle QA
 
-Focused reference for `seedance-restyle`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (restyle mode). Read [the mode guide](restyle.md) and [the entrypoint](../SKILL.md)
 for routing and caller responsibilities.
 
 - [Picture checks](#picture-checks)
@@ -20,8 +20,8 @@ Record each item as pass, fail or not applicable.
 - **Content kept.** Subject count, screen positions, actions, key props and set
   layout match the content inventory.
 - **Identity cues.** Each person keeps hair shape, wardrobe colours and
-  silhouette on every appearance; anchored characters match their Virtual
-  Portrait.
+  silhouette on every appearance; anchored characters match their selected
+  medium-matched reference.
 - **Motion and timing.** Poses at each beat, contacts, camera path and cut times
   match the source. Stepped styles still hit beat poses.
 - **No lettering.** No generated text, logos or signage copy; source text

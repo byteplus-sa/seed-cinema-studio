@@ -72,7 +72,7 @@ the source, requested delta and preservation contract rather than formatting.
 
 ### Object swap (only when one named element is replaced)
 
-Source skill: `seedance-object-swap`. Audio items 10–12 follow actual scope;
+Source: `seed-genjutsu` [object-swap mode](../../seed-genjutsu/references/object-swap.md). Audio items 10–12 follow actual scope;
 an object swap does not authorize a mute or soundtrack replacement.
 
 16. **Residual original (`swap.residual_original`).** The original object is
@@ -99,7 +99,7 @@ an object swap does not authorize a mute or soundtrack replacement.
 
 ## Seedance 2.5 recast (motion transfer)
 
-Source skill: `seedance-motion-recast`.
+Source: `seed-genjutsu` [motion-recast mode](../../seed-genjutsu/references/motion-recast.md).
 
 Apply the universal items and the [Seedance 2.5 reference items](checklist-seedance-25.md#references)
 first, then this section. A recast keeps the source clip's motion, camera path,
@@ -190,7 +190,7 @@ V3. **Provider response.** Stop and report a rejected request. Preserve its
 
 ## Seedance 2.5 restyle
 
-Source skill: `seedance-restyle`.
+Source: `seed-genjutsu` [restyle mode](../../seed-genjutsu/references/restyle.md).
 
 Apply the universal items, the [Seedance 2.5 reference items](checklist-seedance-25.md#references) and,
 for the edit route, Seedance 2.5 edit items 1, 2, 4 and 5. Edit item 3 is

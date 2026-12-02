@@ -1,12 +1,12 @@
 # Restyle Grammar
 
-Focused reference for `seedance-restyle`. Read [the entrypoint](../SKILL.md) for
+Focused reference for `seed-genjutsu` (restyle mode). Read [the mode guide](restyle.md) and [the entrypoint](../SKILL.md) for
 routing, rules and caller responsibilities.
 
 - [Authority split](#authority-split)
 - [Route A: full-frame edit](#route-a-full-frame-edit)
 - [Route B: reference](#route-b-reference)
-- [A different place, only when requested](#a-different-place-only-when-requested)
+- [Different-place requests](#different-place-requests)
 - [Style reference images](#style-reference-images)
 - [Identity anchors](#identity-anchors)
 - [Worked example: terrace clip to claymation](#worked-example-terrace-clip-to-claymation)
@@ -137,19 +137,13 @@ Preserve the source soundtrack and its timing; change only the requested picture
 Add the optional reference and anchor blocks above only for selected bindings.
 The same words-only and source-authority rules apply on both routes.
 
-## A different place, only when requested
+## Different-place requests
 
-When the user explicitly asks for a different location, add this block. Use it
-only on request, never to restyle the background of the same scene:
-
-```text
-[Location Change]
-The background and the overall location both change. <The source's street,
-buildings, plant, bench and sky> of @Video 1 are all removed, and no part of the
-original <location> remains. In their place is a different location: <the new
-place in the target medium, left to right and near to far>. Every part of the
-new location is modelled <medium>.
-```
+A different place changes content, not just its rendering. Use
+[Motion recast mode](motion-recast.md) for a new world around the same
+performance, or [Object swap mode](object-swap.md) for a location-only swap
+behind kept subjects. Confirm the requested scope instead of adding a
+location-change block to a same-place restyle.
 
 ## Style reference images
 
@@ -168,7 +162,10 @@ new location is modelled <medium>.
 Restyle keeps identity as shapes and colours. For a recurring character that
 must look the same across takes:
 
-1. Design the character in the target medium with Seedream and approve it.
+1. Prefer supplied or selected medium-matched views.
+   The caller owns any new reference generation and its explicit authorization,
+   review and persistence;
+   a missing anchor does not authorize creating one.
 2. Select the approved views for the reference roles accepted by the chosen route, per the
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md).
 3. Bind it after the style images and map it to the source subject by

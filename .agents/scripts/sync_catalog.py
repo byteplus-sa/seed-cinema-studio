@@ -34,7 +34,7 @@ def desired_outputs(root: Path, refresh_integrity: bool) -> dict[Path, str]:
         or (root / ".claude/skills" / name).is_symlink()
     }
     if retired:
-        raise ValueError(f"Remove retired prompt skills before synchronization: {sorted(retired)}")
+        raise ValueError(f"Remove retired skills before synchronization: {sorted(retired)}")
     if {p.parent.name for p in skills} != set(catalog["skills"]) or set(
         catalog["skills"]
     ) != set(lock["skills"]):

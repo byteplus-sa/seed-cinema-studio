@@ -1,6 +1,6 @@
 # Recast Grammar
 
-Focused reference for `seedance-motion-recast`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (motion-recast mode). Read [the mode guide](motion-recast.md) and [the entrypoint](../SKILL.md)
 for mode selection, gates and caller responsibilities.
 
 - [Authority split](#authority-split)
@@ -104,7 +104,8 @@ image maps to which dancer.
 
 ## Plan B: full-frame edit variant
 
-Use this only if the verification probe shows R2V keeps source appearance. Edit
+Propose this if the reviewed R2V output keeps source appearance. An extra
+verification probe is not required; the caller authorizes any route change. Edit
 mode treats `@Video 1` as the editing master, locks duration and aspect ratio
 to the source, and prefers 1–5 reference images.
 

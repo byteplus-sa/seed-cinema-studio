@@ -1,6 +1,6 @@
 # Swap QA
 
-Focused reference for `seedance-object-swap`. Read [the entrypoint](../SKILL.md)
+Focused reference for `seed-genjutsu` (object-swap mode). Read [the mode guide](object-swap.md) and [the entrypoint](../SKILL.md)
 for routing and caller responsibilities.
 
 - [Picture checks](#picture-checks)
