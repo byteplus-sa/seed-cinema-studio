@@ -13,7 +13,7 @@ mode selection and caller responsibilities.
 
 ## Shots or stages
 
-Use shot lines for requested cuts and [stages](scene-action.md#scene-staging) when they clarify a continuous take. An ordinary shot can be a sentence naming its subject, action or sustained state, and what should be visible or audible. Carry supplied camera paths, source locks or lighting decisions wherever they apply.
+Use shot lines for requested cuts and [stages](scene-action.md#scene-staging) when they clarify a continuous take. An ordinary shot can be a sentence naming its subject, ordered actions or sustained state, and what should be visible or audible. Carry supplied camera paths, source locks or lighting decisions wherever they apply.
 
 ## Building a spot from sequences
 
@@ -33,7 +33,7 @@ Presets refine timing and holds; they do not create energy on their own.
 
 ## Per-shot template
 
-For a cutting plan, introduce the subjects, selected references and shared scene once. At each cut, describe the next event and carry the approved facts that make it legible. Preserve source direction, prop ownership, wardrobe and agreed timings when relevant.
+For a cutting plan, introduce the subjects, selected references and shared scene once. At each cut, describe the next event and carry the approved facts that make it legible. Preserve source direction, prop ownership, wardrobe and agreed timings when relevant. Scope a brief-derived look transition to its specified shots or interval. Preserve a locked palette throughout its approved scope.
 
 A camera move can give its start and endpoint. If a light cue matters, give its source and trigger. Consecutive time ranges can express a requested rhythm; they remain provisional until checked in playback. Keep generation parameters in the request.
 

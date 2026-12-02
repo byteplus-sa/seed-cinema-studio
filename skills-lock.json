@@ -144,7 +144,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/micro-drama/SKILL.md",
-      "computedHash": "0042317977482d82cad35d974d8c9db9a9f1394201508c0dad3bb93727960e66"
+      "computedHash": "7fa4667357acd6c33f6c97283d2368ba4cb79fdba82bbf54c688e2306802ec68"
     },
     "microdrama-localize": {
       "source": "./local",

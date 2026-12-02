@@ -23,7 +23,7 @@ sanity records for selections and locks, never fabricated listening or approval.
 
 Input: optionally a market card (user-defined, free-form; see
 [market card](references/market-card.md); never assume one), a premise or formula, the episode count, and any
-locked dialogue, cast or approval mode. Use an approved script directly. A market writer can help when the brief calls for local dialogue or story development. [Episode structure](references/episode-structure.md) offers an optional serial recipe.
+locked dialogue, cast or approval mode. Use an approved script directly. For story development, `microdrama-story-formats` supports any market. A market writer can help with requested local dialogue. [Episode structure](references/episode-structure.md) offers an optional serial recipe.
 
 Deliver the episode master at the project’s selected dimensions with its Studio records, any requested subtitle languages and unresolved defects. A batch may include a portfolio and episode showreel.
 
