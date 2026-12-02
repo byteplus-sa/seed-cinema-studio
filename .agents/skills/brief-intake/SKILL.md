@@ -80,7 +80,7 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts, rights or consent remain unresolved. For a usable one-line idea,
+For a usable one-line idea,
 draft a direction now. Choose the framing, staging and light the scene needs.
 Keep those choices open to revision.
 Keep proposals within the selected production/unit scope and preserve shared canon.
@@ -215,7 +215,6 @@ accepts the displayed set. Do not demand a fixed checklist of confirmations
 for prompt-only drafts. Silence and an undisplayed default do not approve a
 set. An explicit acceptance of a displayed set confirms that set. Existing task
 instructions can already establish an accepted choice; do not request it again.
-Neither mode can infer rights or real-person likeness/voice consent.
 
 When creating a micro-drama project, write `profile_revision: 2` in the shared `project.md`. Only add `episode_recipe: serial` for a selected serial recipe. An existing unversioned project retains revision 1.
 

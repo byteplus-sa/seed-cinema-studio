@@ -53,7 +53,7 @@ Generation does not require a project/unit budget or cost estimate, and legacy
 spending caps do not gate preparation, registration, submission or retakes.
 `budget_report.py PROJECT` remains a read-only cost report: it separates
 estimates, confirmed billing, reservations and unknown exposure by currency.
-Native drafts, rights/consent, review, provider limits, duplicate protection and
+Native drafts, review, provider limits, duplicate protection and
 registry locks remain in place. Existing budget metadata is not rewritten.
 New context version 2 ignores budget-only metadata edits. Historical context
 version 1 remains readable for reconciliation; new submissions require explicit
@@ -245,15 +245,15 @@ Edit skills only under `.agents/skills/`.
 | **seedance-fight-choreography** | Plan fictional screen-fight beats with stable participants, readable reactions and prop continuity; prompt-only, with style explicitly selected and outcome locks preserved. |
 | **seedance-lens-presets** | Compose lens, focus and sensor intent as visible targets; scope reliability evidence and offer authorized post alternatives without changing the selected model. |
 | **seedance-lighting-presets** | Translates a named lighting setup (rim light, backlight, golden hour, night and moonlight, soft/hard light, three-point, Rembrandt, practicals, silhouette, contre-jour) into a Seedream `Lighting:` recipe and a matching Seedance phrase, and words timed light cues inside a shot. |
-| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, Virtual Portrait identities, preserved native audio and a 480p probe ladder. |
-| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, Virtual Portrait characters, preserved native audio and swap QA. |
+| **seedance-motion-recast** | Write Seedance 2.5 Motion Transfer prompts that keep a clip's motion, camera and cuts while rebuilding cast, wardrobe, product, location and style from locked references, with per-subject dispositions, selected identity views, preserved native audio and a 480p probe ladder. |
+| **seedance-object-swap** | Write Seedance 2.5 Object Swap prompts that replace one character, outfit, product, prop, object or location in existing footage and keep the rest of the shot, with the five-part swap contract, selected character views, preserved native audio and swap QA. |
 | **seedance-pacing-presets** | Compose prompt-only rhythm, speed ramps, time-lapse, freeze frame, progressive part-by-part changes and named picture/audio transitions, including match cuts, dissolves, wipes and J/L cuts. |
 | **seedance-prompt** | Use unified 2.5-based composition with reference, edit, extension and staging guidance for any selected Seedance model; preserve source locks and caller-owned execution. |
 | **seedance-prompt-25-dialogue** | Direct spoken dialogue for Seedance in any language: native-language check, register and accent, code-switching, and word-scoped repairs. |
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **seedance-restyle** | Restyle whole-frame intent while preserving source motion, cuts and fractional timeline; review optional same-place imagery and explicitly authorized, capability-verified probes. |
 | **seedance-shot-design** | Design requested coverage, resolve difficult staging and preserve the scene’s intended action, sound and source locks. |
-| **seedance-virtual-portrait** | Prepares authorized face and voice references for Seedance Advanced Creation Rights, reuses completed onboarding and active assets without repeating verification, binds asset:// references, and resolves Seedance privacy and guardrail flags on real-person inputs through the registered asset route. |
+| **seedance-virtual-portrait** | Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors. |
 | **seedream-character-outfit** | Writes Seedream image-to-image prompts that change the outfit on an approved character sheet, with always-worn accessories, a change contract, and identity-drift QA. |
 | **seedream-character-sheet** | Writes structured Seedream prompts for three-panel character sheets and identity references. Produces the canonical character turnarounds that Seedance uses as face anchors. |
 | **seedream-character-sheet-cleanup** | Cleans Seedream character sheets by removing the head from the full-body panels so only the close-up panel keeps a readable face. |

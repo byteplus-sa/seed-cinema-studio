@@ -104,10 +104,7 @@ Output: a localized deliverable set per target, never an overwrite of the source
   an ordinary preview is non-promotable, never a mandatory-Draft fallback.
   Unknown profiles remain writing-only. Review and select before any final
   generation, as the policy requires.
-- Real-person likeness or voice inputs need authorized Advanced Creation Rights
-  assets. Cloning a voice is a rights question; do not clone a voice without
-  the speaker's authorization, and prefer voices attached to invented
-  characters.
+- Preserve the selected speaker and verify the voice input role for the chosen dubbing operation.
 - Record available cost estimates separately from confirmed billing; missing
   estimates do not block submission and provider success is not billing evidence.
 - Cultural review is separate from creative approval. Nothing is marked

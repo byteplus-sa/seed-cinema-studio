@@ -3,8 +3,7 @@
 Read [the entrypoint](../SKILL.md). Load this reference when planning a project's
 stage flow, before the first paid video submission, at assembly, and whenever a
 take needs a fix. These creative defaults are working practice, not provider
-guarantees. Confirmed creative choices override defaults, but never relax rights,
-approval, review or durable-submission gates.
+guarantees. Confirmed creative choices override defaults, but never relax approval, review or durable-submission gates.
 Exact tool parameters live in the `ark-mcp` Seedance reference; this file says
 when to use them.
 
@@ -104,19 +103,9 @@ text and bind only element references (characters, locations, props, locked
 screens). Strict review audits frame samples and top-left corner crops; default
 uses output sanity without imposing that full checklist.
 
-## 5. People in video inputs
+## 5. Video references and extension
 
-Extension (`omni_reference_task_type: extend`) and video-to-video with clips
-that contain generated or real people are rejected with a privacy error unless
-the identities are registered `asset://` Virtual Portrait assets. Plan for it:
-
-- Without Virtual Portrait assets, cover long actions with short single-pass
-  clips at natural duration, held together by a locked blocking map and
-  matching first frames, then assemble.
-- With assets, follow the video-to-video inputs contract: bind identities as
-  `asset://` references and preserve audio by default. Verify the selected
-  operation's audio behavior; muting, extraction and muxing are not prerequisites.
-- A last-frame-only request is rejected; use first and last frames together.
+Use the selected clip in the supported video-reference or extension role. Preserve source sound and verify audio handling for the selected operation. If a supported alternative requires a new shot, match the end state with the approved references and blocking.
 
 ## 6. Text, overlays and labels
 

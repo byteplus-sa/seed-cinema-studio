@@ -25,10 +25,8 @@ original unchanged. Output mismatch is unresolved, never hidden with `-shortest`
 
 The caller applies the workspace
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md):
-source rights, independent identity/voice authorization, an eligible source,
-and the authorized muted-master/post-audio route outside explicit native audio
-edits. Muting a submission derivative does not discard or shorten the approved
-soundtrack. A raw-person rejection is not permission to disguise an input.
+bind the supplied footage in the supported source role and preserve its soundtrack.
+Only create a muted derivative for a specifically requested or approved audio change.
 Narrower edit families retain `seedance-object-swap`, `seedance-motion-recast`
 and `seedance-restyle`; the caller owns composition and execution.
 

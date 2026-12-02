@@ -80,8 +80,7 @@ Entry: user intent or an existing `project.md`, plus the selected unit brief
 when a validated manifest is present.
 
 Required output: independent `approval_mode` and `review_mode`, audience, format, runtime, aspect ratio,
-delivery resolution, story objective, tone, creative constraints, known rights
-constraints and unresolved questions recorded in `project.md`.
+delivery resolution, story objective, tone, creative constraints, stated use limits and unresolved questions recorded in `project.md`.
 Applicable confirmed directing choices from
 `brief-intake` persisted as a `locked` block in `project.md` frontmatter. The
 brief also records:

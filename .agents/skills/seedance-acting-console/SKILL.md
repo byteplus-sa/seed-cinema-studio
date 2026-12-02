@@ -272,8 +272,7 @@ dialogue-to-shot mapping in existing shot/scene evidence.
 - **Evidence limits.** A prompt-only repair predicts a clearer cue; it does
   not establish that a generated take improved. Do not report uninspected
   motion, voice quality or listener timing as observed.
-- **Content safety.** Do not direct performances depicting identifiable real
-  people without rights or otherwise restricted content.
+- **Content safety.** Follow the selected provider’s content rules.
 
 ---
 

@@ -5,7 +5,7 @@ in `PLAN_SEED_CINEMA_STUDIO.md`, sections 3.3-3.4 and 4. Validated active
 `production.json` manifests support unit production. Brief resolution and
 candidate validation never migrate or activate a project automatically.
 The [production policy](production-policy.md) still owns authorization, review,
-rights, cost reporting and durable submission.
+cost reporting and durable submission.
 
 ## API
 
@@ -165,7 +165,7 @@ source metadata before resolution; this function never approves that change.
 Units cannot replace, erase or introduce production-wide `approval_mode`,
 `approval`, `authorization`, `rights`, or non-budget `locked` values. Identical
 copies are accepted; otherwise the resolver fails conservatively.
-The resolver does not invent approval mode, rights or consent when absent. Tighter approval
+The resolver leaves optional rights restrictions absent unless supplied. Tighter approval
 or rights restrictions also require a shared-record update;
 there is no speculative policy comparison engine.
 
@@ -197,9 +197,9 @@ Default requires minimal inline preflight and final-output sanity, not a full
 prompt-review report/checklist or three-image set. Native Seedance 2.5 Draft-first
 and applicable performance checks remain required in both modes.
 Strict retains the full workflow. Explicit required rules and supplied reports
-remain binding in both modes. Neither mode changes rights or approvals.
+remain binding in both modes. Both modes preserve user-specified restrictions and approvals.
 
-Profile defaults contain creative settings only. No profile can waive rights,
+Profile defaults contain creative settings only. No profile can waive user-specified restrictions,
 review, non-budget locks or durable submission.
 For each new micro-drama production, author `profile_revision: 2` in the shared project brief before the first Studio initialization. Its default production and delivery settings are empty. The writer may add `episode_recipe: serial` after selection to inherit the compatibility recipe, or `none` to clear an inherited recipe for a unit. Explicit settings and locks retain precedence. Versioning is production-wide. An existing unversioned brief resolves as revision 1, keeping its context and request hashes stable. Deliberately changing a production's revision is a creative context change requiring normal reconciliation.
 

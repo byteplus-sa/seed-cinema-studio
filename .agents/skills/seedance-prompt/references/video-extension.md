@@ -27,7 +27,7 @@ provider evidence and explicit derivative adaptation approval, with source and
 derivative hashes, exact window, timing delta and audio consequences. Denied
 approval leaves the source unchanged; output mismatch remains unresolved.
 
-The caller verifies source rights and asset authorization under the
+The caller checks the source video and selected extension role under the
 [video-to-video contract](../../../contracts/video-to-video-inputs.md).
 Do not disguise a rejected source or automatically replace extension with a new
 clip. An approved last-frame continuation or blocking-based shot is a distinct

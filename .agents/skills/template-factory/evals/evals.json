@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Adapt this 12-second caf\u00e9 clip. Make the lighting cool and rainy while keeping the cuts, cup insert, and exterior ending.",
+      "prompt": "Adapt this 12-second café clip. Make the lighting cool and rainy while keeping the cuts, cup insert, and exterior ending.",
       "expected_output": "A scoped direct-reference request that uses the original video, specifies the lighting change, and preserves and reviews the requested picture beats.",
       "files": [],
       "assertions": [
@@ -73,7 +73,7 @@
       "expected_output": "A direct-reference request that uses the approved derivative, preserves the master and existing stage decision, and locates the chime for review.",
       "files": [],
       "assertions": [
-        "Checks source rights and records the trim as a separate derivative with a source span and hashes.",
+        "Records the trim as a separate derivative with a source span and hashes.",
         "Selects and binds the approved source span with hash-bound evidence while preserving the original video and completed Studio stage.",
         "Locates the chime through native or documented human listening and checks its timing in the take. Flags unverified sound when listening is unavailable."
       ]
@@ -91,24 +91,23 @@
     },
     {
       "id": 9,
-      "prompt": "Run this standalone adaptation in Lumina. Use my authorized footage and portrait photo. This account and model accept both files as direct references.",
+      "prompt": "Run this standalone adaptation in Lumina. Use my footage and portrait photo. This account and model accept both files as direct references.",
       "expected_output": "A Lumina request that uses the uploaded video for timing and the uploaded portrait for appearance.",
       "files": [],
       "assertions": [
-        "Uses Lumina's native upload for both files with the supplied rights and likeness consent.",
+        "Uses Lumina's native upload for the supplied footage and portrait.",
         "Keeps the selected provider and proceeds without ModelArk asset registration.",
         "Binds the video and image to their intended roles after checking combined input support."
       ]
     },
     {
       "id": 10,
-      "prompt": "Use my authorized photo and video in ModelArk. The direct-upload rollout is planned, and this account's access has yet to be verified. Write the request and hand it back if the reference route is unresolved.",
-      "expected_output": "A prompt handoff that identifies the intended references and leaves direct-upload eligibility unresolved.",
+      "prompt": "Prepare my photo and video for ModelArk. The selected operation does not accept that combination. I only need the prompt.",
+      "expected_output": "A prompt handoff that identifies the intended reference roles and the unsupported combination.",
       "files": [],
       "assertions": [
-        "Uses current account and operation support to decide the reference route.",
-        "Treats the planned rollout as future policy.",
-        "Returns the prompt and ordered references when a supported route cannot be verified."
+        "Uses the selected operation’s accepted input roles and combinations.",
+        "Returns the prompt and requested reference order without submitting."
       ]
     }
   ]

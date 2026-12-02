@@ -24,7 +24,7 @@ unreadable values fail closed. Read at start/resume and recheck under writer
 locks before registration and submission.
 
 - **Default:** minimal inline preflight for intent, supported parameters,
-  references, rights and scope; final-output sanity for usable output,
+  references and scope; final-output sanity for usable output,
   requested content and obvious defects. No mandatory prompt-review report,
   full checklist pass or three-image comparison unless required checks apply.
   Generate one image unless another count is requested. Native Seedance 2.5
@@ -51,9 +51,9 @@ mode or explicitly requested checks, not automatically to default. Apply
 `acting.plan_bound` and `fight.readable_exchange` checks where required in both
 modes under the performance contract. Keep minimal
 truthful hash-bound candidate/final sanity records where validated selections
-and locks need them. Neither mode invents listening, approval, consent or
+and locks need them. Neither mode invents listening, approval or
 creative proof. Unavailable required perception remains unresolved. All modes
-retain capabilities, hashes, rights, registration, idempotency, unit
+retain capabilities, hashes, registration, idempotency, unit
 selection, manual edit order, locked choices and explicit named delivery IDs.
 
 ## Stage evidence and authorization
@@ -357,9 +357,7 @@ Directorial defaults remain disclosed proposals until accepted. In
 `approve_for_me`, the agent may confirm a coherent set against the brief and
 record the choices and reasons. In `ask_for_approval`, record recommendations
 and wait for the user's acceptance. Preserve explicit user choices and their
-evidence across turns within scope. Unknown rights, real-person identity, and
-consent facts require their own authorization and cannot be supplied by the
-creative decision mode. A generation request does not approve its result.
+evidence across turns within scope, including any stated limits on media use. A generation request does not approve its result.
 
 Provider success sets `review`. Review depth follows `review_mode`; default
 uses output sanity and minimal truthful integrity records, not the full strict
@@ -428,7 +426,7 @@ in post with FFmpeg or HyperFrames. A transparent delivery graphic and a
 solid-background model reference are separate assets; never use a white matte
 as fake transparency.
 
-Single-person references should preserve the intended identity and avoid cloning. Clean a sheet only for the requested reference policy or observed duplicate-face defect. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Visual inspection and model-assisted inspection support a mode-authorized decision only when they cover the required criteria; unavailable verification remains unresolved. Real-person likeness and voice consent require separate evidence.
+Single-person references should preserve the intended identity and avoid cloning. Clean a sheet only for the requested reference policy or observed duplicate-face defect. Preserve approved visual descriptors and the face anchor; do not infer gender identity from appearance. Visual inspection and model-assisted inspection support a mode-authorized decision only when they cover the required criteria; unavailable verification remains unresolved.
 
 An explicitly selected supported conditioning input is a promoted composition or motion reference, not a control-only asset. Record the selected manifest, current hash, reference_image/reference_video role, and control_only false. Changing the flag alone does not grant approval.
 

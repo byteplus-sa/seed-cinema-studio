@@ -3,7 +3,7 @@
 This is the Phase 4 localization route from `PLAN_SEED_CINEMA_STUDIO.md`.
 `production-localize` and retained `microdrama-localize` are explicit
 orchestrators following this protocol. Neither invokes the other. The
-[production policy](production-policy.md) retains lifecycle, rights, cost and
+[production policy](production-policy.md) retains lifecycle, cost and
 approval authority. Localization is not permission to rewrite source material.
 
 ## Inventory and Translation
@@ -71,7 +71,7 @@ The orchestrator sequences specialists; independent leaves never sequence each
 other. Any generation-bound prompt receives inline review. Register prepared
 operations before submission, persist acknowledged task IDs, and reconcile
 timeouts from `task_ids.json`. Do not resubmit unknown paid operations through
-another transport. Rights and authorized face/voice references remain required.
+another transport. Bind the selected references in the supported input roles.
 Track estimated, unknown and confirmed cost separately.
 
 For each target version, record actual evidence or `unverified`:

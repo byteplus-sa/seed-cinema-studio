@@ -155,7 +155,7 @@ and record why.
    disposition (removed or replaced by a plain surface); overlay copy is added
    in post.
 
-### Limits and rights
+### Input limits
 
 8. **Reference counts.** Verify hard counts, sizes, combined durations and role
    combinations for the exact model, operation and destination. Exceeding a
@@ -176,17 +176,15 @@ V1. **Audio preservation (`v2v.audio_preservation`).** Keep audio unchanged
     mute, extraction, audio-disabled generation or a mux. Verify the exact
     operation's support; native generation is not proof of exact recording
     preservation. Unknown support and timing adaptations need resolution.
-    A source video showing a person retains the required `asset://` route.
 
-V2. **Virtual Portrait identities (`v2v.virtual_portrait_identity`).** Every
-    person or character identity reference is a Virtual Portrait `asset://`
-    binding registered from an approved invented design, with recorded asset
-    IDs and source hash. A raw face or character image URL is MAJOR. A real,
-    identifiable person as a target is CRITICAL and blocks the request.
+V2. **Reference roles (`v2v.virtual_portrait_identity` for library assets).**
+    Use the direct image or video input accepted by the operation for the
+    selected subject, including real people. Apply the library-asset rule only
+    for an explicitly selected library asset. Verify its usable status and
+    project, and record its source hash and ordered reference role.
 
-V3. **Source rights.** A recorded user rights decision covers the footage and
-    the people in it. A missing record is CRITICAL. Do not suggest wording that
-    routes around a provider rejection.
+V3. **Provider response.** Stop and report a rejected request. Preserve its
+    input and request ID. Never modify or re-route the input to bypass the block.
 
 ---
 
@@ -219,7 +217,7 @@ medium. Mark N/A any item whose feature is absent and record why.
    is MAJOR. Studio, artist or franchise names, or frames from copyrighted
    productions, are CRITICAL.
 
-4. **Identity anchors.** Anchors, when used, are Virtual Portraits designed in
+4. **Identity anchors.** Anchors, when used, are reference views designed in
    the target medium and mapped to a source subject by observable descriptor.
    A photoreal anchor under a drawn or crafted style is MAJOR.
 

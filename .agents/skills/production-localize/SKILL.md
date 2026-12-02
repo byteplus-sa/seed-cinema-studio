@@ -13,7 +13,7 @@ the chosen route; the leaves never invoke each other. Follow the shared
 ## Scope and Preservation
 
 Require the delivered source master, locked source lines, canonical references,
-selected unit, target language/register and rights. Keep scripts,
+selected unit, target language/register and stated use limits. Keep scripts,
 source-language lines, canon and all earlier renders intact. Inventory their
 paths and hashes before work. Source picture and timing stay unchanged for
 subtitles/re-voice; regenerate is an explicitly chosen new version with new
@@ -38,7 +38,7 @@ supplied, never impose micro-drama structure on a film.
    or fallback route, never a promise of native speech.
 5. Sequence `subtitle-sidecars` with locked target text and measured timing.
    For re-voice, sequence audio prompt/tool work only with verified capabilities
-   and rights, preserve background stems and patch changed lines only.
+   for the selected voice, preserve background stems and patch changed lines only.
    For regenerate, sequence the existing video workflow with unchanged canon,
    reviewed 480p drafts and separately reviewed final takes.
 6. Before any generation, apply the review-mode preflight (full review in strict mode) and durable

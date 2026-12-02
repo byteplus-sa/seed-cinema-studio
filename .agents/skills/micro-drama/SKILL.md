@@ -8,7 +8,7 @@ description: >-
 
 # Micro-Drama
 
-Produce episodes for the requested market, language and genre. The brief sets the structure, runtime, aspect, casting, ending and cards. A conventional vertical serial is available by choice. The production contracts govern stages, rights, approval and submission.
+Produce episodes for the requested market, language and genre. The brief sets the structure, runtime, aspect, casting, ending and cards. A conventional vertical serial is available by choice. The production contracts govern stages, approval and submission.
 
 Resolve `review_mode` separately from `approval_mode`. Missing is `default`;
 invalid fails. Default uses minimal inline preflight and final-output sanity,

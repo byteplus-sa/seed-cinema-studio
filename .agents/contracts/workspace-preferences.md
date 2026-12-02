@@ -78,8 +78,8 @@ automatically select strict review, add variants or expand scope. With
 `allow_verified_alternatives` permits proposals of verified faster/appropriate
 models; do not invent availability, speed, parameters or prices.
 
-Neither priority changes native Draft-first video, required review, rights,
-consent, reference locks, creative approvals, operation registration, limits or
+Neither priority changes native Draft-first video, required review,
+reference locks, creative approvals, operation registration, limits or
 duplicate-submission recovery. Stored review and approval modes initialize
 future production briefs; they do not silently rewrite active project/unit
 briefs or retroactively authorize selections. Applying a mode change to an
