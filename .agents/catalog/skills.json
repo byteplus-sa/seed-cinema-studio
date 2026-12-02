@@ -253,6 +253,15 @@
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
     },
+    "roblox-style-voice": {
+      "kind": "leaf",
+      "description": "Write Roblox-style narration and generate it with Seed TTS 3. Use for Roblox-style shorts, animations, storytimes, and \u201cIn this town\u201d voiceovers, including script handoff, a voice test in this style, or speech using the bundled reference or an authorized voice.",
+      "readme_summary": "Write Roblox-style narration and generate it with Seed TTS 3 through a compatible MCP connection. Includes a reusable MP3 reference and a script handoff at 1.05\u00d7.",
+      "dependencies": [],
+      "source_revision": "workspace",
+      "upstream_hash": null,
+      "overlay_notes": null
+    },
     "seed-audio-prompt": {
       "kind": "leaf",
       "description": "Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. Supports text-to-audio (T2A) and text-plus-audio-to-audio (TA2A) with voice cloning. Invoke when the user asks to generate Seed Audio 1.0 prompts, write audio prompts for BytePlus audio generation, create audiobook/dialogue/soundscape scripts, or design multi-character audio scenes.",

@@ -42,6 +42,10 @@ remain writing-only. Explicitly requested Ark CLI or securely configured
 HTTP/curl generation retains the same review, registry and persistence gates.
 For an explicitly requested standalone Template Factory run in Lumina, follow
 the [standalone Lumina route](.agents/contracts/generation-access.md#standalone-lumina).
+For explicitly requested standalone Roblox-style voiceover, use
+`roblox-style-voice` with Seed TTS 3. Use its script handoff when compatible
+MCP synthesis is unavailable. Apply the production contracts to work inside
+a registered production.
 Use Ark CLI for requested platform administration. Connection loss after possible
 submission requires recovery of the existing operation, never duplicate submission.
 This policy overrides older skill fallback and production-setup recipes.
