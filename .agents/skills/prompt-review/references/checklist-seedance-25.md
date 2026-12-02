@@ -63,8 +63,7 @@ does not create a native draft; confirm the live tool supports `draft: true`.
 ## Formula
 
 4. **Subject + Action present.** The prompt contains at minimum a clear subject
-   and a primary action or event. These are the only grammar-required parts;
-   camera and light are craft-required for narrative shots (Shot plan items).
+   and an action, event or sustained state. Carry any approved camera and light facts. A direct shot can leave unchosen controls open.
 
 5. **Flexible formula.** Subject + Action/Event, with Scene/Environment,
    Visual Style, Camera Movement/Cut and Audio as relevant. Headings and section
@@ -128,15 +127,7 @@ does not create a native draft; confirm the live tool supports `draft: true`.
 
 ## Shot plan and structure
 
-16. **Shot plan bound (`shot.plan_bound`).** A narrative, ad, micro-drama,
-    music-video or showcase shot carries a recorded shot plan: per shot,
-    duration, size, angle, camera move (or a recorded `static_reason`), lens
-    intent as a visible result, and a declared light source with its key side
-    relative to the lens. "Cinematic lighting" or "soft fill" alone is not a
-    light fact. An exempt format (the exemption list in the rule catalog)
-    records its exemption; the caller omits the `shot.*` rules and the reviewer
-    reports `not_applicable` with that exemption. A missing plan without an
-    exemption is MAJOR.
+16. **Shot direction bound (`shot.plan_bound`).** For an ordinary shot compare its event, source locks and observable target with the prompt. A separate shot-plan document is optional. For a requested coverage plan, check its relevant timing, framing, movement or lighting instructions. Flag a missing critical event or a contradicted lock.
 
 17. **Shot density.** Clip count, shot lengths and scene rhythm follow the
     confirmed episode format, scene plan and dialogue timing; do not impose a
@@ -145,8 +136,7 @@ does not create a native draft; confirm the live tool supports `draft: true`.
     outcomes, not a per-shot single-event quota. An overpacked clip that cannot preserve
     its planned beats or dialogue timing is MAJOR when demonstrated. Density
     estimates are provisional, not shot-count ceilings or duration floors;
-    preserve requested rhythm within verified request limits. A static shot is
-    valid with the recorded reason required by the shot plan.
+    preserve requested rhythm within verified request limits. A static shot can carry the event by itself.
 
 18. **Intent-led coverage (`shot.variety`).** Check what each shot lets the
     audience notice and how its duration serves action, attention and response.
@@ -155,7 +145,7 @@ does not create a native draft; confirm the live tool supports `draft: true`.
     Flag a specific lost critical event or contradicted lock as MAJOR, not
     repetition itself. A continuous take may hold or move for its stated purpose.
 
-19. **Light sources declared (`shot.plan_bound`).** One set of declared sources
+19. **Light sources declared (`shot.plan_bound`).** When light placement matters, keep sources coherent
     across the scene's cuts; a new source has a motivating event. A light that
     changes inside a shot is a timed cue on a declared source ("at 3.2 s the
     overhead lamp clicks off"). This is authored intent, not guaranteed timing;
@@ -167,10 +157,7 @@ does not create a native draft; confirm the live tool supports `draft: true`.
     pacing or energy axis appears on a named shot, or the scene records an
     override with its reason. `proposed` and `defaulted` axes may change freely.
 
-21. **Static locks carry a reason (`shot.plan_bound`).** "Locked-off" or "no
-    camera movement" appears with a recorded `static_reason`, not as
-    boilerplate. Repeated `performance_hold` reasons are valid; `contrast_hold`
-    describes a hold following motion, not a required alternation.
+21. **Preserve intentional stillness (`shot.plan_bound`).** Carry a locked-off frame or sustained hold when the brief uses one. Detailed plans may record `static_reason` for continuity.
     Separate actor energy, camera energy and edit rhythm. Judge speech and
     performance readability at planned framing and speed, not a blanket kinetic
     cap; a large move during speech is not itself a defect.

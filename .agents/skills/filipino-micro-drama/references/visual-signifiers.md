@@ -50,7 +50,7 @@ wrist or neck throughout.
 
 - Teleserye warmth: motivated practical light, warm homes, cool-gold mansions,
   rain or night for heartbreak.
-- Micro-drama punch: saturated color, tight close-ups, a push-in on the slap, a
+- Optional treatment for a requested heightened confrontation: saturated color, tight close-ups, a push-in on the slap, a
   whip to the reaction, a held final close-up.
 - Keep all generated footage free of on-screen text; titles and the
   "ABANGAN..." card are added in post.

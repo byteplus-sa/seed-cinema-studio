@@ -20,7 +20,7 @@ they are prompt-composition only and never call the API themselves.
 | Pacing / rhythm | `seedance-pacing-presets` | Speed ramps and montage pacing; second-level timestamps are opt-in and not frame-accurate |
 | Original music / vocal master, audio-first track | `seed-audio-prompt` | Seed Audio prompt structure (T2A/TA2A) for an original music or vocal master |
 | Production design: sets, props and locations with an emotional function | `seedream-location-asset`, `seedream-prop-asset` | The element manifest's optional `emotional_function` (see element identification) turns a feeling into visible design: fit, scale, height, pattern, age; a counterpoint location states a world rule |
-| Editorial structure: intercut, ellipsis, inserts | `seedance-pacing-presets`, `seedance-shot-design` | Blink cuts, intercuts and vision flashes are assembly-only cuts: each side is generated at a natural length and cut in post; the scene's shot plan records them. A defocus that leaves the subject soft is also a post effect |
+| Editorial structure: intercut, ellipsis, inserts | `seedance-pacing-presets`, `seedance-shot-design` | Blink cuts, intercuts and vision flashes are assembly-only cuts: each side is generated at a natural length and cut in post; the scene's shot plan records them. Describe a requested shift of focus and verify the result in the take |
 | Sonic motif and voice treatment | `seed-audio-prompt` | A recurring sound for a power or ordeal (layered voice, abrasive drone, solo vocal) with one curve keyed to the scene's beats |
 | Storyboard, full multi-scene production | `seedream-storyboard`, `scene-board-sheet`, `film-production` | Boards are planning and review artifacts, never Seedance references (`board.animatic_review_only`): their staging goes into prompt text. Scene boards run at L1, L2 (default) or L3 per scene, repair failed panels by editing, and assemble into a sheet and animatic; `film-production` orchestrates across scenes |
 
@@ -46,28 +46,9 @@ Prompt review checks `acting.plan_bound` and, for fights,
 critical responses in actual playback/listening; camera fidelity alone does
 not establish acting quality.
 
-Narrative, ad, micro-drama, music-video and showcase shots get a shot plan by
-default: size, angle, camera move, lens intent and light source per shot, from
-`seedance-shot-design`. Resolve each planned choice through the matching preset
-skill, or load a preset directly when the user names a concrete axis ("dolly in
-on her face", "teal and orange grade", "Rage at medium intensity", "bullet-time
-slow-mo"). A user-confirmed lock always wins; the plan fills the gaps.
+An ordinary shot can go straight to `seedance-prompt` when its event or sustained state, source locks and required inputs are known. Record its viewer-facing purpose in the scene. Choose `seedance-shot-design` when coverage, blocking or a failed take needs specialist attention. Use a single relevant preset for a requested technique or an unresolved problem. A clear plain-language hold, movement or light change needs no preset lookup. Keep actor energy, camera movement and edit rhythm independent.
 
-A preset adds control (timing, holds, a named variant), not the effect itself:
-plain wording already produces a light going off or a lunge, and a timed light
-cue on a declared source is honoured closely. Load a preset when the plan or
-the user names that axis; do not stack presets to make a flat clip dynamic.
-For flat acting, inspect the scene, performance plan, submitted prompt, actual
-take and edit before diagnosing the cause. More camera movement cannot replace
-missing pursuit or listening. Preserve quiet held shots when they carry the
-intended performance; a move is not a compulsory repair.
-
-A static camera or an unchanging light is a choice that carries a recorded
-reason (`static_reason`); the allowed values and the exempt formats are in
-`seedance-shot-design`. A confirmed project camera, lens, lighting, pacing or
-energy axis, recorded in `directorial_axes` or the `locked` block, must appear in
-the shot prompts, or the scene records an override with its reason. A
-`proposed`, `defaulted` or `agent_confirmed` choice is not a user lock.
+Carry a confirmed project axis or explicitly authorized override into the prompt. Preserve sustained holds, requested compound moves, scripts and source optics. Preserve requested focus transitions provisionally, inspect the selected binding and consider authorized post or blocking repairs when actual footage misses the intended focal plane.
 
 The production design, editorial and sonic motif axes do not live in the shot
 line alone. Production design reaches the element sheets and the prompt's scene

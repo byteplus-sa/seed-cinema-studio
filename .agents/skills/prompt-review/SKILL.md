@@ -59,11 +59,7 @@ separate from production approval and does not require provider submission.
 
 Collect `prompt_type`, `model`, `operation`, `language`, `requested_axes`,
 `may_change`, `must_preserve`, and `request_sha256` alongside the complete prompt,
-ordered reference roles/hashes, and capability evidence. For a narrative, ad,
-micro-drama, music-video or showcase shot, also collect the scene's `shot_plan`
-(or its recorded `static_reason` / exemption), the confirmed project axes from
-`directorial_axes` or the `locked` block with their sources, and any scene
-override. The request hash covers
+ordered reference roles/hashes and capability evidence. For an ordinary narrative shot, use its event, source locks and observable target. Collect the scene’s detailed shot plan when one was selected and compare the confirmed axes with the prompt. The request hash covers
 the semantic submitted request, not just its prompt. Missing review input or request
 evidence leaves a production review `incomplete`; request it from the caller.
 Filename/content inference is a draft-only fallback with an explicit warning.
@@ -282,8 +278,7 @@ Its source metadata is `references/rule-provenance.json`; bundle integrity
 validation detects unreviewed checklist changes.
 
 Check declared applicability before applying a heuristic: narrative shots need
-observable events and intent, and a recorded shot plan unless exempt
-(`shot.plan_bound`, `shot.variety`, `shot.axis_carry`); static character sheets, location plates, UI,
+observable events and intent. An ordinary shot can satisfy `shot.plan_bound`, `shot.variety` and `shot.axis_carry` inline with its event, readability and applicable locks. For explicitly planned coverage, check against the actual plan. In contrast, static character sheets, location plates, UI,
 product references, music beds, SFX, and ambience do not need a story obstacle.
 Static assets need composition and visible-consistency checks. Prefer positive
 observable direction; concise technical exclusions and explicit preservation

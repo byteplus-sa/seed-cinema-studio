@@ -80,15 +80,8 @@ count on a supplied script. Quiet held shots, wordless passages and resolved or
 intentionally open endings are valid when they serve the brief.
 
 - Derive clip count and duration from the scene plan and verified model limits.
-  Give each shot **one primary action** and a clear end state. Split an
-  overpacked scene into planned clips rather than compressing its dialogue.
-- Give every shot a lens intent, a camera move or hold and a motivated named light
-  source, carried from the `seedance-shot-design` plan. Describe depth layers
-  only when useful; preserve intentional minimal framing and source composition.
-- Give each scene a purpose and observable progression from the supplied
-  material. Let its visual emphasis follow that purpose.
-- Use dynamic verbs over soft mood words, and state the camera move for every
-  shot. A static shot carries its recorded reason.
+  Record what must be seen or heard. A sustained state and ordered actions can share one take.
+- A plain-language ordinary shot is ready for prompt composition once the event, locks and required inputs are known. Preserve intentional minimal framing and source composition. Add a lens, move, light source or timing instruction when it serves the event or carries a confirmed choice.
 - Shot-density estimates are provisional, not duration floors or count ceilings.
   Preserve requested rhythm within verified request limits. Use assembly for
   exact cuts or demonstrated merging, reusing footage where possible; extra

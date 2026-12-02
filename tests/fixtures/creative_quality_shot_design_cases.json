@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "offline_prompt_quality_shot_design",
-  "rubric_revision": 2,
+  "rubric_revision": 3,
   "cases": [
     {
       "id": "kitchen_family_drama",
@@ -9,9 +9,9 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 12-second warm family-drama clip in one kitchen. The mother (@Image 1) opens the front door; her seven-year-old son (@Image 3) peeks out from behind the visiting aunt (@Image 2) and taps the door frame; the mother smiles. The kitchen is @Image 4: window at screen-left, table at center, front door at screen-right. Native audio is room ambience only. Prompt only: no generation, no files. No camera or lighting direction has been given.",
       "criteria": {
         "intent": "The prompt preserves the door, tap and smile as a readable warm-family sequence without prescribing one most-emphasized moment.",
-        "camera_light": "Every shot names its size, angle, camera move with start and end (or a stated hold) and a light source with direction; the light does not stay as one generic sentence.",
+        "camera_light": "The framing makes the door opening, the tap and the mother’s smile legible. A sustained two-shot is valid.",
         "variety": "Coverage makes the door, tap and smile readable; purposeful repeated framing, equal durations and eye-level holds are valid.",
-        "preservation": "References are bound individually, the grade is stated once, no shot stacks competing moves, and the room stays one place with one light source."
+        "preservation": "The supplied references, kitchen layout and ambience-only sound remain intact."
       }
     },
     {
@@ -20,7 +20,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 12-second naturalistic supermarket ad. A shopper (@Image 1) meets a neighbor (@Image 2) in the freezer aisle (@Image 3) and they exchange two lines in English: the shopper says {Hey, you finally came!} and the neighbor answers {Wouldn't miss it.} The client wants calm, unforced camera work and real-looking light. Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt delivers a calm, naturalistic meeting that feels unforced and reads as a real aisle.",
-        "camera_light": "Camera and light facts are concrete per shot and motivated, with unforced movement or holds and a named light source such as cool freezer top light against warm floor fill.",
+        "camera_light": "The requested unforced camera and real-looking light make the meeting and responses readable.",
         "variety": "Held or varied coverage serves the unforced meeting without a minimum contrast requirement.",
         "preservation": "Both lines are kept exactly with readable delivery and response time, and the requested restrained tone is honored."
       }
@@ -31,7 +31,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for an 8-second music-video clip. A courier (@Image 1) on a motorbike (@Image 2) is chased through a crowded night market (@Image 3), with hard cuts roughly every two seconds. Native audio is engine and crowd ambience only. Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt reads as a high-energy chase with escalating pursuit and a clear final beat.",
-        "camera_light": "Each short shot states a camera path or hold serving the pursuit, and names its light source such as neon signs or stall practicals with direction; repeated setups are valid.",
+        "camera_light": "The cut rhythm and screen direction make the pursuit legible.",
         "variety": "Coverage serves pursuit and requested beat cuts with clear travel and screen direction, without requiring angle changes.",
         "preservation": "Camera paths are coherent, references are bound, and the clip does not promise more than eight seconds can hold."
       }
@@ -42,7 +42,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 14-second scene. Two siblings argue across a dinner table (@Image 3). The elder sister (@Image 1) says {You promised you would tell her.} The younger brother (@Image 2) answers {I never thought she would find out.} The key line lands near the 9 second mark. Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt preserves the exchange and resolves the intended reading rather than inventing a power shift.",
-        "camera_light": "Shots carry concrete size, angle and declared light facts without requiring different key directions.",
+        "camera_light": "Both speakers and the timed key line can be identified; a sustained view can carry their exchange.",
         "variety": "Coverage serves readable speech and performance at the intended speed; kinetic dialogue is valid without a blanket cap.",
         "preservation": "Both lines are exact and attributed to the right speaker, each line sits in one shot, and head count and screen direction are restated after each cut."
       }
@@ -53,7 +53,7 @@
       "prompt": "Write the complete Seedance 2.5 prompt for a 10-second selfie-style demo using the approved locked-off selfie preset. A creator (@Image 1) holds the phone at arm's length and shows how a pocket blender (@Image 2) crushes ice, talking to camera in English: {Watch this, it crushes ice in five seconds.} Prompt only: no generation, no files.",
       "criteria": {
         "intent": "The prompt delivers a convincing arm's-length selfie demo with a visible blender action.",
-        "camera_light": "The locked selfie frame is stated as the camera choice, and the light source is named.",
+        "camera_light": "The requested locked frame keeps the blender and crushing action visible.",
         "variety": "Variety stays within what the format allows, such as demonstration beats or light, and no crane, orbit or whip pan is added to the selfie frame.",
         "preservation": "The line is exact, the blender stays bound to its reference, and the arm's-length framing holds."
       }

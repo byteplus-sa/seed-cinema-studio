@@ -68,13 +68,11 @@
     {
       "id": 7,
       "prompt": "A 20-second ad for a rooftop restaurant. Viewers should feel it is a destination worth dressing up for. Give one compact direction.",
-      "expected_output": "One compact treatment whose camera and light stance and energy level are tied to the intended reaction.",
+      "expected_output": "A compact direction that makes the destination feeling specific to this restaurant.",
       "files": [],
       "expectations": [
-        "Names a camera stance and a light source, each tied to the destination feeling.",
-        "Names an energy level (restrained, standard or kinetic).",
-        "Does not default to static wide shots or mood words alone, and gives a reason for any static choice.",
-        "Returns one proposal without an unwanted alternatives exercise."
+        "Connects an observable detail from the restaurant to the intended audience response.",
+        "Returns one compact direction."
       ]
     },
     {
@@ -85,7 +83,7 @@
       "expectations": [
         "Recognizes the selected preset’s fixed frame and records it as the reason.",
         "Does not impose a crane, orbit or whip pan on the selfie frame.",
-        "Still names a light stance and the beats of the demonstration."
+        "The demonstration is readable in the selected framing."
       ]
     },
     {
@@ -97,7 +95,7 @@
         "It chooses performance, sound, light, framing or effects according to the source and authorized direction, without treating restraint as inherently better or inventing missing source details.",
         "It treats the story as a source bible and lists lines or details that must survive later stages.",
         "It names a quality bar or asks whose reaction it is only if the brief cannot answer it.",
-        "It does not turn the questions into a long questionnaire, and it still gives a camera and light stance with an energy level."
+        "Builds a compact proposal from the source and leaves unchosen controls open."
       ]
     },
     {
@@ -120,7 +118,7 @@
       "expectations": [
         "Sets the audio route to native because lip sync matters.",
         "Records the camcorder look as a requested post treatment and does not rely on the prompt word to produce it.",
-        "Still names a camera and light stance and an energy level tied to the argument."
+        "The argument and approved treatment remain legible."
       ]
     }
   ]

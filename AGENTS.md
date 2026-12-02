@@ -243,7 +243,8 @@ Only for an explicit micro-drama format or an existing micro-drama workflow:
 
 - Market-neutral: names, settings, wardrobe and dialogue come from the project's
   optional market card or confirmed brief, never from the reference series.
-- The profile retains Hook, Turn, Cliffhanger, 45 to 60 s, three scenes,
+- New micro-drama briefs set `profile_revision: 2`. Add `episode_recipe: serial` only when the serial recipe is selected. Existing unversioned projects retain revision 1.
+- The compatibility profile retains Hook, Turn, Cliffhanger, 45 to 60 s, three scenes,
   9:16 and a to-be-continued card as a disclosed optional template, not artistic
   acceptance gates. Settle its use under the existing approval mode; confirmed
   brief or market-card choices override it. General narrative inherits none of it.
@@ -266,9 +267,7 @@ Only for an explicit micro-drama format or an existing micro-drama workflow:
   explicitly selected. Quiet, wordless and observational work need not gain
   a reversal, emotion change or reaction close-up to pass. Preservation-only
   edits inherit acting; static assets do not acquire performance requirements.
-- Plan each shot with duration, size, angle, move, lens intent and a named light
-  source. Preserve quiet held shots and wordless scenes when the brief calls for
-  them; record their directing rationale.
+- Write an ordinary shot directly with `seedance-prompt` from its event or sustained state, source locks and what the audience must see or hear. Record that direction in the existing scene and shot files. Use `seedance-shot-design` for requested coverage, difficult staging or a diagnosed readability problem. Choose camera, lens, light and pace independently when useful.
 - Body energy follows approved intent, separately from camera energy and edit
   rhythm. Speech needs readable performance, not a kinetic cap. Coverage may
   repeat framing, eye level and equal lengths without turn or standout-image

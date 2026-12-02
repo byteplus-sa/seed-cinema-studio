@@ -6,6 +6,7 @@ import importlib
 import json
 import math
 import re
+import subprocess
 import sys
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -461,6 +462,73 @@ def approval_matches(root: Path, ref: dict[str, Any], target: Path) -> bool:
         return False
 
 
+def observation_intervals(path: Path) -> dict[str, list[tuple[float, float]]]:
+    result = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries", "format=start_time,duration:stream=codec_type,start_time,duration",
+        "-of", "json", str(path),
+    ], capture_output=True, text=True, check=True, timeout=20)
+    data = json.loads(result.stdout)
+    container = data["format"]
+    origin = float(container.get("start_time", 0))
+    duration = float(container["duration"])
+    if not math.isfinite(origin) or not math.isfinite(duration) or duration <= 0:
+        raise ValueError("Invalid playback duration")
+    intervals: dict[str, list[tuple[float, float]]] = {"picture": [], "sound": []}
+    for stream in data["streams"]:
+        channel = {"audio": "sound", "video": "picture"}.get(stream["codec_type"])
+        if channel is None:
+            continue
+        start = float(stream.get("start_time", origin)) - origin
+        end = start + float(stream["duration"]) if "duration" in stream else duration
+        if math.isfinite(start) and math.isfinite(end):
+            intervals[channel].append((max(0.0, start), min(duration, end)))
+    return intervals
+
+
+def critical_event_findings(
+    root: Path, subject_path: str, checks: list[dict[str, Any]], method: str
+) -> list[Finding]:
+    subject = Path(subject_path)
+    if subject.suffix.lower() not in {".mp4", ".mov", ".webm", ".mkv"}:
+        return []
+    manifest = subject.with_name("shot.md")
+    if manifest.parts[0] != "scenes" or not ((root / manifest).exists() or (root / manifest).is_symlink()):
+        return []
+    try:
+        text = contained_path(root, manifest.as_posix()).read_text()
+        events = parse_frontmatter(text).get("critical_events", {}) if text.startswith("---") else {}
+    except (OSError, ValueError, TypeError, YAMLError) as error:
+        return [Finding("approval.passing_review", f"Unreadable shot criteria: {error}")]
+    if not isinstance(events, dict) or not all(
+        isinstance(name, str) and name.strip() and channel in ("picture", "sound")
+        for name, channel in events.items()
+    ):
+        return [Finding("approval.passing_review", "critical_events must map each event to picture or sound")]
+    if not events:
+        return []
+    try:
+        intervals = observation_intervals(contained_path(root, subject_path))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        return [Finding("approval.passing_review", f"Cannot verify critical-event playback times: {error}")]
+    methods = {step.strip().casefold() for step in method.split(",")}
+    findings = []
+    for name, channel in events.items():
+        rows = [row for row in checks if row["criterion"] == name]
+        observation = rows[0] if len(rows) == 1 else {}
+        timestamp = observation.get("observed_at_s")
+        if not (
+            observation.get("status") == "pass" and observation.get("perception") == channel
+            and (type(timestamp) is int or (type(timestamp) is float and math.isfinite(timestamp)))
+            and any(start <= timestamp < end for start, end in intervals[channel])
+            and (channel != "sound" or "listening" in methods)
+            and observation["evidence"].strip()
+        ):
+            findings.append(Finding(
+                "approval.passing_review", f"Critical event needs one in-range {channel} observation from the recorded inspection: {name}"
+            ))
+    return findings
+
+
 def candidate_review_findings(
     root: Path, review: Any, subject_path: str, subject_sha256: str
 ) -> list[Finding]:
@@ -488,6 +556,7 @@ def candidate_review_findings(
                 "Review contains a failed or incomplete check",
             )
         )
+    findings.extend(critical_event_findings(root, subject_path, review["checks"], review["inspection_method"]))
     method = review["inspection_method"].lower()
     suffix = Path(subject_path).suffix.lower()
     if suffix in (".mp4", ".mov", ".mkv", ".webm") and not any(

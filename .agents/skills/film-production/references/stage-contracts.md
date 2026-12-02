@@ -82,8 +82,7 @@ when a validated manifest is present.
 Required output: independent `approval_mode` and `review_mode`, audience, format, runtime, aspect ratio,
 delivery resolution, story objective, tone, creative constraints, known rights
 constraints and unresolved questions recorded in `project.md`.
-Confirmed directorial defaults (structure, energy level, camera and light
-stance, lens, grade, pacing, acting, staging, medium, audio) from
+Applicable confirmed directing choices from
 `brief-intake` persisted as a `locked` block in `project.md` frontmatter. The
 brief also records:
 
@@ -144,28 +143,9 @@ ledger. Feed readability needs into shot design and reconcile any conflicts.
 Use `series-continuity` to distinguish identity from mutable state and character
 knowledge, with source hashes and scripted/observed/unknown status. Unit scene
 membership follows the manifest; machine IDs remain globally unique.
-For every narrative, ad, micro-drama, music-video or showcase scene it also
-requires a shot plan from `seedance-shot-design` in the scene file's
-`## Shot plan` section: per shot, duration, size, angle, camera move, lens
-intent and a named light source with key side, the energy level, and where each
-confirmed project axis appears. All formats choose coverage from the idea,
-not angle, turn, standout-image or five-second quotas. Additional generated
-clips require creative authorization. Shot-density estimates
-are provisional: preserve requested rhythm within verified request limits.
-Plan exact cuts in assembly where needed, reusing suitable footage; short
-durations alone do not require more generation. A long action with
-people that would need extension is planned as short single passes held by a
-blocking map unless `asset://` Virtual Portrait identities are available. The plan is `draft` until the scene's locations
-are approved in Stage 3 and is revalidated before Stage 6. A scene that is exempt
-(user lock, static-by-design format, an explicit per-shot camera plan from another skill, plate
-for cutdown, source-preserving edit, extension continuation, or no video shot)
-records its `static_reason` instead. The `scene-breakdown` stage lists
-every scene/shot manifest (each shot becomes an outline frame in the Studio
-storyboard), its shot plan section, and its required production-input inventory.
+For an ordinary shot, capture the intended event, existing locks, what the audience must see or hear and required inputs in the current scene and shot manifests. This is sufficient to compose directly. Store each decisive outcome in `shot.md` as described in the production policy. A selected coverage or staging specialist can add a detailed `## Shot plan`. Carry confirmed axes, performance beats and source timing. Shot-density estimates are provisional. Preserve requested rhythm within verified request limits and revalidate approved locations before submission. Additional generated clips require authorization. Keep existing stage ledgers and list the scene/shot manifests that supply the outline frames.
 
-Exit: every planned scene has observable action, a draft shot plan or a recorded
-exemption, and an inventory of required production inputs, with missing
-approvals recorded as unresolved.
+Exit: each scene has readable direction, its required inputs and any pending approvals recorded.
 
 ## 3. Canon and elements
 

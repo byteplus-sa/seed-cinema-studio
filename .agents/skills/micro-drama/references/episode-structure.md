@@ -67,7 +67,7 @@ A resolved or deliberately ambiguous ending may instead serve the approved brief
 
 A market writer skill or the author supplies:
 
-1. `slug`, title, market, language and register, formula.
+1. `slug`, title, market, language and register, and any selected formula.
 2. Logline in one sentence.
 3. Cast table: name, age, look, wardrobe, always-worn items, role.
 4. Locations: layout, light, time of day, geography-critical landmarks.

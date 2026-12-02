@@ -5,7 +5,9 @@ Write the bible first, lock it, then write each episode brief with
 [the episode brief template](episode-brief.md). A bible is story material only; it
 names no model, task or file.
 
-## Template
+For a recurring series, record the shared cast, setting, approved format and state carried between episodes. An anthology or a deliberately repeated episode shape can use a simple ordered list of stories and their intended endings. The hidden-truth ladder below is an example for a selected reveal-driven serial.
+
+## Selected serial template
 
 ```text
 ## <slug> — "<Series title>" (<main formula> + <supporting formula>)
@@ -26,7 +28,7 @@ Ladder:
 Open choices for the owner: <ending: closed or season cliffhanger>, <tone>, <purpose>.
 ```
 
-## Rules
+## Techniques for the selected serial
 
 - **One spine, one hidden truth.** Every episode ends on a question that the
   ladder answers later; no question is answered before the episode that owns it.

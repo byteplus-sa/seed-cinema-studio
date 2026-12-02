@@ -256,17 +256,9 @@ Require `acting.plan_bound` and applicable `fight.readable_exchange` checks.
 Actual playback/listening must establish critical performance beats before
 take selection or promotion; a correct transcript is insufficient.
 
-At the scene breakdown stage, run `seedance-shot-design` for every narrative,
-ad, micro-drama, music-video or showcase scene before any shot prompt is
-written, and store the plan in the scene file's `## Shot plan` section. The
-plan stays `draft` until the scene's locations are approved, then is
-revalidated before shot generation. An exempt scene records its
-`static_reason`. The plan carries the project's confirmed camera, lens,
-lighting, pacing and energy axes into the shot lines or records a scene
-override. At shot generation, inspect each take against project-specific
-artistic criteria: a lost critical event or required response is a hard failure,
-not a missing optional move or turn label. Record less material differences.
-Coverage suggestions never authorize extra generated clips or spending.
+For ordinary shots, write the event or sustained state, supplied locks and what the audience must perceive in the existing scene and shot record. Compose the prompt directly with `seedance-prompt`. Select `seedance-shot-design` for a requested shot list, complex staging, continuity or a specific readability failure. Keep historical detailed plans and source-preserving exemptions. Revalidate the required inputs and confirmed axes before submission. Existing performance review and stage checkpoints apply.
+
+An ordinary shot can be reviewed in prose. For a non-negotiable visible or audible story event, declare it in `shot.md` and record a timecoded observation when selecting the take (see the production policy). A lost critical event or required response is a hard failure. A changed ending requires a separate creative decision. Check listening-dependent outcomes from actual sound. Missing playback is incomplete; optional coverage never authorizes extra clips.
 
 ## Approval and cost reporting
 

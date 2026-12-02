@@ -31,8 +31,7 @@ names, lines or limits.
 Output per episode: the brief fields in
 [the episode brief template](references/episode-brief.md), with dialogue in
 `{braces}` and a subtitle translation for every line not in the subtitle
-language. For batches, choose a different format for each episode unless the
-user asks otherwise.
+language. For batches, preserve selected season signatures. Vary structure when the commission calls for different treatments.
 
 ## Procedure
 

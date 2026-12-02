@@ -30,7 +30,9 @@
           "criterion": {"type": "string", "minLength": 1},
           "status": {"enum": ["pass", "fail", "incomplete", "not_applicable"]},
           "evidence": {"type": "string", "minLength": 1},
-          "score": {"type": "number", "minimum": 0}
+          "score": {"type": "number", "minimum": 0},
+          "perception": {"enum": ["picture", "sound"]},
+          "observed_at_s": {"type": "number", "minimum": 0}
         },
         "additionalProperties": false
       }

@@ -273,6 +273,9 @@ def validated_review(root, review_path, review_sha256, subject_path, subject_sha
         raise SelectionError('Candidate review references another artifact')
     if review['artifact_sha256'] != subject_sha256:
         raise SelectionError('Candidate review artifact hash changed')
+    findings = integrity_module().critical_event_findings(root, subject_path, review['checks'], review['inspection_method'])
+    if findings:
+        raise SelectionError(findings[0].message)
     suffix = Path(subject_path).suffix.lower()
     method = review['inspection_method'].lower()
     if suffix in {'.mp4', '.mov', '.mkv', '.webm'} and not any(word in method for word in ('playback', 'temporal')):

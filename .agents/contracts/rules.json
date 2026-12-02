@@ -100,9 +100,9 @@
         "narrative_video"
       ],
       "owner_path": ".agents/contracts/production-policy.md",
-      "summary": "A narrative, ad, micro-drama, music-video or showcase shot carries a recorded shot plan with duration, size, angle, camera move, lens intent and a named light source with its key side, or a recorded static reason.",
+      "summary": "The shot prompt preserves its intended event or sustained state, observable target and confirmed locks. Carry selected specialist coverage when the scene needs it.",
       "exceptions": [
-        "User lock, static-by-design format (a preset or mode whose camera block explicitly fixes the frame; a selfie, review or unboxing label alone leaves the camera open), explicit per-shot camera plan from another skill (a pin plan; a music-video genre lock is vocabulary, not an exemption), plate for cutdown, source-preserving edit, extension continuation, or no video shot record the exemption instead."
+        "Use the direct shot direction for ordinary coverage. Preserve supplied source frames, timing, and camera locks. Audio-only work has no shot to check."
       ]
     },
     {
@@ -114,7 +114,7 @@
       "owner_path": ".agents/skills/seedance-shot-design/SKILL.md",
       "summary": "Coverage and duration serve approved action, audience attention and readable response. Repeated framing, eye-level scenes, equal durations and sustained holds are valid; no angle, turn, standout-image or sequence quota applies.",
       "exceptions": [
-        "A single continuous take records its motivated hold or camera path and declared light instead of neighbor contrast.",
+        "A continuous take can express the intended event without a neighbor contrast or a lighting recipe.",
         "A shot plan derived from another skill's camera plan treats these checks as advisory."
       ]
     },

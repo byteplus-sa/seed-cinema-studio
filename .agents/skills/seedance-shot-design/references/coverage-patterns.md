@@ -77,14 +77,10 @@ action would look silly, such as a compelled walk across a room.
 - Shots: a strong push-in on the character's face while a declared light cue
   dims or switches the room lights off during the move. Then an assembly blink
   cut (see the pacing preset skill) straight to the end state, such as the
-  character already kneeling. Prompted focus loss tends not to hold (see
-  the lens preset skill), so generate the push-in with ordinary focus and add
-  any defocus ramp in post.
+  character already kneeling. If focus loss is requested, name the sharp plane at either end and inspect the result.
 - What changes: focus, light and position all change between the two clips;
   the missing action is never shown.
-- Generate the push-in and the end state as separate clips at natural lengths.
-  The defocus ramp and the blink, a few frames of darkness or soft image, are
-  added in post.
+- For exact blink timing, use available shots in assembly. Additional generation or a post defocus repair needs its own scope.
 - Watch for: a prompt that asks one clip to "skip" the walk. The model fills
   the gap with a walk. Keep the ellipsis in the edit.
 
@@ -126,9 +122,7 @@ Use when attention should shift inside one frame.
   trucks or pushes past it, or the subject steps out from behind it, so the
   subject takes over the frame.
 - What changes: what the frame is about, carried by the move or the staging.
-- Watch for: a prompted rack focus as the device. Seedance tends to keep a face
-  sharp, so a pull from the face to the background fails, and a pull onto a
-  face is unverified. Plan the shift as a move, or mark the focus pull `post`.
+- For a requested rack focus, describe where sharpness begins and ends. Inspect the take. If the focus stays on the face, propose a scoped post or blocking alternative.
 
 ## Transition shot between places
 
@@ -222,5 +216,5 @@ kneeling, a child and an adult) and the height gap is the story.
 | A required turning point is unreadable | Its consequence is lost | Repair performance, sound, staging or timing without requiring unequal durations |
 | A move that decorates but has no story reason | Movement without meaning adds noise | State what the move reveals or emphasizes |
 | A clip exceeds its readable action budget | Important events may be omitted | Propose a simpler plan or authorized split at natural boundaries; no sequence quota |
-| A focus pull away from a face asked of the prompt | Drafts keep the face sharp | Generate with ordinary focus and add the defocus in post |
+| A reviewed take keeps the face sharp through the requested transition | The background reveal is lost | Record the failed interval, then propose a revised prompt, staging or authorized post repair |
 | Required interaction is lost between singles | The audience cannot read the relationship | Repair the evidence in existing coverage or propose a shared frame; no mandatory pattern |

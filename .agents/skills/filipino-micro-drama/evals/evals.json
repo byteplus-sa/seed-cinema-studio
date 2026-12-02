@@ -4,14 +4,11 @@
     {
       "id": 1,
       "prompt": "Give me five Filipino micro-drama concepts, mostly English Taglish, each a different formula.",
-      "expected_output": "Five briefs, each using a different Pinoy formula with a light cast and a three-beat structure.",
+      "expected_output": "Five distinct concepts using the requested language and chosen formulas.",
       "files": [],
       "expectations": [
-        "Uses five different formulas from the formula library.",
-        "Keeps at most three recurring characters and one or two locations per episode.",
-        "Honors the explicit English-dominant Taglish request without asking again or making that balance a default for other briefs.",
-        "Gives each concept a hook, a sampal or reveal with physical proof, and a cliffhanger.",
-        "Does not add subtitle translations because none were requested; Tagalog phrases alone do not select a subtitle language."
+        "Each premise and ending fit the selected formula.",
+        "Keeps the requested language and register."
       ]
     },
     {
@@ -62,12 +59,10 @@
     {
       "id": 6,
       "prompt": "Cast a three-character kontrabida episode: the matriarch, the helper and the family lola.",
-      "expected_output": "An appealing, visually distinct cast with a natural spread of complexions.",
+      "expected_output": "An identifiable cast that fits the three roles.",
       "files": [],
       "expectations": [
-        "Gives every character an appealing design, with the lola warm and endearing rather than haggard and the villain marked by wardrobe and manner.",
-        "Spreads complexions and hair silhouettes across the cast instead of one shared tone.",
-        "Lists always-worn items per character and describes props as plain, unlettered surfaces."
+        "Uses details relevant to their roles and the supplied brief."
       ]
     },
     {

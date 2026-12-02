@@ -24,37 +24,25 @@ Output per episode: the brief fields below, with dialogue in `{braces}`.
 Provide subtitle translations only when requested, and only in the requested
 target languages; preserve the locked dialogue separately. If subtitles are
 requested without a target language, ask before translating. Do not add
-translations merely because dialogue contains Tagalog. For batches, choose a
-different formula for each episode unless the user asks otherwise.
+translations merely because dialogue contains Tagalog. Preserve recurring format and season signatures when selected. Offer distinct treatments when the brief asks for variety.
 
 ## Procedure
 
 1. **Plan a series first.** For 6-10 connected episodes, write the bible with
    [the series bible template](references/series-bible.md) before any episode brief.
-2. **Choose the formula.** Use [formulas](references/formulas.md). Match it to
-   the audience and to what can be staged with at most three recurring
-   characters and one or two locations.
-3. **Build the beats.** Hook in the first 3 s, then the setup, the sampal or
-   reveal with physical proof, and a cliffhanger held on a close-up. Keep each
-   scene to 3–5 short lines when the requested delivery fits. About 2.2 words
-   per second is an English planning estimate, not a universal gate. Use
-   measured delivery or a native-language-informed read with pauses, onset and
-   tail; preserve exact text and propose retiming before authorized rewrites.
+2. **Choose a structure from the brief.** Locale and language can stand alone. Preserve a resolved reunion, observational scene or continuing serial as requested. Use the [formulas](references/formulas.md) when the user selects one or requests options.
+3. **Build the beats.** Choose the cast, setting, progression and ending from the story. An early hook, physical proof or held close-up belongs to a selected recipe. Use measured delivery or a native-language-informed read with pauses, onset and tail; preserve exact text and propose retiming before authorized rewrites.
 4. **Write the dialogue.** Follow [Taglish dialogue](references/taglish-dialogue.md):
    preserve the requested language and locked wording, including plot-critical
    Tagalog words. Do not assign content to English or feeling to Tagalog by
    default. Keep lines speakable in the chosen register; use listening evidence
    to diagnose delivery problems, not language density or ASR difficulty alone.
-5. **Cast the characters.** Make every character appealing on a phone screen:
-   bright eyes and soft, readable faces, elders warm and endearing rather than
-   haggard, villains marked by wardrobe and manner. Spread a natural range of
-   complexions and hair silhouettes across the cast so each reads distinctly.
+5. **Cast the characters.** Carry confirmed identities and choose observable distinctions that serve their roles, including shared resemblance when called for.
 6. **Dress the world.** Use [visual signifiers](references/visual-signifiers.md)
    for settings, props, wardrobe and look. Everything is fictional: no real
    brands, plain unlettered surfaces instead of signage, no celebrity likeness.
 7. **Lock the brief.** Use [the episode brief template](references/episode-brief.md)
-   and state the formula, the logline and the cliffhanger question in one line
-   each.
+   and state the logline, intended ending and any selected season signature. Dialogue becomes locked through the production’s approval mode.
 
 ## Boundaries
 
