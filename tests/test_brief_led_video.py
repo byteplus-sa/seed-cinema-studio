@@ -130,3 +130,56 @@ class BriefLedVideoTests(unittest.TestCase):
             verify([{**visual, "status": "fail", "evidence": "Remained on table"}, sound], False)
             verify([{"criterion": "Picture and story", "status": "pass", "evidence": "Looks good"}], False)
             verify([visual, visual, sound], False)
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "media inspection needs ffmpeg")
+    def test_matroska_event_cannot_outlive_its_stream_when_header_duration_is_absent(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            scene = root / "scenes/scene-01/shot-010"
+            scene.mkdir(parents=True)
+            video = scene / "take.mkv"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=size=16x16:duration=4",
+                            "-f", "lavfi", "-i", "sine=duration=1", "-c:v", "libx264", "-c:a", "aac",
+                            str(video)], check=True)
+            (scene / "shot.md").write_text("---\ncritical_events:\n  Clink: sound\n---\n")
+            relative = video.relative_to(root).as_posix()
+            check = {"criterion": "Clink", "status": "pass", "evidence": "Audible strike", "perception": "sound"}
+            for observed, valid in ((0.5, True), (3, False)):
+                with self.subTest(observed=observed):
+                    findings = validate_request.critical_event_findings(
+                        root, relative, [{**check, "observed_at_s": observed}], "temporal playback, listening",
+                    )
+                    self.assertEqual(not findings, valid)
+
+    def test_legacy_draft_status_requires_a_review_when_shot_declares_events(self):
+        fixture = request_fixtures.PrepareRequestTests()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        fixture.register_draft()
+        self.assertEqual(fixture.run_cli(fixture.promotion_argv())[0], 0)
+        shot = (fixture.root / fixture.prompt).with_name("shot.md")
+        for declaration in ("{Ribbon caught: picture}", "[Ribbon caught]"):
+            shot.write_text(f"---\ncritical_events: {declaration}\n---\n")
+            code, result = fixture.run_cli(fixture.promotion_argv())
+            self.assertEqual(code, 1, result)
+            self.assertIn("seedance.draft_promotion_source", fixture.promotion_rules(result))
+
+        fixture.register_draft(extensions={})
+        self.assertEqual(fixture.run_cli(fixture.promotion_argv())[0], 1)
+
+    def test_legacy_reference_requires_a_decision_when_its_take_declares_events(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            folder = root / "scenes/scene-01/shot-010"
+            folder.mkdir(parents=True)
+            media = folder / "take.mp4"
+            media.write_bytes(b"selected legacy take")
+            shot = folder / "shot.md"
+            ref = {"path": media.relative_to(root).as_posix(), "sha256": hashlib.sha256(media.read_bytes()).hexdigest(),
+                   "role": "reference_video", "binding": "@Video 1", "approval_evidence": {
+                       "field": "selected_variant", "manifest": shot.relative_to(root).as_posix(),
+                   }}
+            for extra, valid in (("", True), ("critical_events: {Ribbon caught: picture}\n", False)):
+                shot.write_text(f"---\nselected_variant: take.mp4\n{extra}---\n")
+                findings = validate_request.reference_findings(root, [ref], "@Video 1")
+                self.assertEqual(not findings, valid)

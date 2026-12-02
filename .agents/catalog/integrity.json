@@ -476,7 +476,7 @@
     ".agents/skills/seedance-shot-design/agents/openai.yaml": "3a946e2c0668e3dcb8474b8aa7c88e2939dd31d3dece3efe4f65df0ca7413382",
     ".agents/skills/seedance-shot-design/evals/evals.json": "6917da740a901b8a67d2b0509c7515e030fa52cac063294b93bc102f6f84ec1e",
     ".agents/skills/seedance-shot-design/references/coverage-patterns.md": "ea1e95fb25b1b707b6729ba2cdbdd75211cfeca1ab1921fcf3481adb8e9c64d7",
-    ".agents/skills/seedance-shot-design/references/framing.md": "d42729ed23a9f46af9f93907a0d5f8619de1b529554da847aa161f51ee18d328",
+    ".agents/skills/seedance-shot-design/references/framing.md": "fc7a0ac1b65b82d0fd0d03f3fc1cdca95555c81804deebbfdbe6825f3620b5e8",
     ".agents/skills/seedance-shot-design/references/shot-plan-format.md": "67251c2d4cfaf86e27bcc0680e7838ca22204d72a7933ff26fdfd2ae00db7976",
     ".agents/skills/seedance-shot-design/references/worked-repairs.md": "da8ca8e967e2b5e2da478a57d81d3a3a8a3eda7a53748f090f08af5114f32a9b",
     ".agents/skills/seedance-virtual-portrait/SKILL.md": "663af867660c697e746f22d3efa9da40395fda6e7c1ff271d313f4d3bff8fa6c",
