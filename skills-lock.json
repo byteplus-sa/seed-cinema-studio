@@ -220,17 +220,12 @@
       "skillPath": ".agents/skills/seedance-lighting-presets/SKILL.md",
       "computedHash": "5719b1e09b5f017f68f51bc7e9378063784d3107b2a64b813b37348377eb4beb"
     },
-    "seedance-motion-recast": {
+    "seed-genjutsu": {
       "source": "./local",
       "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-motion-recast/SKILL.md",
-      "computedHash": "0d1d76597f37519b4095be9945c93ad070cd39d0095c9779dec9ba19f6954567"
-    },
-    "seedance-object-swap": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-object-swap/SKILL.md",
-      "computedHash": "cf06b1e0b285fb5f16f619601acc93d4f67f26b0296659283424e54ed60d0597"
+      "skillPath": ".agents/skills/seed-genjutsu/SKILL.md",
+      "sourceNotes": "Authorized local consolidation of seedance-object-swap, seedance-motion-recast and seedance-restyle from Cinema at 6b82bdb7c2329cd980be56cec8ebc95cfaef3eba. Original eval assertions are preserved with mode-prefixed IDs. Destination-owned policy retained; no absent transformation bundles imported.",
+      "computedHash": "f254e8fd48ffd07dd2a06ca0846d18083f363b6dd0c8803f072c663be4e18514"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -255,12 +250,6 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt-25-filipino/SKILL.md",
       "computedHash": "b6e5f2fb3c5994e7ac20f729dc625cf5a2ca26c87f8eaed540e75849cabcdf8b"
-    },
-    "seedance-restyle": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/seedance-restyle/SKILL.md",
-      "computedHash": "e7f3bc2364c0999d60ded3e3f06b569cfc3bca4d27af4fddb32af34a8d9ffc49"
     },
     "seedance-shot-design": {
       "source": "./local",
@@ -346,7 +335,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "3be0c8e68c12c1256fe64135feaff381ae7a889a74b2281ad33cb0f449c978bc"
+      "computedHash": "cef87ef9fc84a9123f538cc06de87532b79bea08077f4afe3dda321f1afdd2ee"
     },
     "blocking-map": {
       "source": "./local",

@@ -143,6 +143,24 @@ Prompt-only review never authorizes generation or extra samples.
     charting/design with editable copy. Provider layer decomposition/OCR is
     unavailable through the current MCP tool; do not invent controls or layers.
 
+31. **Restyle/motion visual reference.** Review the image stage of the
+    [visual-reference contract](../../seed-genjutsu/references/visual-reference.md)
+    when applicable. Seedream 5.5 takes actual unmodified full source-frame
+    Image1 and optional supplied refs Image2+ in declared style/identity/scene
+    roles; verify frame-only synthesis if no refs. The approved brief defines
+    absent-ref looks without inventing unclear targets or bypassing canon.
+    Restyle preserves identities/layout/place; style refs import no
+    people/composition. Motion uses explicit per-subject target mappings,
+    target anatomy/wardrobe over donor, coherent contacts/occlusions and no
+    donor identity/scenery where replaced. Verify the complete intended video
+    combination before dependent assets, not only image-stage support.
+    Default-on is not authorization; explicit off/words-only/no-image-generation
+    wins. Existing sampling/review policy applies. Caller selection and current
+    output hash precede use as scene appearance only, never first_frame, editing
+    master, mask or motion authority. Unavailable support stays pending;
+    preserve pins/conflicts and stale dependent reviews on changed inputs.
+    Character swaps retain their separate identity-first recipe.
+
 ---
 
 ## Seedream storyboard

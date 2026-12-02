@@ -1,0 +1,281 @@
+# Swap Templates
+
+Focused reference for `seed-genjutsu` (object-swap mode). Read [the mode guide](object-swap.md) and [the entrypoint](../SKILL.md)
+for routing and parameters, and [swap contract](swap-contract.md) for the facts
+each template needs.
+
+- [Shared rules](#shared-rules)
+- [Product swap](#product-swap)
+- [Outfit swap](#outfit-swap)
+- [Character swap](#character-swap)
+- [Prop or object swap](#prop-or-object-swap)
+- [Location swap](#location-swap)
+- [Worked example: hand-held can to product](#worked-example-hand-held-can-to-product)
+
+## Shared rules
+
+Fill every `<...>` from source inspection or the subject map. Preserve audio
+by default with operation-specific capability verification:
+
+```text
+[Audio]
+Preserve the source soundtrack and its timing; change only the requested picture.
+```
+
+Add the face-protection line whenever a face stays visible:
+`Real human skin with pores and catchlights — never waxy, smoothed, or warped.`
+For a stylized source, describe its own surface quality instead.
+
+Keep the original and full timeline unchanged. Verify current route constraints
+before setting duration or preparing media; no automatic 8n+1 trim, whole-second
+rounding, padding or retiming. An adaptation requires current capability evidence
+and specific user approval, with its source span, derivative hashes and audio
+consequences recorded. No mute, extract or mux is required for unchanged native
+sound. Exact-master transport and audio edits remain explicitly scoped.
+
+## Product swap
+
+```text
+[Edit Goal]
+Edit @Video 1. Change only <original product, observable descriptors> to the
+<target product> from @Image 1.
+
+[Source Video Role]
+@Video 1 is the sole editing master. It defines the people, their hands and
+performance, the scene, camera position and movement, cuts, motion path,
+occlusion relationships and event order.
+
+[Target Reference Role]
+@Image 1 defines only the <target product>'s shape, proportions, material,
+colour and label layout. Do not use its background, surface or lighting.
+
+[Edit Scope]
+Modify only the <original product>. The entire video contains exactly one
+<target product>. The original <product> is fully replaced in every frame;
+only the <target product> appears. Do not modify <people, hands, wardrobe,
+set dressing, background>.
+
+[Timeline Inheritance]
+The <target product> inherits every appearance, motion, occlusion and exit of
+the <original product>, including timing, duration, path and speed changes.
+Except for the product, keep all people, props, scene content, camera
+movements, cuts and event order from @Video 1 unchanged.
+
+[Contact and Occlusion]
+<At about 0:NN, grip / contact / occlusion event and how the target behaves.>
+
+[Content to Preserve]
+Keep identity, facial expression, hands, mouth movement and lighting from
+@Video 1. The <target product> takes the key light and reflections of its
+surroundings.
+```
+
+## Outfit swap
+
+```text
+[Edit Goal]
+Edit @Video 1. Change only <person descriptor>'s <original garment> to the
+<target garment> from @Image 1.
+
+[Source Video Role]
+@Video 1 is the sole editing master. It defines the person's identity, body,
+pose, movement, the scene, camera, cuts and event order.
+
+[Target Reference Role]
+@Image 1 defines only the <target garment>'s cut, fabric, colour, pattern and
+closures. Do not use the mannequin, background or lighting in the image.
+
+[Edit Scope]
+Modify only the <original garment> on <person descriptor>. The person wears
+exactly one <target garment>. The original <garment> is fully replaced in
+every frame; only the <target garment> appears. Keep <face, hair, skin,
+accessories, other garments, other people> exactly as in @Video 1.
+
+[Timeline Inheritance]
+The <target garment> follows every movement of the body: folds, stretch and
+sway match the pose changes, timing and speed of @Video 1. Where arms, hair or
+props cover the garment, the same area stays covered for the same duration.
+
+[Content to Preserve]
+Keep the person's identity, accessories, performance, mouth movement, camera
+and lighting from @Video 1.
+```
+
+Name accessories (glasses, jewellery, bag straps, watch) individually in the
+preserve list so they neither vanish nor migrate onto the new garment.
+
+## Character swap
+
+Resolve [scene-image policy and preparation](scene-image.md) first. The enabled
+recipe uses one approved individual identity view and one selected scene still;
+explicit off retains direct target views. Never substitute one role for another.
+For either branch, if the brief says keep source clothing, replace wardrobe
+and accessory clauses with the named source clothing locks, retaining target
+identity and body proportions. Other swap-class templates are unchanged.
+
+### Scene image on (default)
+
+Stage one uses the still prompt in [scene image](scene-image.md#still-prompt).
+Stage two remains pending until the caller selects the still and verifies the
+full simultaneous combination. `@Image2` is the generated scene, not stage
+one's unmodified source frame; label the scene slot pending in prompt-only work.
+
+```text
+[Edit Goal]
+Edit @Video1. Replace only <original person, position + clothing + action>
+with exactly one <target character> identified by @Image1, using @Image2
+for the replacement's in-scene appearance.
+
+[Source Video Role]
+@Video1 is the sole editing master and the authoritative source for motion,
+camera, timing, performance, gestures, gaze changes, mouth movement, entrances,
+exits, contacts, occlusions, the scene, all other people and cuts.
+
+[Target Reference Role]
+@Image1 defines identity, hair, target body proportions, clothing and accessories.
+Ignore its background, pose and lighting.
+@Image2 defines scene appearance only: how that target looks in the original
+scene's lighting and placement. Its frozen pose does not direct motion, camera
+or timing. Never use @Image2 as first_frame, mask or editing master.
+Ignore unrelated still artifacts; @Video1 remains authoritative outside the
+named replacement.
+
+[Edit Scope]
+Modify only <original person>. The entire video contains exactly one
+<target character> in this role, <per-cut visible counts if needed>.
+The original person is fully replaced in every frame; only <target character>
+appears in that role. Target body proportions and clothing win over source
+silhouette and outfit, wearing only <approved wardrobe and accessories>.
+No <unwanted source accessories> appear. Keep every other person unchanged.
+
+[Timeline Inheritance]
+<Target character> inherits every movement, gesture, gaze, mouth movement,
+entrance, exit and occlusion of the original person at the same timing and speed.
+Keep original camera paths, cuts and event order from @Video1.
+
+[Contact and Occlusion]
+<Measured contact/occlusion windows and anchors from the source>.
+Fit the target's own proportions into the inherited pose while preserving
+physical contacts, placement and depth ordering. Do not copy source anatomy,
+reveal occluded parts, move props or deform unrelated people to fit the target.
+
+[Content to Preserve]
+Keep all unrelated content, other identities, wardrobe, props, environment,
+camera, cuts and lighting from @Video1. The target takes the existing key light,
+reflections and contact shadows. <Surface-quality wording for the chosen medium>.
+
+[Audio]
+Keep the source soundtrack and timing unchanged; change only the requested picture.
+```
+
+### Scene image off (explicit)
+
+Only when preparation is explicitly off: `@Image 1` and `@Image 2` below are
+selected direct views of the same target. Omit unused views and renumber actual
+bindings; verify their full combination. No scene-image stage or pending slot.
+
+```text
+[Edit Goal]
+Edit @Video 1. Replace only <original person, position + clothing + action>
+with <target character> from @Image 1 and @Image 2.
+
+[Source Video Role]
+@Video 1 is the sole editing master. It defines the performance, body motion,
+gestures, gaze direction, mouth movement, timing, the scene, the other people,
+camera and cuts.
+
+[Target Reference Role]
+@Image 1 (close-up) defines <target character>'s face and hair. @Image 2 (full
+body) defines build, wardrobe and accessories. Do not use either image's
+background, pose or lighting.
+
+[Edit Scope]
+Modify only <original person>. The entire video contains exactly one
+<target character>. The original person is fully replaced in every frame;
+only <target character> appears in that role, wearing only the wardrobe and
+accessories shown in @Image 2. No <source accessories> appear. Keep every
+other person exactly as in @Video 1.
+
+[Timeline Inheritance]
+<Target character> inherits every movement, gesture, gaze, mouth movement,
+entrance, exit and occlusion of the original person, with the same timing and
+speed.
+
+[Content to Preserve]
+Keep all other people, the scene, camera, cuts and lighting from @Video 1.
+Real human skin with pores and catchlights — never waxy, smoothed, or warped.
+```
+
+## Prop or object swap
+
+```text
+[Edit Goal]
+Edit @Video 1. Change only <original prop, descriptors> to <target prop> from
+@Image 1.
+
+[Source Video Role]
+@Video 1 is the sole editing master. It defines the people, their handling of
+the prop, the scene, camera, cuts, motion path and event order.
+
+[Target Reference Role]
+@Image 1 defines only <target prop>'s shape, size, material and surface
+detail. Do not use its background or lighting.
+
+[Edit Scope]
+Modify only the <original prop>. The entire video contains exactly <N>
+<target prop>. The original <prop> is fully replaced in every frame; only the
+<target prop> appears. Do not modify <people, hands, other props, background>.
+
+[Timeline Inheritance]
+The <target prop> inherits every appearance, motion, occlusion and exit of the
+<original prop>, including timing, duration, path and speed changes, and its
+bounces, spins and contacts land at the same moments.
+
+[Contact and Occlusion]
+<Each hand-off, throw, catch or set-down with approximate time.>
+
+[Content to Preserve]
+Keep performance, camera and lighting from @Video 1.
+```
+
+For a thrown or fast-moving prop, state its path in screen terms ("arcs from
+lower left to the catch at upper right") so the target follows it rather than
+staying near its first position.
+
+## Location swap
+
+```text
+[Edit Goal]
+Edit @Video 1. Replace only the <original location, descriptors> behind
+<kept subjects> with the location from @Image 1.
+
+[Source Video Role]
+@Video 1 is the sole editing master. It defines <kept subjects>, their
+wardrobe, performance and lighting, the camera position and movement, cuts and
+event order.
+
+[Target Reference Role]
+@Image 1 defines only the new location's layout, materials, time of day and
+light direction. Do not use any people, vehicles or signage in the image.
+
+[Edit Scope]
+Modify only the environment. Exactly <N> people appear, as in @Video 1. The
+original <location> is fully replaced in every frame. Do not modify
+<kept subjects>, their clothing, hands or held props.
+
+[Timeline Inheritance]
+The new location follows the camera movement of @Video 1 with matching
+parallax: <near elements> pass faster than <far elements>. <Kept subjects>
+stay naturally grounded — no cut-out edge, no halo; rim light matches the key
+direction.
+
+[Content to Preserve]
+Keep every person's identity, performance, mouth movement and lighting from
+@Video 1. The new location's key light comes from <source key direction> with
+<colour temperature>, matching the light already on the subjects.
+```
+
+## Worked example: hand-held can to product
+
+Optional: read the [full worked example](swap-example.md) only when a
+concrete product-swap illustration is useful.
