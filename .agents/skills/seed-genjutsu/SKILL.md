@@ -1,6 +1,6 @@
 ---
 name: seed-genjutsu
-description: Write source-video swap, recast or restyle prompt packages, including default-on character scene-image preparation. Not for general edits, new shots, character creation or production execution.
+description: Write source-video swap, motion-transfer or restyle prompts with default-on scene-image preparation for characters, motion and restyle. Not for general edits, character creation or execution.
 ---
 
 # Seed Genjutsu
@@ -27,12 +27,16 @@ Character creation remains `seedream-character-sheet`; portrait preparation and
 managed asset handling remain `seedance-virtual-portrait`. These are routing
 hints for the caller, not sibling skills to load or invoke here.
 
-For character-class object swaps only, prepare the **default-on Seedream 5.5
-scene-image stage** using [scene-image guidance](references/scene-image.md).
-Explicit user off wins; other swap classes and modes remain unchanged.
-This is same-scene reference preparation, not character creation or generation
-authorization. Prompt-only returns two prompts with a pending selected-scene
-slot, without uploads or generation; the caller owns any authorized execution.
+Prepare the **default-on Seedream 5.5 scene-image stage** for character-class
+object swaps using [scene-image guidance](references/scene-image.md), and for
+restyle and motion transfer using [visual reference](references/visual-reference.md).
+The recipes have different input order: character identity then source frame
+versus full source frame then optional supplied refs. Explicit off, words-only
+or no-image-generation wins; a missing user image is not opt-out. Other swap
+classes and general edits/VFX do not acquire this recipe. This prepares
+references, not canon or generation authorization. Prompt-only returns two
+prompts with a pending selected-scene slot, without uploads or generation;
+the caller owns any authorized execution.
 
 ## Shared Contract
 
@@ -81,6 +85,7 @@ extra probe, generated reference, source adaptation or post-processing pass.
 | --- | --- |
 | Swap facts and class-specific wording | [Five-part contract](references/swap-contract.md), [templates](references/swap-templates.md) |
 | Character swap scene preparation, capability gate and two-stage handoff | [Scene image](references/scene-image.md) |
+| Restyle/motion frame-led still, optional refs, authority and reuse | [Visual reference](references/visual-reference.md) |
 | Swap output review | [Swap QA](references/swap-qa.md) |
 | Recast source inventory and dispositions | [Multi-subject mapping](references/multi-subject-mapping.md) |
 | Recast wording and appearance leakage | [Grammar](references/recast-grammar.md), [guards and failures](references/guards-and-failures.md) |
@@ -93,7 +98,8 @@ extra probe, generated reference, source adaptation or post-processing pass.
 Return the selected mode and requested delta; source facts and unresolved
 questions; ordered bindings with roles and available hashes; preservation
 locks; mode-specific counts, contact windows, dispositions or content inventory;
-paste-ready prompt; separate verified parameters; audio intent; applicable
+paste-ready prompt (two prompts and a pending scene slot when scene_image is on);
+separate verified parameters; audio intent; applicable
 draft rung and QA checks. Keep a supplied subject map hash-bound and resolve
 ambiguous mappings before an execution-ready package.
 

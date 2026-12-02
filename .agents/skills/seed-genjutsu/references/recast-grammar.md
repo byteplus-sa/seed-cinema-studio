@@ -4,6 +4,7 @@ Focused reference for `seed-genjutsu` (motion-recast mode). Read [the mode guide
 for mode selection, gates and caller responsibilities.
 
 - [Authority split](#authority-split)
+- [Scene image policy](#scene-image-policy)
 - [Core template](#core-template)
 - [Mapping syntax](#mapping-syntax)
 - [Plan B: full-frame edit variant](#plan-b-full-frame-edit-variant)
@@ -19,11 +20,55 @@ State authority by attribute. Each input owns only what is listed for it.
 | Character `@Image N` | Identity, hair, build, wardrobe shown on that view | Pose, background, panel layout, lighting of the sheet |
 | Product or prop `@Image N` | Shape, materials, color, markings | Hands, table, background |
 | Location `@Image N` | Layout, materials, light direction, time of day | People or vehicles in the image |
+| Style `@Image N` | Approved medium, palette, texture and light quality | People, identity, composition or scenery |
+| Generated scene `@ImageN+1` (Image1 with no supplied refs) | Selected appearance under mapped targets, approved world and canon locks | Motion, timing, camera, first-frame control |
 | Text | Style, guards, dispositions, end states | Motion already defined by `@Video 1` |
 
 Inherit, do not restate. The source already defines the motion, so describe
 motion in text only to name who does what (the descriptor) or to fix a known
 failure. Retelling every move can conflict with the reference video.
+
+Target anatomy, body proportions and wardrobe beat donor shape and clothing
+where replaced. Adapt joints to the target while maintaining contact anchors,
+depth order, placement and timing; copying a donor silhouette is not motion
+fidelity. Honor explicit keep-source-clothing exceptions, never implicit ones.
+With no supplied refs, only explicit approved per-subject target/world text
+may define appearance within canon constraints. Never invent an unclear target.
+
+## Scene image policy
+
+Use [visual reference](visual-reference.md) for the default-on two-stage
+handoff, actual source-frame lineage, both full combination checks and reuse.
+Still Image1 is the full original frame; optional supplied refs are Image2+.
+Downstream supplied refs are Image1..N and the selected still is ImageN+1,
+Image1 with none supplied. The raw source frame is not included automatically.
+
+### Scene image on (default)
+
+Return the still prompt plus the core or approved edit template with:
+
+```text
+[Scene Appearance Role]
+@ImageN+1 supplies only the selected generated target scene appearance.
+The original @Video1 owns timing, motion, camera, cuts and contact sequence,
+not donor identity or scenery where replaced.
+Use <explicit per-subject mappings> and only the declared supplied-ref roles.
+Target anatomy and wardrobe win over donor shape; the approved brief and
+canonical refs win over incidental still artifacts. Style refs supply no
+people or composition.
+The still is never first_frame, an editing master, mask or motion authority.
+Its frozen pose does not freeze movement or override the source camera.
+```
+
+Until the caller inspects/selects the still, label its slot PENDING without a
+fabricated path/hash. Count all supplied refs plus the selected still.
+
+### Scene image off (explicit)
+
+Explicit off, words-only or no-image-generation wins. Use the core or selected
+edit template with only actual supplied refs or approved text mappings, omitting
+the still stage, Scene Appearance Role and pending scene slot. Required canon
+and explicit target mappings still apply; off never licenses donor copying.
 
 ## Core template
 
@@ -49,7 +94,10 @@ materials, and markings.
 @Image 6 defines the location: <layout, materials, light direction, time>.
 
 [Guards]
-Each new character wears only the outfit in their reference.
+Each new character has the body proportions and wears only the outfit in
+their approved target reference or explicit approved text design.
+Target anatomy beats donor shape; adapt joints while preserving contacts,
+placement and occlusion relationships, never copying donor limb lengths.
 Exactly <N> people appear in every shot; <per-cut presence if it varies>.
 <Name 1> and <Name 2> keep their own faces and outfits through every turn,
 crossing, and cut.
@@ -68,8 +116,10 @@ Rules for the blocks:
 - **Motion Authority** always lists both what the video supplies and that its
   appearance is excluded. This is the one necessary exclusion in every recast.
 - **Subject Mapping** has one line per disposition, in the order subjects first
-  appear. Group multiple views of one subject on one line.
-- **Guards** hold observable counts and ownership, not a list of fears. Pick
+  appear. Group multiple views of one subject on one line. Use explicit approved
+  target text where no reference is supplied, subject to canon locks.
+- **Guards** hold observable counts and ownership, including target anatomy
+  over donor silhouette and coherent contacts, not a list of fears. Pick
   from the guard catalog only for risks present in this source.
 - **Style** never contradicts the location or character references. If the
   preset changes the medium, it applies to every mapped element.
@@ -77,9 +127,16 @@ Rules for the blocks:
   output needs no post pass. Exact-master transport or other audio edits require
   explicit scope under the audio-video alignment contract.
 
+For absent supplied refs, replace image mapping lines with the explicit approved
+text targets/world and omit nonexistent image labels. Do not erase per-subject
+mapping or let the generated scene infer missing targets. Rewrite all actual
+bindings to the declared order; examples' numeric slots are not fixed roles.
+
 ## Mapping syntax
 
-A mapping line has three parts: **descriptor → name → reference role**.
+A mapping line has three parts: **descriptor → name → reference role or
+explicit approved text target**. A shared scene still does not replace these
+individual mappings or count as an identity ref for multiple people.
 
 ```text
 The dancer on the left in the red windbreaker who starts the arm wave becomes
@@ -91,7 +148,9 @@ build, and outfit.
   action. Never a real name, and never inferred identity.
 - The name is a neutral production label for the new character, used in every
   later block and cut.
-- Each image states which view it is and which attributes it defines.
+- Each image states which view it is and which attributes it defines. Text-only
+  incidental targets state approved identity/design, build and wardrobe;
+  missing required canonical refs remain unresolved.
 - Products and props belong to a named character when they are held:
   `The phone in Mara's right hand, frame-left, becomes the Lumen X phone from
   @Image 5.` The model reads left and right as the character's own side, so
@@ -146,7 +205,10 @@ alone; the mapping lines still give every subject its disposition.
 
 ## Worked example: two dancers, new cast, new location
 
-Hypothetical example; no result evidence is attached.
+Hypothetical **explicit scene_image off** direct-reference example; no result
+evidence is attached. The default-on version adds a source-frame-led still
+stage with these five refs at Image2..6, then a selected scene at downstream
+Image6 while keeping the original video and supplied refs at Image1..5.
 
 Source: 8.0 s, 9:16, 30 fps, one continuous shot with a slow push-in and a
 half orbit to the right at about 0:05. Two dancers on a concrete parking-garage

@@ -52,6 +52,7 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
         expected = {f"{mode}.md" for mode in MODES}
         expected.update(f"{name}.md" for names in REFERENCES.values() for name in names)
         expected.add("scene-image.md")
+        expected.add("visual-reference.md")
         self.assertEqual({path.name for path in (BUNDLE / "references").iterdir()}, expected)
         entry = (BUNDLE / "SKILL.md").read_text()
         for mode, names in REFERENCES.items():

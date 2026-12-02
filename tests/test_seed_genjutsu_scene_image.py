@@ -13,7 +13,8 @@ CONTRACTS = {
         r"absent.{0,80}default-on",
         r"explicit user off wins",
         r"outfit.{0,100}product.{0,100}prop.{0,100}location",
-        r"motion-recast.{0,100}restyle.{0,100}unchanged",
+        r"motion-recast.{0,100}restyle.{0,100}visual-reference",
+        r"never this.{0,100}identity-first character recipe",
         r"invalid.{0,80}unresolved",
         r"default-on is not authorization",
     ),
@@ -97,7 +98,8 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
         self.assertEqual(scene_contract_errors(GUIDE.read_text()), [])
 
     def test_empty_malformed_and_duplicate_contract_sections_are_rejected(self):
-        for document in (None, {}, [], "", " ", "## Policy\nscene_image: on"):
+        malformed_documents: tuple[object, ...] = (None, {}, [], "", " ", "## Policy\nscene_image: on")
+        for document in malformed_documents:
             with self.subTest(document=document):
                 self.assertTrue(scene_contract_errors(document))
         self.assertTrue(GUIDE.is_file())
@@ -111,17 +113,22 @@ class SeedGenjutsuSceneImageTests(unittest.TestCase):
         for heading, patterns in CONTRACTS.items():
             for pattern in patterns:
                 with self.subTest(heading=heading, pattern=pattern):
-                    normalized = " ".join(
-                        re.search(
-                            rf"(?ms)^## {re.escape(heading)}\n(.*?)(?=^## |\Z)",
-                            document,
-                        ).group(1).lower().split(),
+                    section = re.search(
+                        rf"(?ms)^## {re.escape(heading)}\n(.*?)(?=^## |\Z)",
+                        document,
                     )
+                    if section is None:
+                        self.fail(f"Missing contract section: {heading}")
+                    normalized = " ".join(section.group(1).lower().split())
                     changed, count = re.subn(pattern, "", normalized)
                     self.assertGreaterEqual(count, 1)
+
+                    def replace_section(match: re.Match[str], text: str = changed) -> str:
+                        return match.group(1) + text + "\n"
+
                     replacement = re.sub(
                         rf"(?ms)(^## {re.escape(heading)}\n).*?(?=^## |\Z)",
-                        lambda match, text=changed: match.group(1) + text + "\n",
+                        replace_section,
                         document,
                         count=1,
                     )

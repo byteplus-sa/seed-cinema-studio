@@ -12,9 +12,10 @@ An absent choice means **default-on** (`scene_image: on`).
 Explicit user off wins over the default and any conflicting brief preference.
 Otherwise use the confirmed active brief's choice; ambiguous or invalid values
 stay unresolved rather than silently enabling or disabling preparation.
-Outfit, product, prop/object and location swaps, plus motion-recast and restyle,
-remain unchanged, even if scene-image preparation is requested for them; clarify
-that out-of-scope request rather than applying this character recipe.
+Outfit, product, prop/object and location swaps do not use this character
+recipe; clarify requests to apply it to those classes. Motion-recast and restyle
+use their separate [visual-reference guide](visual-reference.md), never this
+identity-first character recipe.
 
 **Default-on is not authorization.** It prepares two-stage guidance, not a
 permission to generate an extra asset. The caller resolves authorization for

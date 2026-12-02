@@ -27,6 +27,16 @@ authorization; preserve source masters, fractional timing and native audio.
 
 ## QA baseline
 
+For default-on preparation, apply [visual reference](visual-reference.md):
+inspect/select the actual still before dependent video use, checking frame
+lineage, every target mapping, anatomy/wardrobe, uniform scale, contacts,
+occlusions and approved world. Verify both full combinations before dependent
+assets; supplied refs are Image1..N downstream and the selected scene is
+ImageN+1 (Image1 with none supplied). It is appearance-only, never first_frame,
+editing master, mask or motion authority. Explicit off/words-only/no-generation
+wins. Reuse only matching current selected evidence; changed inputs invalidate
+dependent requests/reviews/decisions without deleting history.
+
 For every take:
 
 1. Decode the output and probe duration, fps, resolution and audio streams.
@@ -36,7 +46,10 @@ For every take:
    with the references.
 4. Count people in every cut.
 5. Check motion correspondence: the same pose at the same beat, the same screen
-   position, the same camera move and cut timing. Measure and report mismatches;
+   position, the same camera move and cut timing, adapted to target anatomy
+   rather than donor silhouette. Target identity/build/wardrobe and approved
+   world win where replaced; style refs contribute no people/composition and
+   the still cannot freeze motion. Measure and report mismatches;
    approximate model timing does not relax the source lock.
 
 Contact sheets support review but cannot verify motion, timing or audio.
@@ -130,7 +143,9 @@ facing the camera, one phone throughout.
 ```
 
 **QA:** step through each contact window; count objects; check fingers and the
-object silhouette.
+object silhouette. Check target proportions and joint limits against approved
+refs or text targets, not donor limb lengths; uniform scale, contacts and
+occlusions must remain coherent. Surface incompatible anatomy/contact locks.
 
 **Repair:** clarify the contact window or use a selected clear product view.
 Propose a separately approved span only when current requirement evidence

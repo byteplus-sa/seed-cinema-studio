@@ -99,7 +99,8 @@ an object swap does not authorize a mute or soundtrack replacement.
 
 20. **Character scene-image preparation.** Follow the default-on
     [same-bundle guide](../../seed-genjutsu/references/scene-image.md);
-    explicit user off wins and other swap classes/modes are unchanged.
+    explicit user off wins; other swap classes do not use this character recipe.
+    Restyle/motion use the separate visual-reference item below.
     Stage one pins Seedream 5.5, uses the approved individual view as Image1
     and actual unmodified source frame with measured timestamp/lineage as
     Image2. No boards or board-origin crops. Downstream original `@Video1`
@@ -129,7 +130,9 @@ and record why.
 1. **Motion excludes appearance (`recast.motion_authority`).** The prompt limits
    `@Video 1` to motion, pose sequence, screen positions, camera path, framing,
    cuts and timing, and assigns faces, hair, wardrobe, products, location,
-   palette and style to the references. A motion video with no appearance
+   palette and style to declared references or explicit approved target text,
+   under canon locks. Target anatomy/wardrobe beat donor shape where replaced.
+   A motion video with no appearance
    exclusion reproduces the source look; that is CRITICAL. The operation and
    task type match the recorded mode decision and capability evidence
    (`model.supported_mode`).
@@ -141,17 +144,21 @@ and record why.
 ### Subjects and mapping
 
 3. **Every subject has a disposition (`recast.subject_disposition`).** Each
-   visible source subject is listed exactly once as mapped (to a reference),
+   visible source subject is listed exactly once as mapped (to a reference or
+   an explicit approved text target with required canon satisfied),
    removed, or background extra, and the list agrees with the source
    inspection or subject map per cut. An unlisted subject, or an unresolved
    ambiguity carried into the prompt, is CRITICAL.
 
 4. **Unambiguous mapping (`recast.mapping_unambiguous`).** Each mapped subject
    is identified by observable descriptors (screen position, clothing, action)
-   and bound to one `@Image N`, e.g. "the person on the left in the red jacket
-   → @Image 2". Blanket wording ("replace everyone", "the people", "@Images 1–4
+   and bound to its target's `@Image N` or explicit approved text design,
+   e.g. "the person on the left in the red jacket → @Image 2".
+   Blanket wording ("replace everyone", "the people", "@Images 1–4
    are the cast") or one reference serving two subjects is CRITICAL. Several
-   views of one subject state that the output contains only one of them
+   views of one subject state that the output contains only one of them.
+   The shared full-scene still may contain several mapped subjects but is
+   scene appearance, not a shared identity anchor
    (`references.ordered_bindings`).
 
 ### Guards
@@ -182,6 +189,10 @@ and record why.
 
 9. **Video-to-video inputs.** Apply the shared items under
    [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
+
+10. **Scene preparation.** Apply the shared
+    [visual-reference preparation](#visual-reference-preparation-restyle-and-motion)
+    item below; do not apply the character identity-first binding recipe.
 
 ### Video-to-video inputs (swap, recast, restyle)
 
@@ -244,7 +255,7 @@ medium. Mark N/A any item whose feature is absent and record why.
 6. **Route and limits.** The operation matches the recorded route decision and
    exact capability evidence (`model.supported_mode`). An unverified route stays
    provisional; a bounded probe requires explicit authorization, a supported
-   submission mechanism, cost ceiling and acceptance criteria. Denied probes
+   submission mechanism, generation scope and acceptance criteria. Denied probes
    remain writing-only. Preserve fractional source duration (for example 12.48 s),
    frame count, cuts and audio tail; do not round, trim, pad or retime without
    approval. Keep ratio/duration unset where the verified edit operation inherits
@@ -264,3 +275,40 @@ medium. Mark N/A any item whose feature is absent and record why.
 
 8. **Video-to-video inputs.** Apply the shared items under
    [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
+
+9. **Scene preparation.** Apply the shared visual-reference item below.
+   An additional environment donor is optional, not the default generated
+   full-scene still. Explicit off/words-only still covers the full frame.
+
+## Visual-reference preparation (restyle and motion)
+
+Source: [visual-reference guide](../../seed-genjutsu/references/visual-reference.md).
+Check both prompts under the existing effective review mode, not a new workflow.
+
+1. **Policy and scope.** Default scene_image on for both modes; explicit
+   off/words-only/no-image-generation wins, missing user images is not opt-out.
+   Off has no still prompt or scene slot. Default-on is not generation consent.
+2. **Still binding.** Seedream 5.5 `dola-seedream-5-5-261028`, actual unmodified
+   full source-frame Image1 with measured lineage; optional supplied refs
+   Image2+ have declared style/identity/scene roles. No boards or board-origin
+   crops. No refs uses the approved brief, never invented targets or bypassed
+   canon. Preserve explicit model conflicts and downstream pins.
+3. **Full combination gate.** Before dependent assets, verify both complete
+   combinations with exact model/operation/transport/schema evidence: 1 + N
+   still inputs, including frame-only synthesis, then original video plus
+   N + 1 images simultaneously. Include conditional/modality limits, full
+   duration/audio, native Draft and promotion. Unknown/unsupported support is
+   unresolved, not implicit off, first-frame substitution or downgrade.
+4. **Authority.** Supplied refs become Image1..N downstream, selected generated
+   still ImageN+1 (Image1 if none); raw frame is not automatically included.
+   Original video owns timing/motion/camera. Restyle keeps identities/layout/place,
+   with style-ref people/composition excluded. Motion uses explicit per-subject
+   mappings and target anatomy over donor, excluding replaced donor identities
+   and scenery. The still owns appearance only, never first_frame, editing
+   master, mask or motion authority.
+5. **Selection and freshness.** Prompt-only returns two prompts and pending
+   scene, no uploads/extraction/generation. Actual still selection precedes video
+   use under existing policy/counts/registry/persistence. Match mode, source,
+   frame/lineage, brief/mappings, refs/roles/order, prompt/params/model, execution
+   and capability evidence, output hash and selection before reuse. Changes
+   invalidate dependent requests/reviews/decisions; retain history.

@@ -4,6 +4,7 @@ Focused reference for `seed-genjutsu` (restyle mode). Read [the mode guide](rest
 routing, rules and caller responsibilities.
 
 - [Authority split](#authority-split)
+- [Scene image policy](#scene-image-policy)
 - [Route A: full-frame edit](#route-a-full-frame-edit)
 - [Route B: reference](#route-b-reference)
 - [Different-place requests](#different-place-requests)
@@ -19,6 +20,7 @@ routing, rules and caller responsibilities.
 | Optional environment `@Image N` | Same-place surface treatment, palette and texture in the target medium | People, source geometry or layout, camera parallax, timing, props the shot lacks |
 | Style `@Image N` | Medium, palette, line quality, texture, light quality | Subjects, layout, characters, text |
 | Identity anchor `@Image N` | One character's design in the target medium | Pose, background, lighting of the sheet |
+| Selected generated scene `@ImageN+1` (Image1 with no supplied refs) | Full-scene appearance under source identity/place and approved style locks | Motion, timing, camera, replacement identity, first-frame control |
 | Text | The style block, content inventory, guards | Motion already in `@Video 1` |
 
 Describe content only as an inventory that pins who and what must survive.
@@ -26,10 +28,10 @@ Retelling every move conflicts with the video.
 
 **The place stays the same.** The background is restyled, never replaced with a
 different location. Words alone may specify its medium. Select an environment
-image only for a current brief, input or reviewed failure that warrants it;
-missing uploads do not authorize generation. Reject a reference that conflicts
-with source geometry or layout. Omit absent image roles and number only actual
-bindings in supported roles after `@Video 1`.
+donor only when supplied or selected for the current brief. Missing uploads
+are not opt-out from the default generated full-scene still and do not
+authorize generation. Reject a donor that conflicts with source geometry or
+layout. Omit absent supplied roles, not the on scene slot.
 
 Preserve the original source and full timeline on either route. Verify current
 duration constraints before preparing media or setting parameters; do not
@@ -38,6 +40,40 @@ requires current capability evidence and specific user approval. Record its
 source span, derivative hashes and audio consequences. Neither route guarantees
 exact duration or exact recording preservation. Verify audio support; native
 sound needs no mute, extraction or mux. Exact-master transport remains scoped.
+
+## Scene image policy
+
+Follow [visual reference](visual-reference.md) for default policy, frame lineage,
+both-stage capability gates and matching-still reuse. Stage one binds the actual
+full source frame as Image1 and optional supplied refs as Image2 onward.
+Stage two binds supplied refs as Image1..N, generated scene as ImageN+1.
+The raw frame is not automatically included downstream.
+
+### Scene image on (default)
+
+Return the still prompt from that guide plus Route A or B below, adding this
+block for the pending or selected scene (use Image1 with no supplied refs):
+
+```text
+[Scene Appearance Role]
+@ImageN+1 is the selected generated full-scene restyle of the actual source
+frame. Use only its approved medium and surface appearance.
+@Video1 owns the source identities, layout, place, motion, timing, camera and
+cuts; supplied refs retain only their declared style/identity/scene roles.
+Do not import style-reference people or composition.
+The generated scene is never first_frame, an editing master, mask or motion
+authority; its frozen pose cannot freeze the original performance.
+```
+
+Mark `@ImageN+1: PENDING selected scene still` in the handoff until the caller
+inspects/selects it; a pending slot is not an executable input.
+
+### Scene image off (explicit)
+
+Explicit off, words-only or no-image-generation wins. Return only the direct
+Route A or B video prompt, omitting the Scene Appearance Role and still stage.
+Keep actual supplied refs, if any, numbered by declared order. The whole
+source frame still takes the medium, including every background surface.
 
 ## Route A: full-frame edit
 
@@ -134,8 +170,9 @@ foreground; <background extras>. No lettering appears anywhere.
 Preserve the source soundtrack and its timing; change only the requested picture.
 ```
 
-Add the optional reference and anchor blocks above only for selected bindings.
-The same words-only and source-authority rules apply on both routes.
+Add optional supplied-reference and anchor blocks only for selected bindings.
+When scene image is on, also add the Scene Appearance Role above. Explicit
+words-only/off and source-authority rules apply on both routes.
 
 ## Different-place requests
 
@@ -175,7 +212,8 @@ A single-take restyle without recurring characters needs no anchors.
 
 ## Worked example: terrace clip to claymation
 
-Hypothetical example, not prior-run evidence or a required recipe. Assume the
+Hypothetical **explicit scene_image off** direct-video example, not prior-run
+evidence or the default generated-scene recipe. Assume the
 current edit route supports the selected 480p draft rung and the user has
 requested and approved one same-place environment image. The full original source
 is bound as the video reference without frame-count preprocessing.

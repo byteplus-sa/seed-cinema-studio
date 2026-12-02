@@ -219,7 +219,7 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/seed-genjutsu/SKILL.md",
       "sourceNotes": "Authorized local consolidation of seedance-object-swap, seedance-motion-recast and seedance-restyle from Cinema at 6b82bdb7c2329cd980be56cec8ebc95cfaef3eba. Original eval assertions are preserved with mode-prefixed IDs. Destination-owned policy retained; no absent transformation bundles imported.",
-      "computedHash": "3373b814ec4816208f586b85441ad247916f05381118294a3872005dffa67567"
+      "computedHash": "f254e8fd48ffd07dd2a06ca0846d18083f363b6dd0c8803f072c663be4e18514"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -329,7 +329,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/template-factory/SKILL.md",
-      "computedHash": "3be0c8e68c12c1256fe64135feaff381ae7a889a74b2281ad33cb0f449c978bc"
+      "computedHash": "cef87ef9fc84a9123f538cc06de87532b79bea08077f4afe3dda321f1afdd2ee"
     },
     "blocking-map": {
       "source": "./local",

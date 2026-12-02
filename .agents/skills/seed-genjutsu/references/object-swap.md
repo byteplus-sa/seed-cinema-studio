@@ -9,7 +9,9 @@ reference images define only the target's appearance.
 
 For character-class swaps, follow [scene-image preparation](scene-image.md):
 default-on Seedream 5.5 still guidance, with explicit user off taking precedence.
-It changes no other swap class or mode and authorizes no uploads or generation.
+Other swap classes do not use that recipe; restyle and motion transfer have
+separate [visual-reference preparation](visual-reference.md). Neither recipe
+authorizes uploads or generation.
 
 ## Boundary
 

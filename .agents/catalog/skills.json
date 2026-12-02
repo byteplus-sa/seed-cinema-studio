@@ -318,12 +318,12 @@
     },
     "seed-genjutsu": {
       "kind": "leaf",
-      "description": "Write source-video swap, recast or restyle prompt packages, including default-on character scene-image preparation. Not for general edits, new shots, character creation or production execution.",
-      "readme_summary": "Write swap, recast and restyle prompts with preserved source locks, timing and native audio; character swaps add default-on Seedream 5.5 scene-image guidance, with execution owned by the caller.",
+      "description": "Write source-video swap, motion-transfer or restyle prompts with default-on scene-image preparation for characters, motion and restyle. Not for general edits, character creation or execution.",
+      "readme_summary": "Write source-preserving swap, motion-transfer and restyle prompts; characters, restyle and motion use default-on Seedream 5.5 scene preparation with explicit opt-outs, two-stage gates and caller-owned execution.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
-      "overlay_notes": "Local consolidation of Cinema's object-swap, motion-recast and restyle bundles at 6b82bdb7c2329cd980be56cec8ebc95cfaef3eba. Preserve current-brief language, market, identity and project scope, provider-managed direct human inputs, fractional source timing, native audio, mode-aware review and caller-owned production. No absent VFX pipeline or standalone mapper imported."
+      "overlay_notes": "Local consolidation of Cinema's object-swap, motion-recast and restyle bundles at 6b82bdb7c2329cd980be56cec8ebc95cfaef3eba. Default-on restyle/motion visual-reference preparation uses the actual full source frame then optional declared refs at Seedream 5.5, original video plus supplied refs then selected appearance-only still downstream; character identity-first recipe is separate. Preserve historical eval payloads, explicit opt-outs and pins, current-brief/canon locks, fractional timing, native audio, both-stage combination checks, freshness and caller-owned review/execution. No runtime, VFX pipeline or standalone mapper imported."
     },
     "seedance-pacing-presets": {
       "kind": "leaf",

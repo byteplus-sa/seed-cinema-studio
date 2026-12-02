@@ -81,6 +81,13 @@ Every visible source subject and every swappable object gets exactly one.
 | **Background extra** | The subject stays as an unnamed person, restyled for the new world, with no locked identity | `<descriptor> remains as a background extra in <wardrobe for the new world>.` |
 | **Generic object** | An incidental object restyled in text, under the prop threshold | `<descriptor> becomes a plain <object> matching the location.` |
 
+For no-ref frame-led preparation, Map may instead name an **explicit approved
+text target** with sufficient identity/design, build and wardrobe. Required
+canon still needs current approved refs; do not invent targets or use donor
+identity as a fallback. Each subject retains a separate mapping even when
+the generated scene contains several targets. Apply
+[visual reference](visual-reference.md), not the character identity-first recipe.
+
 Notes:
 
 - Removing a subject whose motion drives contact (a partner lift, a handoff)
@@ -130,8 +137,14 @@ parameters; preserve the full measured fractional source timeline.
 | Reference images in edit mode (plan B) | 1-5 |
 | Source video and total materials | Current verified operation limits only |
 
-Background extras, removed subjects and generic objects add no images. The
-location usually takes one image.
+Background extras, removed subjects and generic objects add no supplied images.
+The location may use one supplied scene image or approved text within canon
+constraints. With scene_image on, count **N supplied refs plus one selected
+generated scene** downstream, and **1 source frame plus N refs** at Seedream.
+With no supplied refs, verify one-frame synthesis and original-video plus
+one-generated-image support before any dependent assets. With explicit off,
+omit the generated scene. Individual modality support does not establish the
+full simultaneous combination; no silent count reduction or role substitution.
 
 When a count exceeds the recommended range, the package carries a warning:
 

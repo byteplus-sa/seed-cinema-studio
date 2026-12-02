@@ -12,6 +12,13 @@ for routing and caller responsibilities.
 Play the actual output at full speed, then step through it beside the source.
 Record each item as pass, fail or not applicable.
 
+- **Scene preparation.** Apply [visual reference](visual-reference.md) before
+  dependent use: measured actual full frame, optional supplied roles and both
+  simultaneous combinations, including frame-only synthesis. Inspect/select
+  the actual generated still for source identity/layout/place, full-medium
+  coverage, counts, contacts and occlusions. Default-on does not authorize it;
+  explicit off/words-only/no-image-generation wins. Reuse only matching selected
+  evidence; changed inputs stale downstream requests/reviews/decisions.
 - **Medium coverage.** Every person, prop, surface, sky and effect is in the
   style. No photographic patches, especially faces, hands and backgrounds.
 - **Style stability.** Line weight, texture scale and palette hold across the
@@ -28,10 +35,13 @@ Record each item as pass, fail or not applicable.
   surfaces show abstract shapes.
 - **Same place.** The background reads as the source's own place in the new
   medium; no different city, landscape or interior has been substituted.
-- **Reference authority.** An environment image is optional. When selected,
-  it supplies same-place surfaces, palette and texture, not geometry, layout,
-  camera parallax or timing. Reject conflicting references and omit absent
-  image roles; words-only requests still cover the whole frame.
+- **Reference authority.** Supplied refs occupy Image1..N; the selected generated
+  scene is ImageN+1, Image1 with none supplied, never the raw frame by default.
+  An additional environment donor is optional and owns only same-place surfaces.
+  Style refs import no people/composition. The generated still owns appearance
+  only, never first_frame, editing master, mask or motion authority. Source
+  identities, geometry, layout, camera parallax and timing win. Reject conflicts;
+  explicit words-only/off still covers the whole frame without a still binding.
 - **Technical.** Clean decode and streams matching audio intent. On both routes, measure decoded
   timestamps, duration, playback speed and cut boundaries against the full
   source or specifically approved span. Neither 8n+1 nor whole-second settings
@@ -66,7 +76,7 @@ Change one variable per retry: wording, style reference, anchor or route.
 | Symptom | Likely cause | Repair |
 | --- | --- | --- |
 | Output stays photographic | Medium instructions were not realized in this result | Name the failed surfaces and repair wording or try a currently supported alternative route; do not infer universal route limitations |
-| Subject redrawn but street, plant, table and sky stay photographic | Background medium coverage failed in the current result | Name those surfaces in a scoped wording repair or try a supported route; honor words-only scope. An approved same-place image remains optional, not an automatic generation step |
+| Subject redrawn but street, plant, table and sky stay photographic | Background medium coverage failed in the current result | Name those surfaces in a scoped wording repair or try a supported route; honor words-only/off scope. For on, verify the selected full-scene still actually covers them; no automatic extra generation |
 | The scene moved to a different place (city became sea), or layout changed | Prompt or selected reference conflicts with source place or geometry | Reject the conflicting reference, restore source authority and use words-only guidance or an approved corrected same-place image |
 | Extra chair, ashtray or cup appears | The environment image holds objects the shot lacks | Name each in the Environment Reference Role as not to be used; remove them from the image |
 | Hair or face colour changes toward a style frame | A style frame carries a different look | Say the source owns identity and keep hair colour in the scope; prefer an environment image to person-bearing frames |

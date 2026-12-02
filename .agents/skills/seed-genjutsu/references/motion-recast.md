@@ -5,8 +5,18 @@ recipes. Return a prompt package; production execution belongs to the caller.
 
 Motion Transfer rebuilds everything a viewer sees and keeps only how it moves.
 The source clip supplies body motion, pose sequence, screen positions, camera
-path, framing changes, hard cuts and timing. Locked reference images supply the
-new cast, wardrobe, products, location and style.
+path, framing changes, hard cuts and timing. Supplied references and explicit
+approved target mappings supply the new cast, wardrobe, world and style.
+Target anatomy beats donor anatomy; retain contacts, placement and timing
+without copying donor identity or scenery where replaced.
+
+Use default-on `scene_image: on` through
+[visual-reference guidance](visual-reference.md): actual full source frame,
+optional supplied refs, Seedream 5.5 still, then original video plus supplied
+refs and selected generated still. Explicit off, words-only or
+no-image-generation wins; a missing user image is not opt-out. Frame-only
+synthesis needs explicit approved per-subject targets and satisfied canon,
+not invented replacements. The caller generates and selects; this leaf writes.
 
 ## Boundary
 
@@ -38,11 +48,16 @@ Input:
   directly in supported roles without asking about account access; managed
   sheets and library assets are optional unless selected or operation-required.
 - The requested style (a named preset or free text) and audio intent.
+- Scene image on: actual unmodified full source frame with measured lineage.
+  Optional supplied refs have explicit style/identity/scene roles. Without
+  supplied refs, approved text may define incidental targets and world; required
+  canon locks still apply and unclear target identities remain unresolved.
 
 Output: a recast prompt package containing the ordered `@Video`/`@Image`
 bindings with roles and hashes, the disposition table for every source subject,
-the prompt text, the selected route and parameters, the reference-count check,
-any explicitly requested audio change and the test-ladder rung it targets.
+two prompts and a pending selected-scene slot when on (one direct-video prompt
+when explicitly off), the selected route and parameters, both-stage combination
+check, any explicitly requested audio change and the test-ladder rung.
 
 ## Source timing
 
@@ -98,14 +113,19 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 
 ## Hard rules
 
-1. **Every visible source subject gets a disposition**: mapped to a reference,
+1. **Every visible source subject gets a disposition**: mapped to an explicit target
+   from a reference or approved text within canon constraints,
    removed, or kept as a background extra. Never write "replace everyone" or
    any wording that leaves the model to guess who becomes whom.
 2. **Preserve supplied references and selected asset locks.** Record current
    SHA-256 when available; missing evidence stays open in a writing-only handoff.
    Use separate images per view, never collages or turnaround strips.
-3. **Bind character views in request order.** Use the provider's supported image
-   reference role for each selected subject. Brands and products follow
+3. **Bind supplied refs in declared request order.** Append the selected
+   generated scene at ImageN+1, or Image1 with no supplied refs, never the raw
+   frame by default. Character views own mapped identity/build/wardrobe, style
+   refs own no people/composition, scene refs own only approved world attributes.
+   The still owns appearance only, not motion or a first-frame control.
+   Brands and products follow
    [element identification](../../../contracts/element-identification.md).
 4. **Rejections are diagnosed, not routed around**, per the contract's
    [rejection rule](../../../contracts/video-to-video-inputs.md#provider-rejections).
@@ -127,13 +147,16 @@ full-duration native Draft before supported promotion by `draft_task_id`.
 
 ## Mode selection
 
-The default route binds target views as images and the source as a motion reference. Evaluate multi-subject, location-image and moving-camera
+The default route binds supplied refs plus the selected generated full-scene
+still as images and the original source as motion authority. Explicit off
+retains the direct-video recipe. Evaluate multi-subject, location-image and moving-camera
 cases in the full-duration native Draft and record the result. Do not infer
 route verification from another run or require an extra partial probe.
 
 - **Default route: multimodal R2V.** Bind the source as
   `@Video 1` with role `reference_video`, stated as a motion-only reference.
-  Bind targets as `reference_image`. Set `omni_reference_task_type` to `auto`,
+  Bind supplied refs in declared roles and the selected still as appearance-only
+  `reference_image` when supported. Set `omni_reference_task_type` to `auto`,
   `ratio` to the source ratio and supported audio settings to preserve intent. Set `duration`
   to the full measured fractional source length only when the selected
   operation and transport accept it. Unsupported or unknown fractional
@@ -165,15 +188,20 @@ parameters; do not assume a `seed` parameter exists. Check the extension operati
 3. **Source analysis.** Load the subject map, or inspect the source yourself.
    Build the disposition table and per-cut presence.
    Read [multi-subject mapping](multi-subject-mapping.md).
-4. **Reference budget.** Count distinct subjects, views and total images; warn
-   or propose a split per rule 5, preserving the full source until approved.
-5. **Prompt.** Assemble the template in
+4. **Scene policy and reference budget.** Apply
+   [visual reference](visual-reference.md); count all supplied views plus the
+   generated still. Check both complete combinations before dependent assets,
+   including frame-only synthesis. Reuse only a matching selected still.
+   Warn or propose a split per rule 5 without changing the source.
+5. **Prompts.** Prepare the still prompt and on video template, or explicit off
+   direct-video template, in
    [recast grammar](recast-grammar.md). Add guards from
    [guards and failures](guards-and-failures.md), a look from
    [style presets](style-presets.md), and the audio intent from
    [audio and lip-sync](audio-and-lipsync.md).
-6. **Package.** Return bindings, dispositions, prompt, route, parameters and
-   ladder rung to the caller for prompt-review and submission.
+6. **Package.** Return bindings, dispositions, prompts, pending or selected
+   still, route, parameters and ladder rung to the caller for mode-aware review
+   and separately authorized execution.
 7. **QA after generation.** Apply the QA checks in
    [guards and failures](guards-and-failures.md), retain native audio
    unchanged unless editing was requested, and run the lip-sync checks when
@@ -208,6 +236,10 @@ bundle or route per retry.
 - [ ] Any timing derivative has current requirement evidence, explicit user
       adaptation approval, separate span/hashes, timing delta and audio effects
 - [ ] Source bound as `@Video 1`; audio preserved with capability-verified handling
+- [ ] Scene policy resolved; full source-frame Image1 then optional refs at
+      Image2+ for Seedream, supplied refs then generated still for Seedance
+- [ ] Full both-stage combinations checked before dependent assets, including
+      no-ref frame-only; unresolved support never becomes implicit off
 - [ ] Each character reference has a selected view and role
 - [ ] Subject map ambiguities resolved, or own inspection covers every cut
 - [ ] Every visible source subject and swappable object has a disposition
@@ -216,7 +248,8 @@ bundle or route per retry.
       one image per view, ordered and role-bound
 - [ ] Reference count within recommended range, or warning and split proposed
 - [ ] Motion Authority names what `@Video 1` supplies and excludes its appearance
-- [ ] Guards: exact people count, wardrobe only from references, residual originals
+- [ ] Guards: exact people count, target anatomy/wardrobe from approved refs or
+      brief over donor, no residual donor identity/scenery where replaced
 - [ ] Style block present; no overlay text, captions or legible signage requested
 - [ ] Any audio edit explicitly scoped, with lip-sync QA when someone speaks on screen
 - [ ] Full-duration native Draft first; any extra partial probe is optional
