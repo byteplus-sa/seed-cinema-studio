@@ -1,12 +1,17 @@
 import hashlib
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / ".agents/skills/seed-genjutsu"
 GUIDE = BUNDLE / "references/visual-reference.md"
+sys.path.insert(0, str(ROOT / ".agents/scripts"))
+
+from validate_workspace import load_evaluations
+
 CONTRACTS = {
     "Policy": (
         r"restyle.{0,100}motion-recast",
@@ -100,19 +105,75 @@ def visual_contract_errors(document: object) -> list[str]:
 
 
 class SeedGenjutsuVisualReferenceTests(unittest.TestCase):
-    def test_historical_eval_payloads_remain_byte_identical(self):
-        for relative, expected in (
-            (
-                ".agents/skills/seed-genjutsu/evals/evals.json",
-                "cfa05e4785030b8b8298d31f754942a7959b59d4446268ecff81485f1e043b53",
-            ),
-            (
-                ".agents/skills/template-factory/evals/evals.json",
-                "d12930fb59cd00f314f913a2a6d0d9b054e94206135bd39b7dce649b236ce426",
-            ),
-        ):
-            with self.subTest(relative=relative):
-                self.assertEqual(hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(), expected)
+    def test_discovered_scene_image_evals_use_current_default_and_explicit_off_semantics(self):
+        cases = {
+            case["id"]: case for case in load_evaluations(BUNDLE / "evals/evals.json")
+        }
+        for identifier in ("scene-image-default", "scene-image-off"):
+            case = cases[identifier]
+            with self.subTest(case=identifier):
+                for text in (case["expected_output"], " ".join(case["assertions"])):
+                    normalized = text.lower()
+                    self.assertIn("default-on", normalized)
+                    self.assertNotIn("on only for the character-class", normalized)
+                    self.assertNotIn("other swap classes and modes retain", normalized)
+                    self.assertNotIn("scene_image is not a family-wide or mode-wide", normalized)
+                self.assertIn("no media or generation", " ".join(case["assertions"]).lower())
+        enabled = cases["scene-image-default"]
+        self.assertIn(
+            "For this character-class object swap, absent scene_image means on",
+            " ".join(enabled["assertions"]),
+        )
+        for text in (enabled["expected_output"], " ".join(enabled["assertions"])):
+            self.assertNotIn("motion-recast", text.lower())
+            self.assertNotIn("restyle", text.lower())
+        disabled = cases["scene-image-off"]
+        for text in (disabled["expected_output"], " ".join(disabled["assertions"])):
+            self.assertIn("motion-recast", text.lower())
+            self.assertIn("restyle", text.lower())
+        self.assertIn("without a still stage or pending scene slot", disabled["expected_output"])
+        self.assertIn(
+            "Outfit, product, prop/object and location swaps remain unchanged",
+            " ".join(disabled["assertions"]),
+        )
+        self.assertIn("Explicit user off wins", disabled["expected_output"])
+
+    def test_superseded_scene_image_evidence_is_preserved_outside_current_evals(self):
+        path = ROOT / "tests/fixtures/seed_genjutsu_scene_image_history.json"
+        history = json.loads(path.read_text())
+        historical_cases = history["superseded_evals"]
+        self.assertEqual(
+            hashlib.sha256(json.dumps(historical_cases, sort_keys=True).encode()).hexdigest(),
+            "3fc01d4d5995d1cead0f4390fa6691d9aec9b25295b55d4cd7a16e6f37265481",
+        )
+        self.assertEqual(history["source_commit"], "5b59a9d941af277171354d2f8110e2acb61128bb")
+        self.assertEqual(
+            history["source_sha256"],
+            "cfa05e4785030b8b8298d31f754942a7959b59d4446268ecff81485f1e043b53",
+        )
+        self.assertEqual(history["source_path"], ".agents/skills/seed-genjutsu/evals/evals.json")
+        self.assertNotIn("evals", history)
+        with self.assertRaisesRegex(TypeError, "Expected an evals list"):
+            load_evaluations(path)
+        current_cases = {
+            case["id"]: case for case in load_evaluations(ROOT / history["source_path"])
+        }
+        self.assertEqual(
+            {case["id"] for case in historical_cases},
+            {"scene-image-default", "scene-image-off"},
+        )
+        for historical in historical_cases:
+            with self.subTest(case=historical["id"]):
+                current = current_cases[historical["id"]]
+                self.assertEqual(current["prompt"], historical["prompt"])
+                self.assertNotEqual(current["assertions"], historical["assertions"])
+
+    def test_template_factory_historical_evals_remain_byte_identical(self):
+        path = ROOT / ".agents/skills/template-factory/evals/evals.json"
+        self.assertEqual(
+            hashlib.sha256(path.read_bytes()).hexdigest(),
+            "d12930fb59cd00f314f913a2a6d0d9b054e94206135bd39b7dce649b236ce426",
+        )
 
     def test_default_two_stage_contract_covers_zero_and_multiple_reference_inputs(self):
         self.assertTrue(GUIDE.is_file(), "Missing restyle/motion visual-reference guide")

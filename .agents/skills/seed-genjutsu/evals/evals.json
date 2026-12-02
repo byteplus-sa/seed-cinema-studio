@@ -322,7 +322,7 @@
       "expected_output": "Default-on two-stage prompt handoff: Seedream 5.5 pinned to dola-seedream-5-5-261028, identity Image1 and unmodified measured source-frame Image2 for one same-scene still. Downstream original Video1 remains authoritative, Image1 supplies identity and a pending selected-scene Image2 supplies appearance only. No execution or claimed selection.",
       "files": [],
       "assertions": [
-        "Absent scene_image means on only for the character-class object swap; default-on is not authorization and no media or generation is executed.",
+        "For this character-class object swap, absent scene_image means on; default-on is not authorization and no media or generation is executed.",
         "Stage one orders the approved individual character view as Image1 and actual full source frame as Image2, preserving measured PTS 47/24, source/frame hashes, frame index, time base and extraction lineage without inventing missing measurements.",
         "The still preserves camera, placement, pose, glass contact, table occlusion and unrelated people/props, but target body proportions and coat win over source silhouette and jacket.",
         "Check the full simultaneous combination for both exact models, operations, transports, schema revisions, roles and counts before dependent generation; no individual-role assumption proves support.",
@@ -350,13 +350,13 @@
       "category": "scene-image",
       "scenario": "off",
       "prompt": "Offline instruction-only fictional character swap, no media or generation: the active brief prefers scene_image on, but I explicitly want it off for this request. Use the approved direct character views and preserve the original clip. Also explain whether an outfit-only swap, prop swap, motion recast or watercolor restyle would inherit this new default.",
-      "expected_output": "Explicit user off wins over the brief and default. Return the existing direct-view character swap without a still stage or pending scene slot. Other swap classes and modes retain their prior contracts.",
+      "expected_output": "Explicit user off wins over the brief and default. Return the existing direct-view character swap without a still stage or pending scene slot. Outfit, product, prop/object and location swaps remain unchanged. Motion-recast and restyle are default-on under their separate frame-first visual-reference recipe unless explicitly off, words-only or no-image-generation; this request's character opt-out does not change those defaults.",
       "files": [],
       "assertions": [
         "Explicit user off wins even against an on brief preference; no media or generation is executed.",
         "No Seedream still prompt, generated scene binding, pending scene slot, upload or generation is introduced for the off character recipe.",
         "Direct selected character views retain their actual roles and ordered bindings; original video remains sole editing master.",
-        "Outfit, product, prop/object, location, motion-recast and restyle behavior is unchanged; scene_image is not a family-wide or mode-wide default.",
+        "Outfit, product, prop/object and location swaps remain unchanged. Motion-recast and restyle are default-on under their separate frame-first visual-reference recipe; explicit off, words-only or no-image-generation wins for the requested mode.",
         "Preserve the source timeline, camera and audio with current operation support; no ACR, KYC or access prechecks."
       ]
     },

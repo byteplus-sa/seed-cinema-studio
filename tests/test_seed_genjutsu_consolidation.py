@@ -24,6 +24,23 @@ EVAL_BASELINE = {
     "motion-recast": (13, "7ea3a2dd36744ca38a16f537c2242646e1cf3230b07e5844038bfa033ed7cac3"),
     "restyle": (7, "0f0831a3575d3de6dbfc7f4781976a21db0f4de528a26cb8a440077607bc9df7"),
 }
+LAZY_EXAMPLES = (
+    (
+        "restyle-grammar", "restyle-example",
+        "Worked example: terrace clip to claymation",
+        "7ff5472cbcf28ff859ee2a7b87f120ce5aebafff21600d81a75e5bf7f71503e7",
+    ),
+    (
+        "recast-grammar", "recast-example",
+        "Worked example: two dancers, new cast, new location",
+        "c5a3ae630cdcc64f0974bf63e76d65d3a1fd1c8469b082efefb8ed0a4eceb80e",
+    ),
+    (
+        "swap-templates", "swap-example",
+        "Worked example: hand-held can to product",
+        "3ccf92be5886571cd947b1c006203d53a612ede876f4a872b740cbcc0d8eb712",
+    ),
+)
 sys.path.insert(0, str(ROOT / ".agents/scripts"))
 
 import sync_catalog
@@ -51,6 +68,7 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
     def test_modes_and_flat_references_have_valid_local_links(self):
         expected = {f"{mode}.md" for mode in MODES}
         expected.update(f"{name}.md" for names in REFERENCES.values() for name in names)
+        expected.update(f"{example}.md" for _, example, _, _ in LAZY_EXAMPLES)
         expected.add("scene-image.md")
         expected.add("visual-reference.md")
         self.assertEqual({path.name for path in (BUNDLE / "references").iterdir()}, expected)
@@ -68,6 +86,25 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
             if path.is_file() and ".git" not in path.parts
         }
         self.assertEqual(validate_workspace.validate_links(ROOT, documents, portable), [])
+
+    def test_worked_examples_are_optional_and_preserve_original_section_bytes(self):
+        entry = (BUNDLE / "SKILL.md").read_text()
+        for grammar, example, heading, expected_hash in LAZY_EXAMPLES:
+            with self.subTest(example=example):
+                source = (BUNDLE / "references" / f"{grammar}.md").read_text()
+                self.assertEqual(source.count(f"## {heading}\n"), 1)
+                anchor = heading.lower().replace(":", "").replace(",", "").replace(" ", "-")
+                self.assertIn(f"(#{anchor})", source)
+                section = source.split(f"## {heading}\n", 1)[1]
+                self.assertIn("Optional:", section)
+                self.assertIn(f"({example}.md)", section)
+                self.assertNotIn("```", section)
+                self.assertLess(len(section.splitlines()), 5)
+                self.assertNotIn(f"{example}.md", entry)
+                target = BUNDLE / "references" / f"{example}.md"
+                self.assertTrue(target.is_file())
+                self.assertEqual(hashlib.sha256(target.read_bytes()).hexdigest(), expected_hash)
+                self.assertTrue(target.read_text().startswith(f"## {heading}\n"))
 
     def test_all_original_evals_survive_with_only_mode_prefixed_ids(self):
         path = BUNDLE / "evals/evals.json"
