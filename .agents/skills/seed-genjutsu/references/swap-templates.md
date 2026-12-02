@@ -106,7 +106,73 @@ preserve list so they neither vanish nor migrate onto the new garment.
 
 ## Character swap
 
-`@Image 1` and `@Image 2` are selected views of the target.
+Resolve [scene-image policy and preparation](scene-image.md) first. The enabled
+recipe uses one approved individual identity view and one selected scene still;
+explicit off retains direct target views. Never substitute one role for another.
+For either branch, if the brief says keep source clothing, replace wardrobe
+and accessory clauses with the named source clothing locks, retaining target
+identity and body proportions. Other swap-class templates are unchanged.
+
+### Scene image on (default)
+
+Stage one uses the still prompt in [scene image](scene-image.md#still-prompt).
+Stage two remains pending until the caller selects the still and verifies the
+full simultaneous combination. `@Image2` is the generated scene, not stage
+one's unmodified source frame; label the scene slot pending in prompt-only work.
+
+```text
+[Edit Goal]
+Edit @Video1. Replace only <original person, position + clothing + action>
+with exactly one <target character> identified by @Image1, using @Image2
+for the replacement's in-scene appearance.
+
+[Source Video Role]
+@Video1 is the sole editing master and the authoritative source for motion,
+camera, timing, performance, gestures, gaze changes, mouth movement, entrances,
+exits, contacts, occlusions, the scene, all other people and cuts.
+
+[Target Reference Role]
+@Image1 defines identity, hair, target body proportions, clothing and accessories.
+Ignore its background, pose and lighting.
+@Image2 defines scene appearance only: how that target looks in the original
+scene's lighting and placement. Its frozen pose does not direct motion, camera
+or timing. Never use @Image2 as first_frame, mask or editing master.
+Ignore unrelated still artifacts; @Video1 remains authoritative outside the
+named replacement.
+
+[Edit Scope]
+Modify only <original person>. The entire video contains exactly one
+<target character> in this role, <per-cut visible counts if needed>.
+The original person is fully replaced in every frame; only <target character>
+appears in that role. Target body proportions and clothing win over source
+silhouette and outfit, wearing only <approved wardrobe and accessories>.
+No <unwanted source accessories> appear. Keep every other person unchanged.
+
+[Timeline Inheritance]
+<Target character> inherits every movement, gesture, gaze, mouth movement,
+entrance, exit and occlusion of the original person at the same timing and speed.
+Keep original camera paths, cuts and event order from @Video1.
+
+[Contact and Occlusion]
+<Measured contact/occlusion windows and anchors from the source>.
+Fit the target's own proportions into the inherited pose while preserving
+physical contacts, placement and depth ordering. Do not copy source anatomy,
+reveal occluded parts, move props or deform unrelated people to fit the target.
+
+[Content to Preserve]
+Keep all unrelated content, other identities, wardrobe, props, environment,
+camera, cuts and lighting from @Video1. The target takes the existing key light,
+reflections and contact shadows. <Surface-quality wording for the chosen medium>.
+
+[Audio]
+Keep the source soundtrack and timing unchanged; change only the requested picture.
+```
+
+### Scene image off (explicit)
+
+Only when preparation is explicitly off: `@Image 1` and `@Image 2` below are
+selected direct views of the same target. Omit unused views and renumber actual
+bindings; verify their full combination. No scene-image stage or pending slot.
 
 ```text
 [Edit Goal]

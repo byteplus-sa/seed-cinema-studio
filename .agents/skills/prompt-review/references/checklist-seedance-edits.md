@@ -88,12 +88,29 @@ an object swap does not authorize a mute or soundtrack replacement.
     duration, path and speed changes. Missing either is MAJOR.
 
 18. **Contact and preservation.** Each grip, mouth contact, occlusion and
-    set-down window is listed with its approximate time; hands, faces,
-    accessories and mouth movement stay under `[Content to Preserve]`. Swapping
+    set-down window is listed with its approximate time; unmodified hands,
+    faces, accessories and source mouth performance stay under preservation
+    locks. A character replacement owns target identity/build/wardrobe, not
+    source anatomy or outfit unless explicitly retained. Swapping
     several people or the whole cast belongs to the recast section below.
 
 19. **Video-to-video inputs.** Apply the shared items under
     [Video-to-video inputs](#video-to-video-inputs-swap-recast-restyle).
+
+20. **Character scene-image preparation.** Follow the default-on
+    [same-bundle guide](../../seed-genjutsu/references/scene-image.md);
+    explicit user off wins and other swap classes/modes are unchanged.
+    Stage one pins Seedream 5.5, uses the approved individual view as Image1
+    and actual unmodified source frame with measured timestamp/lineage as
+    Image2. No boards or board-origin crops. Downstream original `@Video1`
+    owns motion/camera/timing, `@Image1` identity, selected generated `@Image2`
+    scene appearance only, never `first_frame`, mask or editing master.
+    Verify the full simultaneous exact model/roles/reference-count combination
+    before dependent generation. Missing inputs, unknown support or Seedream
+    availability stay unresolved, not an implicit off or downgrade.
+    Prompt-only leaves the scene slot pending; default-on grants no generation
+    permission. Check selection/hash freshness and invalidate dependent
+    decisions after changes while retaining history. No new audio changes.
 
 ---
 

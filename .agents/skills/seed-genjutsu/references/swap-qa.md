@@ -27,8 +27,15 @@ each contact window and cut. Record each item as pass, fail or not applicable.
 - **Scale and lighting.** The target sits at the intended scale with the
   surroundings' key direction, reflections and contact shadow.
 - **Character identity.** A swapped character matches the selected reference on
-  every appearance, including profiles and after occlusions, and wears only the
-  referenced wardrobe.
+  every appearance, including profiles and after occlusions. Target body
+  proportions and referenced wardrobe win unless the brief keeps source
+  clothing; do not accept a source silhouette or outfit leaking back.
+- **Character scene-image on.** Apply [scene-image selection checks](scene-image.md#handoff-and-selection)
+  to the actual still before dependent video use. Verify original-frame
+  lineage, current identity/scene hashes, simultaneous capabilities and scene
+  appearance-only authority. A pending, failed or stale scene is not selected.
+  Source video still owns motion/camera/timing; no `first_frame`, mask or
+  editing-master substitution. Explicit off has no scene-image requirement.
 - **Location integration.** The new environment holds its layout across the
   camera move, parallax is plausible, and kept subjects show no cut-out edge or
   halo.
@@ -71,6 +78,8 @@ Change one variable per retry: wording, reference or route.
 | Hand rescales to fit the target | Scale change not stated | State the new scale and how the grip adapts |
 | Target copies the packshot's lighting | Reference role did not exclude lighting | Exclude background, surface and lighting in the reference role |
 | Source accessories return on a swapped character | Accessories not named | Name each source accessory that must not appear |
+| Source build or outfit leaks into the replacement | Character precedence or scene binding lost | Reassert target proportions/clothing, honor explicit source-clothing locks, and reconcile scene selection; no automatic regeneration |
+| Generated scene freezes motion or restages the shot | Scene image given source authority | Restore original video motion/camera/timing and scene appearance-only role |
 | Location halo or floating feet | Grounding not stated | Add the grounding line and contact shadows |
 | Label text garbles | Small print beyond model fidelity | Keep the layout; correct in post if exact copy matters |
 | Lettering appears on a plain target | Generic surfaces invite invented text | Describe the surface positively ("smooth solid surface, nothing printed") |

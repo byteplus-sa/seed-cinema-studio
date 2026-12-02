@@ -318,8 +318,8 @@
     },
     "seed-genjutsu": {
       "kind": "leaf",
-      "description": "Write source-video transformation prompts. Use for object swaps, motion recasts or whole-frame restyles. Not for general edits, new shots, reference-asset creation or production execution.",
-      "readme_summary": "Write object-swap, motion-recast and restyle prompt packages with preserved source locks, fractional timing and native audio; production execution stays with the caller.",
+      "description": "Write source-video swap, recast or restyle prompt packages, including default-on character scene-image preparation. Not for general edits, new shots, character creation or production execution.",
+      "readme_summary": "Write swap, recast and restyle prompts with preserved source locks, timing and native audio; character swaps add default-on Seedream 5.5 scene-image guidance, with execution owned by the caller.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

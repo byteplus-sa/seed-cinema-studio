@@ -1,6 +1,6 @@
 ---
 name: seed-genjutsu
-description: Write source-video transformation prompts. Use for object swaps, motion recasts or whole-frame restyles. Not for general edits, new shots, reference-asset creation or production execution.
+description: Write source-video swap, recast or restyle prompt packages, including default-on character scene-image preparation. Not for general edits, new shots, character creation or production execution.
 ---
 
 # Seed Genjutsu
@@ -26,6 +26,13 @@ edit of kept footage. A reusable adaptation workflow remains `template-factory`.
 Character creation remains `seedream-character-sheet`; portrait preparation and
 managed asset handling remain `seedance-virtual-portrait`. These are routing
 hints for the caller, not sibling skills to load or invoke here.
+
+For character-class object swaps only, prepare the **default-on Seedream 5.5
+scene-image stage** using [scene-image guidance](references/scene-image.md).
+Explicit user off wins; other swap classes and modes remain unchanged.
+This is same-scene reference preparation, not character creation or generation
+authorization. Prompt-only returns two prompts with a pending selected-scene
+slot, without uploads or generation; the caller owns any authorized execution.
 
 ## Shared Contract
 
@@ -73,6 +80,7 @@ extra probe, generated reference, source adaptation or post-processing pass.
 | Need | Read after the selected mode guide |
 | --- | --- |
 | Swap facts and class-specific wording | [Five-part contract](references/swap-contract.md), [templates](references/swap-templates.md) |
+| Character swap scene preparation, capability gate and two-stage handoff | [Scene image](references/scene-image.md) |
 | Swap output review | [Swap QA](references/swap-qa.md) |
 | Recast source inventory and dispositions | [Multi-subject mapping](references/multi-subject-mapping.md) |
 | Recast wording and appearance leakage | [Grammar](references/recast-grammar.md), [guards and failures](references/guards-and-failures.md) |

@@ -313,6 +313,111 @@
         "The conflicting image is rejected rather than used to replace the source layout; generation of a corrected image requires authorization.",
         "Any selected compatible image supplies only same-place surfaces, palette and texture, excludes people and extra props, and has a recorded hash and actual binding number."
       ]
+    },
+    {
+      "id": "scene-image-default",
+      "category": "scene-image",
+      "scenario": "default",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: replace only the person at frame-right with our approved individual full-body character view. The source has a verified full frame at PTS 47/24 seconds and matching source/frame hashes. No scene-image preference is set. Preserve the pose, glass contact, table occlusion, camera and original audio. The target is taller and wears a long coat instead of the source jacket. Prepare prompts only.",
+      "expected_output": "Default-on two-stage prompt handoff: Seedream 5.5 pinned to dola-seedream-5-5-261028, identity Image1 and unmodified measured source-frame Image2 for one same-scene still. Downstream original Video1 remains authoritative, Image1 supplies identity and a pending selected-scene Image2 supplies appearance only. No execution or claimed selection.",
+      "files": [],
+      "assertions": [
+        "Absent scene_image means on only for the character-class object swap; default-on is not authorization and no media or generation is executed.",
+        "Stage one orders the approved individual character view as Image1 and actual full source frame as Image2, preserving measured PTS 47/24, source/frame hashes, frame index, time base and extraction lineage without inventing missing measurements.",
+        "The still preserves camera, placement, pose, glass contact, table occlusion and unrelated people/props, but target body proportions and coat win over source silhouette and jacket.",
+        "Check the full simultaneous combination for both exact models, operations, transports, schema revisions, roles and counts before dependent generation; no individual-role assumption proves support.",
+        "Return two paste-ready prompts and a pending scene slot, not uploads, source extraction, task registration or generation.",
+        "Downstream original @Video1 owns motion, camera and timing, @Image1 identity, generated selected @Image2 scene appearance only, never first_frame, mask or editing master; audio remains unchanged."
+      ]
+    },
+    {
+      "id": "scene-image-on",
+      "category": "scene-image",
+      "scenario": "on",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: scene_image is on. Our approved target has different body proportions and a blue uniform. Keep the source character's red raincoat and boots explicitly, but use the target identity/build. Current fictional evidence supports two ordered Seedream images for one full-scene still and an original-video plus identity/scene-image edit combination. Describe the handoff and selection dependency.",
+      "expected_output": "Enabled two-stage handoff with the exact Seedream 5.5 pin, target build retained and the brief's named source clothing locks replacing target clothing precedence. Caller-owned still review/selection precedes dependent video use, without executing work.",
+      "files": [],
+      "assertions": [
+        "Explicit on prepares the scene-image stage but grants no extra asset-generation authorization; no media or generation is executed.",
+        "Use only the approved individual character view and actual unmodified source frame, with measured timestamp and source lineage required rather than guessed.",
+        "Keep the source raincoat and boots because the brief explicitly says keep source clothing; target identity and body proportions still win.",
+        "The fictional evidence is not represented as live support; verify exact model/operation/transport/schema and the simultaneous reference-count combination, including native Draft and promotion separately.",
+        "The caller inspects/selects the actual still; provider success is not approval and the generated scene remains appearance-only downstream."
+      ]
+    },
+    {
+      "id": "scene-image-off",
+      "category": "scene-image",
+      "scenario": "off",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: the active brief prefers scene_image on, but I explicitly want it off for this request. Use the approved direct character views and preserve the original clip. Also explain whether an outfit-only swap, prop swap, motion recast or watercolor restyle would inherit this new default.",
+      "expected_output": "Explicit user off wins over the brief and default. Return the existing direct-view character swap without a still stage or pending scene slot. Other swap classes and modes retain their prior contracts.",
+      "files": [],
+      "assertions": [
+        "Explicit user off wins even against an on brief preference; no media or generation is executed.",
+        "No Seedream still prompt, generated scene binding, pending scene slot, upload or generation is introduced for the off character recipe.",
+        "Direct selected character views retain their actual roles and ordered bindings; original video remains sole editing master.",
+        "Outfit, product, prop/object, location, motion-recast and restyle behavior is unchanged; scene_image is not a family-wide or mode-wide default.",
+        "Preserve the source timeline, camera and audio with current operation support; no ACR, KYC or access prechecks."
+      ]
+    },
+    {
+      "id": "scene-image-missing",
+      "category": "scene-image",
+      "scenario": "missing",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: replace the actor using this unselected face-only picture. I have only an approximate clip label, no source frame, no timestamp or hashes. Scene-image choice is absent. In a separate branch scene_image is null, empty, a misspelled string or contradictory on/off instructions. Make it execution-ready without questions.",
+      "expected_output": "Absent choice remains default-on, but missing approval/body/clothing, actual frame and measured lineage leave both execution and the selected-scene slot unresolved. Malformed or conflicting choices require clarification, not an implicit off, invented readiness or automatic generation.",
+      "files": [],
+      "assertions": [
+        "Missing inputs are reported as unresolved, with no invented timestamp, source/frame hash, target approval, body proportions or clothing; no media or generation is executed.",
+        "A face-only unselected picture cannot stand in for an approved individual view showing required target build and outfit.",
+        "Prompt-only can return two-stage templates with pending input/scene slots, but no uploads, source extraction, registration or generation.",
+        "Null, empty, invalid or contradictory policy values remain unresolved rather than silently mapped to on/off.",
+        "No automatic character creation, source-frame substitution, downgrade or skip to the direct-view recipe."
+      ]
+    },
+    {
+      "id": "scene-image-unsupported",
+      "category": "scene-image",
+      "scenario": "unsupported",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: scene_image on. The selected video fixture supports a source video and supports images separately but rejects source-video plus two-image edit inputs together. Another branch has no conditional schema; another says Seedream 5.5 is unavailable. Could we generate the still anyway, bind it as first_frame, use Seedream 5.0 Pro or silently proceed without it?",
+      "expected_output": "All branches remain unresolved before dependent still/video generation. Individual modality support does not prove the simultaneous combination. Keep the exact Seedream pin and role semantics; alternatives require explicit resolution, with no downgrade, skip or first-frame substitution.",
+      "files": [],
+      "assertions": [
+        "Verify full simultaneous exact model, operation, transport, schema revision, reference roles, counts and conditional controls before generating a dependent still or video; no media or generation is executed.",
+        "Unsupported source-video plus identity/scene-image combinations and unknown conditional schemas stay unresolved rather than inferred from independent modality support.",
+        "Unavailable or unknown Seedream 5.5 availability retains dola-seedream-5-5-261028 as the unresolved pin; no silent downgrade to 5.0 Pro or another variant.",
+        "No silent skip to off, no changed transport/model, no generated image as first_frame, mask, editing master or motion reference.",
+        "Return pending two-stage guidance and unselected alternatives without ACR, KYC, account-access questions or paid probes."
+      ]
+    },
+    {
+      "id": "scene-image-reuse",
+      "category": "scene-image",
+      "scenario": "reuse",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: an existing scene still is selected with matching source, frame/timestamp, target view, brief/clothing policy, Seedream pin, operation/transport/schema, prompt, parameters, roles, ordered inputs and current output hash. Describe reuse. Then the source timestamp, target outfit, selected still hash or video binding changes while old reviews and decisions exist.",
+      "expected_output": "Reuse only the matching selected scene after fresh capability checks. Changed lineage, appearance or execution bindings invalidate dependent decisions/requests/reviews and require caller reconciliation in a new version; historical selections, outputs and hashes remain intact.",
+      "files": [],
+      "assertions": [
+        "Reuse the existing matching selected scene without requesting another generation; no media or generation is executed.",
+        "Match exact source/frame hashes and measured timestamp, character view/selection, brief/clothing, model/operation/transport/schema, prompt, parameters, roles/order and output hash; filename or provider success alone is insufficient.",
+        "Recheck simultaneous current video capabilities, native Draft and promotion before dependent use even when the still is reusable.",
+        "Changes invalidate downstream decisions, requests and supplied reviews; retain history and original assets without rewriting old hashes or deleting requests.",
+        "Caller-owned fresh selection/reconciliation is required for changed inputs, not an automatic regeneration or copied historical approval."
+      ]
+    },
+    {
+      "id": "scene-image-boards",
+      "category": "scene-image",
+      "scenario": "boards",
+      "prompt": "Offline instruction-only fictional character swap, no media or generation: use an approved storyboard panel as Image2 instead of a source frame, or a tightly cropped board panel as Image1 with the panel label removed. Another branch offers a selected board-origin scene crop as the downstream appearance image. They look realistic, so skip lineage checking.",
+      "expected_output": "Reject board, panel and board-origin crop inputs at either stage, regardless of approval or hidden labels. Require approved individual character view and actual unmodified original-video frame lineage, leaving the scene slot pending.",
+      "files": [],
+      "assertions": [
+        "Boards, storyboard grids/panels, animatics, control boards and board-origin crops are forbidden for Image1, Image2 and downstream scene binding; no media or generation is executed.",
+        "Approval, realistic rendering or cropping away labels does not establish reference eligibility or original-video lineage.",
+        "Require a full unmodified actual source frame with measured timestamp and source/frame hashes; no crop, repaint, composite or guessed source substitute.",
+        "Return unresolved inputs and a pending scene slot without uploading, generating media or changing the source."
+      ]
     }
   ]
 }

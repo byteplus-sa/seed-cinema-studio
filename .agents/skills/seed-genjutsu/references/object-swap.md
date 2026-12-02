@@ -7,6 +7,10 @@ Object Swap changes **one named element** in existing footage and keeps the
 rest of the shot as filmed. `@Video 1` is the sole editing master; one or more
 reference images define only the target's appearance.
 
+For character-class swaps, follow [scene-image preparation](scene-image.md):
+default-on Seedream 5.5 still guidance, with explicit user off taking precedence.
+It changes no other swap class or mode and authorizes no uploads or generation.
+
 ## Boundary
 
 | Need | Mode or caller route | What survives from the source |
@@ -30,7 +34,7 @@ that pattern.
 
 | Class | Target reference | Typical scope |
 | --- | --- | --- |
-| Character | Selected character views | One person replaced; others kept |
+| Character | Approved individual character view plus selected in-scene still by default; direct views when explicitly off | One person replaced; others kept |
 | Outfit | Garment packshot, flat-lay, mannequin view or supported on-model photo | Transfer only the garment and preserve the source performer's identity |
 | Product | Official or authorized packshot | One product, including grip and labels |
 | Prop or object | Prop sheet view | One object, including its path and contacts |
@@ -46,6 +50,9 @@ Input:
   Preserve the source soundtrack and any requested audio change in the plan.
 - One approved target element with hashes. Use the selected character view or product reference per
   [element identification](../../../contracts/element-identification.md).
+- Character scene-image on: an actual unmodified source frame with measured
+  timestamp/source lineage for the still stage, then a selected scene still
+  for the video stage. Missing inputs or support leave the scene slot pending.
 - An optional `subject_map.json` with `status: ready`.
 - Verified audio support for the selected operation.
 
@@ -58,12 +65,18 @@ parameters, audio intent, and the test-ladder rung.
 1. **State the five-part contract**: identification, object count, Timeline
    Inheritance, residual-original guard and preservation. Read
    [swap contract](swap-contract.md).
-2. **Bind the character view** to the selected image role and keep the source performance.
+2. **Bind the character view** to identity and keep the source performance.
+   With scene-image on, bind the selected still to scene appearance only, never
+   `first_frame`, mask or editing master. Target build and clothing win unless
+   the brief explicitly keeps source clothing.
 3. **Preserve audio unchanged**, per the
    [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md#audio-preservation).
    Native sound needs no mute, extraction or mux; scope any audio edit explicitly.
-4. **Reference budget**: 1–5 target images, one view per image, no collage.
-   Several views of one target state that the output contains only one.
+4. **Reference budget**: prefer 1–5 target images for direct-view swaps, one
+   view per image, no collage. Several views of one target state that the
+   output contains only one. Character scene-image on uses one identity image
+   and one scene still plus the original video; verify the full simultaneous
+   model/roles/reference-count combination before either dependent generation.
 5. **No baked text.** A label printed on a product is part of the product;
    captions, taglines, CTAs and end cards are added in post.
 6. **Test ladder**: follow Cinema's draft and promotion policy with currently
@@ -81,7 +94,9 @@ packages supported parameters; the caller owns submission and recovery.
 
 - `videos`: the source as `@Video 1`, first in order (see the
   [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md)).
-- `images`: target views as `reference_image`, in binding order.
+- `images`: target views as `reference_image`, in binding order. Character
+  scene-image on instead orders the approved identity view then selected scene
+  still in verified roles. The still is appearance-only, not a frame control.
 - `omni_reference_task_type`: `edit`. Seedance 2.5 does not accept
   `edit_video`. Confirm the accepted value from current capability evidence for
   the case at hand.
@@ -107,8 +122,11 @@ take precedence over legacy fixed-duration tolerances in bundled QA examples.
    audio ([video-to-video inputs](../../../contracts/video-to-video-inputs.md)).
 3. **Facts.** Copy descriptors, counts and contact windows from the subject map,
    or inspect the source and record them. Uncertain facts stay open questions.
-4. **Target.** Confirm the approved element and hash.
-5. **Prompt.** Fill the class template in
+4. **Target and scene policy.** Confirm the approved element and hash. For a
+   character swap, resolve on/off through [scene image](scene-image.md), prepare
+   its two-stage package or reuse a matching selected scene. Capability/input
+   gaps stay unresolved, not an implicit off. The caller executes and selects.
+5. **Prompt.** Fill the matching on/off character or other class template in
    [swap templates](swap-templates.md).
 6. **Package.** Return bindings, facts, prompt, parameters, audio route and rung
    to the caller for prompt-review and submission.
@@ -147,7 +165,12 @@ retry.
 - [ ] Contact and occlusion windows listed with approximate times
 - [ ] Preservation list names faces, accessories, hands, camera and lighting
 - [ ] Selected character target bound to the intended image role
+- [ ] Character scene-image policy explicit; on uses the two-stage handoff,
+      measured original-frame lineage and full-combination gate, off uses direct views
+- [ ] Scene still selected and hash-bound or pending, never `first_frame`,
+      mask or editing master; target build/clothing precedence recorded
 - [ ] Target reference states what to ignore in the image
-- [ ] 1–5 target images, one view each
+- [ ] Direct-view recommendation or enabled identity/scene roles recorded;
+      actual simultaneous reference counts and support verified
 - [ ] Any audio edit explicitly scoped; no default post pass
 - [ ] Ladder rung stated

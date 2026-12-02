@@ -30,6 +30,16 @@ Only create a muted derivative for a specifically requested or approved audio ch
 Specialized source transformations use the object-swap, motion-recast and
 restyle modes of `seed-genjutsu`; the caller owns composition and execution.
 
+For character-class object swaps only, that leaf includes default-on
+[Seedream 5.5 scene-image preparation](../../seed-genjutsu/references/scene-image.md).
+Explicit user off retains direct character views. The enabled downstream roles
+are original `@Video1` for authoritative motion/camera/timing, approved
+`@Image1` for identity and selected generated `@Image2` for scene appearance
+only, never `first_frame`, mask or editing master. Verify the full simultaneous
+combination before dependent generation; missing inputs or support stay
+unresolved. Prompt-only returns two-stage prompts with a pending scene slot,
+not uploads or generation. Other swap classes and editing modes are unchanged.
+
 ### General editing pattern
 
 ```

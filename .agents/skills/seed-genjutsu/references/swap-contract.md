@@ -34,10 +34,11 @@ cause of a failed swap.
 
 Target reference rules:
 
-- `@Image N` defines only the target's appearance, structure, material and
+- For direct-view swaps, `@Image N` defines only the target's appearance, structure, material and
   label layout. State what to ignore in the image: its background, table,
-  hands, people or lighting.
-- Prefer 1–5 references: one clean packshot or sheet view per image, not a
+  hands, people or lighting. Character scene-image on uses the separate
+  identity and scene-appearance roles in [scene image](scene-image.md).
+- For direct-view swaps, prefer 1–5 references: one clean packshot or sheet view per image, not a
   collage. Several views of one target need `The output contains only one
   <target> throughout.`
 - For an authorized real brand or labeled product, bind the official or
@@ -96,13 +97,19 @@ so the reference role excludes only what the target does not own: the
 reference's pose and lighting for a character, its people, vehicles and
 signage for a location.
 
-**Character.** The target identity is the selected reference bound by
-position, for example `@Image 1` (close-up) and `@Image 2` (full body). The
-image defines only face, hair, build, wardrobe and accessories; the
-performance, gaze and timing stay with `@Video 1`. Name the source person's
-accessories that must not carry over (glasses, earrings, cap) and state that
-the target wears only what the reference shows. Replacing more than one person
-is a Motion Transfer.
+**Character.** Default-on [scene-image preparation](scene-image.md) binds the
+approved individual view as `@Image1` for identity/build/clothing and the
+selected generated in-scene still as `@Image2` for scene appearance only.
+The original `@Video1` remains the sole editing master, authoritative for
+performance, gaze, motion, camera and timing. Target body proportions and
+clothing win over source appearance unless the brief explicitly keeps source
+clothing. Name source accessories that must not carry over and preserve only
+the approved target accessories or explicitly retained source items.
+
+Explicit scene-image off retains direct selected views, for example
+`@Image 1` (close-up) and `@Image 2` (full body), excluding their background,
+pose and lighting. The generated-scene recipe never uses those two view roles.
+Replacing more than one person is a Motion Transfer.
 
 **Location.** The kept subjects stay as filmed: their pixels, lighting,
 wardrobe and performance. The location reference defines layout, materials,

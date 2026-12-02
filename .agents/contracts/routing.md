@@ -83,6 +83,7 @@ authorization follows from choosing one of these routes.
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
 | Timeout after possible submission | Reconcile the existing operation; changing transport is not permission to submit twice |
 | Prompt composition only | Relevant independent prompt skill; no asset-generation or production-lock ceremony for a writing-only task |
+| One character replaced in existing footage | `seed-genjutsu` object-swap mode with default-on [Seedream 5.5 scene-image preparation](../skills/seed-genjutsu/references/scene-image.md); explicit user off wins, other swap classes and modes unchanged. Prompt-only returns two-stage guidance and a pending scene slot, no uploads or generation; the caller owns execution and selection |
 | Scene storyboard detail, panel lineage and repair, review sheets or animatics | `scene-board-sheet`; planning and review only, never a Seedance generation reference |
 | Multi-scene production | `film-production`; declared orchestrators route specialist work |
 | Exact static copy, poster, UI, title/end card, product grid, logo/price/CTA layout, or transparent overlay | `html-graphic-render`; keep source and inputs local, render exact-size PNG, and preserve provenance |

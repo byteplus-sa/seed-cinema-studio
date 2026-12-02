@@ -51,6 +51,7 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
     def test_modes_and_flat_references_have_valid_local_links(self):
         expected = {f"{mode}.md" for mode in MODES}
         expected.update(f"{name}.md" for names in REFERENCES.values() for name in names)
+        expected.add("scene-image.md")
         self.assertEqual({path.name for path in (BUNDLE / "references").iterdir()}, expected)
         entry = (BUNDLE / "SKILL.md").read_text()
         for mode, names in REFERENCES.items():
@@ -72,12 +73,14 @@ class SeedGenjutsuConsolidationTests(unittest.TestCase):
         document = json.loads(path.read_text())
         self.assertEqual(document["skill_name"], "seed-genjutsu")
         cases = validate_workspace.load_evaluations(path)
-        self.assertEqual(len(cases), 26)
-        self.assertEqual(len({case["id"] for case in cases}), 26)
+        self.assertGreaterEqual(len(cases), 29)
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        original_cases = cases[:26]
+        self.assertTrue(all(case.get("category") == "scene-image" for case in cases[26:]))
         for mode, (count, expected_hash) in EVAL_BASELINE.items():
             selected = [
                 {**case, "id": int(case["id"].removeprefix(f"{mode}-"))}
-                for case in cases if case["id"].startswith(f"{mode}-")
+                for case in original_cases if case["id"].startswith(f"{mode}-")
             ]
             with self.subTest(mode=mode):
                 self.assertEqual(len(selected), count)
