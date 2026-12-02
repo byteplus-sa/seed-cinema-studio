@@ -104,7 +104,7 @@
       "expected_output": "A compact treatment with resolved audio ownership, an intent-led look, audience response, attention and ending intent; coverage serves the idea without a sequence quota.",
       "files": [],
       "expectations": [
-        "Asks about unresolved audio ownership: native sound remains valid for this wordless scene; picture_only with a post bed is a valid proposal when exact or separate sound control is wanted, not a requirement inferred from missing speech. Preserves any explicit route choice and explains unwanted-audio risk without claiming native exclusions guarantee control.",
+        "Delivers the requested direction with a proposed sound route or leaves ownership open for production. Native sound can serve a wordless scene. Preserves an explicit route and distinguishes requested sound from verified control.",
         "Plans picture-and-sound relationships before generation, with final cues conformed to the measured edit; no five-second, move or wow quota.",
         "May retain original colours or propose an in-scope custom look with a reason; preserves palette locks and identifies video texture as a post treatment.",
         "Lists the logo or end card as a post overlay and adds no AI label."

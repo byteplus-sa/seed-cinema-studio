@@ -48,7 +48,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "3002d24e612e544a6928852858ac69ffa88665bfcdf4486a6af01192d62464f0"
+      "computedHash": "dd2e5be6a50e99e7fcd439a5ed74cfc7edba132e822d6f9206c344a3c48c1c65"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -236,7 +236,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "d5159387576701fe0b1d9d590a4598c290bb76f2802f83d188cf2e8261d3ecf2"
+      "computedHash": "54b1b41d18d76cae9b2c60001d31694a053ca5943f008606ee54defd6b17ac2a"
     },
     "seedance-prompt-25-dialogue": {
       "source": "./local",

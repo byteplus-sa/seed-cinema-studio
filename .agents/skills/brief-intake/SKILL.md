@@ -80,8 +80,9 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-Missing facts, rights or consent remain unresolved. Missing technical move or
-preset names need not block an otherwise clear creative brief.
+Missing facts, rights or consent remain unresolved. For a usable one-line idea,
+draft a direction now. Choose the framing, staging and light the scene needs.
+Keep those choices open to revision.
 Keep proposals within the selected production/unit scope and preserve shared canon.
 
 Three questions sharpen a dramatic brief without adding a questionnaire.
@@ -128,8 +129,8 @@ question; static images and sound-only briefs skip the ones that do not apply.
   sound, with silent picture and the authorized bed added in post; `silent`
   preserves purposeful silence. Separate lip-sync audio remains opt-in:
   use `lipsync_audio` only for a requested separate dialogue track. Preserve
-  accepted routes. If sound ownership is unresolved, ask which route is wanted
-  rather than treating wordless as picture-only. Confirm supported controls;
+  accepted routes. A draft may propose sound or leave its route open. Resolve a
+  material audio choice before generation. Wordless scenes may use native sound. Confirm supported controls;
   native audio may add unwanted speech or music despite exclusions. A post
   bed needs cue alignment to the measured cut, not a promise of frame sync.
 - **Look.** For delegated art direction, propose a custom palette, lens
