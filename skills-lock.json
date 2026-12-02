@@ -48,7 +48,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "dd2e5be6a50e99e7fcd439a5ed74cfc7edba132e822d6f9206c344a3c48c1c65"
+      "computedHash": "d9d4bac5cf717d0d809b31e412ec376d57a6544bad193138c0b68d46fb1ba2c3"
     },
     "color-grade-palettes": {
       "source": "./local",
