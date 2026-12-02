@@ -170,6 +170,12 @@
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
       "computedHash": "88956ca405c75be6406a426d0142db246c90f8aed3baf036ead3827f27f97b8a"
     },
+    "roblox-style-voice": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/roblox-style-voice/SKILL.md",
+      "computedHash": "dea9c3f7af97b4b82e9017ef091801107005380c115dc4e56fd37c1012a2038d"
+    },
     "seed-audio-prompt": {
       "source": "./local",
       "sourceType": "local",

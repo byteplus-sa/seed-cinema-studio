@@ -237,6 +237,7 @@ Edit skills only under `.agents/skills/`.
 | **microdrama-subtitles** | Writes per-language SRT/WebVTT sidecars from locked dialogue and measured timing, with CJK and right-to-left safe wrapping, reading-speed and cue-length limits, and episode offsets. |
 | **micro-drama** | Produce source-led micro-drama episodes with optional serial recipes, mode-aware review, native drafts, multilingual subtitles and Studio delivery. |
 | **prompt-review** | Review BytePlus prompts in strict review_mode or for explicit review/required rules; default generation uses minimal inline preflight without full checklists. |
+| **roblox-style-voice** | Write Roblox-style narration and generate it with Seed TTS 3 through a compatible MCP connection. Includes a reusable MP3 reference and a script handoff at 1.05×. |
 | **scene-board-sheet** | Derive a scene's storyboard record from its shot plan at L1, L2 (default) or L3, register generated and edited panels, plan panel-only repairs, and build annotated sheets, an animatic and a static review page. |
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
 | **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |
