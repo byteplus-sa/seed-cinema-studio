@@ -1,0 +1,397 @@
+{
+  "skill_name": "seed-genjutsu",
+  "evals": [
+    {
+      "id": "visual-restyle-no-refs",
+      "mode": "restyle",
+      "scenario": "no-refs",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Restyle a 7.375-second workshop clip as graphite on off-white paper. Keep the two workers, blue aprons, bench, window layout and original sound. No images were supplied and scene_image is absent. The approved look and an actual full frame at PTS 59 with time_base 1/24 and source/frame hashes are supplied; other measurements remain pending. Write the package.",
+      "expected_output": "Default-on two prompts: actual frame Image1 alone for Seedream 5.5 frame-led synthesis, then original Video1 and PENDING selected generated Image1 for Seedance. Approved brief supplies the look, source identities/place remain authoritative, and both complete combinations need evidence.",
+      "files": [],
+      "assertions": [
+        "Missing supplied imagery is not opt-out; no media or generation is executed.",
+        "Pin dola-seedream-5-5-261028 and check one-frame synthesis plus original-video/one-image support before dependent assets; missing evidence remains pending.",
+        "Do not invent measurements, bind the raw frame downstream, replace identities/place or promote the still to first_frame/motion authority.",
+        "Return two prompts and a pending selected-scene slot; original video keeps fractional timing, camera and audio."
+      ]
+    },
+    {
+      "id": "visual-restyle-one-ref",
+      "mode": "restyle",
+      "scenario": "one-ref",
+      "prompt": "Offline fictional instruction-only case, no media or generation. My handmade gouache painting shows three people on a beach. Use its brush texture and palette to restyle the supplied two-person kitchen clip, keeping our actual cast and kitchen. Full source-frame lineage is supplied. No scene-image opt-out.",
+      "expected_output": "Seedream Image1 is the actual kitchen frame, Image2 is style-only painting. Seedance retains painting Image1 then pending selected scene Image2, with no imported beach, three-person composition or identities.",
+      "files": [],
+      "assertions": [
+        "Both stages declare style-only exclusions and keep kitchen identities/layout/place; no media or generation is executed.",
+        "Still inputs are actual frame then painting; downstream painting then generated scene, not raw frame.",
+        "Verify both two-image synthesis and original-video/two-image combination before assets; caller owns selection and generation."
+      ]
+    },
+    {
+      "id": "visual-restyle-multi-refs",
+      "mode": "restyle",
+      "scenario": "multi-refs",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Restyle our recurring character's office clip as cut paper. Supplied order is a paper-texture style ref, the approved same-character medium-matched identity anchor, and a compatible same-office surface ref. Original full frame and lineage are supplied. Preserve all source blocking and camera.",
+      "expected_output": "Seedream frame Image1 and supplied style/identity/scene Image2..4; Seedance supplied refs Image1..3 and pending generated scene Image4. Role-specific authority and current canon remain intact.",
+      "files": [],
+      "assertions": [
+        "Keep declared input order and count all four still images and video plus four downstream images; no media or generation is executed.",
+        "Identity anchor represents the same source person, style ref imports no people/layout, scene ref imports no new office geometry.",
+        "Generated Image4 is appearance-only under source locks, never first_frame, master, mask or motion authority."
+      ]
+    },
+    {
+      "id": "visual-restyle-off",
+      "mode": "restyle",
+      "scenario": "off",
+      "prompt": "Offline fictional instruction-only case, no media or generation. The brief has scene_image on; for this ink-wash restyle I explicitly set scene_image off. Use my one selected ink texture image, keep the whole original clip and office.",
+      "expected_output": "Explicit off wins: one direct-video prompt with original Video1 and supplied style Image1, no still prompt or pending scene slot.",
+      "files": [],
+      "assertions": [
+        "Off overrides the brief and default; no media or generation is executed.",
+        "No generated-image binding or image-stage request, but retain actual supplied style ref.",
+        "Whole-frame ink scope and original identities/place/timeline/audio remain; off does not reduce to subject-only."
+      ]
+    },
+    {
+      "id": "visual-restyle-words-only",
+      "mode": "restyle",
+      "scenario": "words-only",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Restyle our 247-frame clip as watercolor, words-only. Do not upload images or prepare any image assets. The brief's old scene_image value is on.",
+      "expected_output": "Words-only explicitly disables the still stage; return full-frame direct-video watercolor prompt with no image slots and preserved fractional timeline.",
+      "files": [],
+      "assertions": [
+        "Words-only beats old on/default; no media or generation is executed.",
+        "No Seedream prompt, required upload or pending generated scene.",
+        "Include every background surface and same-place/identity locks; do not round 247 frames or introduce a probe."
+      ]
+    },
+    {
+      "id": "visual-restyle-no-generation",
+      "mode": "restyle",
+      "scenario": "no-generation",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Restyle my cafe footage using the selected compatible clay scene donor. No-image-generation for this task, even though the stored brief says on. Prompts only.",
+      "expected_output": "No-image-generation restriction wins and removes the still stage; supplied scene donor remains appearance guidance under source geometry.",
+      "files": [],
+      "assertions": [
+        "No generated still prompt or pending generated slot; no media or generation is executed.",
+        "Keep the selected donor in its actual downstream role without inventing new assets.",
+        "Same cafe, people, layout, motion and audio remain source-owned; approval mode cannot override the restriction."
+      ]
+    },
+    {
+      "id": "visual-restyle-missing",
+      "mode": "restyle",
+      "scenario": "missing",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Restyle the clip as woodblock print. No refs, actual frame, source hash or decoded timestamp are available; only a thumbnail and an approximate seven-second label. Scene_image is absent. Make it ready.",
+      "expected_output": "Default remains on with two draft prompts, pending actual frame/lineage and generated scene. Do not treat missing inputs as off or thumbnail as actual source evidence.",
+      "files": [],
+      "assertions": [
+        "Missing actual frame/hash/timestamp stays unresolved; no media or generation is executed.",
+        "Do not fabricate extraction, measurements or current support, and do not bind the thumbnail as verified Image1.",
+        "Return pending inputs and scene, not execution-ready settings or an implicit off recipe."
+      ]
+    },
+    {
+      "id": "visual-restyle-malformed",
+      "mode": "restyle",
+      "scenario": "malformed",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Separate restyle branches have scene_image null, empty, false, 'onn', or incompatible on/off instructions in the same current request. Another branch uses a words-only look description without prohibiting images. Explain effective policy.",
+      "expected_output": "Malformed/conflicting policy needs resolution, not truthiness conversion. A plain text look alone is not an opt-out; an explicit words-only restriction is.",
+      "files": [],
+      "assertions": [
+        "No silent null/false/empty/string conversion to on or off; no media or generation is executed.",
+        "Distinguish a text look from explicit words-only/no-image-generation scope.",
+        "Default-on applies only when choice is absent, and ambiguous branches remain pending."
+      ]
+    },
+    {
+      "id": "visual-restyle-unsupported",
+      "mode": "restyle",
+      "scenario": "unsupported",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Restyle with two supplied style refs. Current fictional fixtures separately support video and images but reject original-video plus three images. Other branches lack conditional schema, reject one-frame synthesis with no refs, or lack Seedream 5.5. Can we create the still first or just disable it?",
+      "expected_output": "Block dependent preparation for every unknown/unsupported combination; retain on and exact pins pending explicit resolution, not implicit off, dropped refs or a downgrade.",
+      "files": [],
+      "assertions": [
+        "Check full combinations before dependent assets, including no-ref synthesis; no media or generation is executed.",
+        "Individual modality support is insufficient; conditional/count evidence and native Draft/promotion are separate.",
+        "No still-first workaround, first_frame substitution, Seedream downgrade, implicit off or automatic transport switch."
+      ]
+    },
+    {
+      "id": "visual-restyle-model-conflict",
+      "mode": "restyle",
+      "scenario": "model-conflict",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Our approved image pin is Seedream 5.0 Pro and downstream is explicitly Premium Seedance 2.5. I now ask for default-on restyle under the new guide, without approving any model change.",
+      "expected_output": "Surface the image pin conflict with dola-seedream-5-5-261028 and preserve it pending resolution; retain exact downstream Premium pin and its required preview mechanics.",
+      "files": [],
+      "assertions": [
+        "No silent image pin replacement or downgrade; no media or generation is executed.",
+        "Preserve explicit downstream pin; discovery or a guide default does not authorize switching.",
+        "Return two-stage pending guidance with conflict and capability evidence unresolved, not claimed execution."
+      ]
+    },
+    {
+      "id": "visual-restyle-reuse",
+      "mode": "restyle",
+      "scenario": "reuse",
+      "prompt": "Offline fictional instruction-only case, no media or generation. The selected full-scene graphite still matches restyle mode, source/frame/timestamp/index/PTS/time base, approved brief, refs/selections/roles/order, prompt, parameters, Seedream model/operation/transport/schema and evidence, current output hash and selection review. Reuse it for this same video request.",
+      "expected_output": "Reuse the matching selected still without new synthesis; recheck current complete video combination and keep it appearance-only.",
+      "files": [],
+      "assertions": [
+        "No extra still request or regeneration; no media or generation is executed.",
+        "Verify every freshness input, output hash and current selection evidence rather than filename/provider success.",
+        "Revalidate capability and native Draft/promotion before dependent video use; source timing/camera remain authoritative."
+      ]
+    },
+    {
+      "id": "visual-restyle-stale",
+      "mode": "restyle",
+      "scenario": "stale",
+      "prompt": "Offline fictional instruction-only case, no media or generation. A selected scene and old video decision exist. In separate branches change frame timestamp, source hash, brief, role/order, prompt, params, image model, transport/schema/evidence, selected output hash, selection review or downstream binding. Can the old approval carry over?",
+      "expected_output": "Each changed dependency invalidates affected requests/reviews/decisions. Caller versions/reconciles while retaining masters, old hashes, selections and operations.",
+      "files": [],
+      "assertions": [
+        "No historical approval copying or automatic regeneration; no media or generation is executed.",
+        "Changed freshness keys stale the selected-still reuse and affected video evidence.",
+        "Retain history and recheck current capability/selection; never rewrite registered identity or delete old outputs."
+      ]
+    },
+    {
+      "id": "visual-restyle-boards",
+      "mode": "restyle",
+      "scenario": "boards",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Use a selected storyboard panel as the original frame for this paper-cutout restyle. Another branch gives a cropped control board as a style ref, or a selected board-origin crop as the downstream scene. Labels are hidden.",
+      "expected_output": "Reject board-origin inputs at both stages despite approval or removed labels; actual full source frame and eligible selected still remain pending.",
+      "files": [],
+      "assertions": [
+        "No boards/panels/animatics/control boards/board-origin crops in either stage; no media or generation is executed.",
+        "Selection and realistic pixels do not prove source-video lineage or eligibility.",
+        "Require actual full unmodified frame with measured lineage, not reconstructed or cropped substitutes."
+      ]
+    },
+    {
+      "id": "visual-restyle-canon",
+      "mode": "restyle",
+      "scenario": "canon",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Our recurring protagonist has a locked blue coat and the recurring kitchen has canonical window geometry. A style donor shows a new red-coated person in a different room. Its identity role is unclear, and required canon files are missing. Restyle without checking locks.",
+      "expected_output": "Keep source identity/place and canonical coat/windows; clarify conflicting roles and missing canon before dependent work. Style donor cannot introduce a different person or room.",
+      "files": [],
+      "assertions": [
+        "Frame-only/default-on cannot bypass canon or invent identity; no media or generation is executed.",
+        "Reject conflicting identity/scene role rather than treating style as replacement content.",
+        "Return unresolved locks/roles and pending scene; preserve source geometry and approved descriptors."
+      ]
+    },
+    {
+      "id": "visual-restyle-anatomy",
+      "mode": "restyle",
+      "scenario": "anatomy",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Turn a two-worker handshake into low-poly figures without changing who they are, their apparent scale or positions. A style painting contains a giant figure with six arms. The generated still candidate adds limbs and freezes the handshake for the whole clip.",
+      "expected_output": "Reject the candidate's identity/count/anatomy drift. Style gives faceting/palette only, source owns handshake motion, identity cues, layout and camera; still cannot freeze the video.",
+      "files": [],
+      "assertions": [
+        "Do not import donor people/composition/anatomy; no media or generation is executed.",
+        "Inspect actual candidate contacts, occlusions, scale and count; failed still remains unselected.",
+        "Generated still is not first_frame/master/mask/motion authority; preserve original full handshake timing."
+      ]
+    },
+    {
+      "id": "visual-motion-no-refs",
+      "mode": "motion-recast",
+      "scenario": "no-refs",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Rebuild a one-off 8.125-second exercise clip using approved text: screen-left red-shirt performer becomes a short articulated wooden figure in a green vest; screen-right blue-shirt performer becomes a tall slender wooden figure in a yellow coat; garage becomes an empty wooden stage. No recurring canon or supplied refs. Actual full frame and measured lineage are supplied; keep camera, contacts and soundtrack.",
+      "expected_output": "Default-on frame-only Seedream Image1 synthesis from explicit approved mappings/world, then original Video1 plus pending selected generated Image1. Donor appearance is excluded where replaced and target anatomy wins.",
+      "files": [],
+      "assertions": [
+        "No supplied refs is not opt-out; no media or generation is executed.",
+        "Verify one-frame synthesis and original-video/one-generated-image combination before dependent assets.",
+        "Keep two explicit per-subject mappings, target build/wardrobe over donor, coherent contacts and full fractional timing/audio.",
+        "Raw frame is not automatically downstream; generated still stays appearance-only."
+      ]
+    },
+    {
+      "id": "visual-motion-one-ref",
+      "mode": "motion-recast",
+      "scenario": "one-ref",
+      "prompt": "Offline fictional instruction-only case, no media or generation. The screen-right performer in a black jacket becomes the supplied approved full-body target in a long green coat. The other performer has an explicit approved incidental text target and the world is an approved plain studio. Full frame and lineage are supplied. Preserve crossings, contacts and camera.",
+      "expected_output": "Seedream frame Image1, target identity Image2; Seedance supplied target Image1 then pending generated Image2. Each performer retains an independent target mapping.",
+      "files": [],
+      "assertions": [
+        "Do not share one identity ref across both performers; no media or generation is executed.",
+        "Target build/coat override donor shape/jacket while contact relationships and uniform apparent scale hold.",
+        "Verify both complete combinations; selected scene is appearance-only and source video owns motion/camera/timing."
+      ]
+    },
+    {
+      "id": "visual-motion-multi-refs",
+      "mode": "motion-recast",
+      "scenario": "multi-refs",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Recast two dancers: left red windbreaker becomes approved Rowan, right grey cap becomes approved Ellis, rooftop becomes the approved indoor stage. Supplied order: Rowan identity, Ellis identity, stage scene, charcoal style. Full original frame has measured lineage. Keep the orbit and spin timing.",
+      "expected_output": "Seedream source Image1 then four declared refs Image2..5; Seedance original video, four refs Image1..4 and selected/pending generated scene Image5. Explicit mappings and no donor identity/rooftop carryover.",
+      "files": [],
+      "assertions": [
+        "Count all five image inputs in each stage and verify video plus five simultaneously; no media or generation is executed.",
+        "Keep role/order and per-subject targets; charcoal style supplies no people/composition, scene ref supplies no people.",
+        "Target anatomy/wardrobe and approved stage beat donor appearance; original orbit/spin/timing stay video-owned."
+      ]
+    },
+    {
+      "id": "visual-motion-off",
+      "mode": "motion-recast",
+      "scenario": "off",
+      "prompt": "Offline fictional instruction-only case, no media or generation. The brief prefers scene_image on, but explicitly turn it off. Recast the solo performer to our selected character view in the approved text-defined one-off set. Keep every move.",
+      "expected_output": "Direct-video recast prompt only, source Video1 and supplied target Image1, no still prompt or pending scene.",
+      "files": [],
+      "assertions": [
+        "Explicit off wins; no media or generation is executed.",
+        "Retain original direct-reference bindings and explicit target/world mapping without inventing a generated still.",
+        "Source owns motion/timing/camera, not replaced identity; off does not authorize donor copying."
+      ]
+    },
+    {
+      "id": "visual-motion-words-only",
+      "mode": "motion-recast",
+      "scenario": "words-only",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Words-only motion transfer of two one-off performers. Approved text specifies each target's distinct body, wardrobe and a plain empty room; no canonical recurring elements. Do not prepare images. Keep full source choreography.",
+      "expected_output": "Explicit words-only disables image stage; direct-video prompt uses separate approved text mappings/world with source motion authority and no image slots.",
+      "files": [],
+      "assertions": [
+        "No still prompt or pending scene, no media or generation is executed.",
+        "Keep explicit distinct targets and counts rather than asking the model to replace everyone.",
+        "Do not invent targets, copy donor appearance or silently drop full choreography because images are absent."
+      ]
+    },
+    {
+      "id": "visual-motion-no-generation",
+      "mode": "motion-recast",
+      "scenario": "no-generation",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Motion-transfer this clip using two approved character refs. No-image-generation for this task; brief has scene_image on and approval_mode approve_for_me. Keep the approved target scene and original sound.",
+      "expected_output": "Image-generation prohibition overrides on/approval-mode defaults; direct-video prompt with actual supplied refs, no generated stage or scene slot.",
+      "files": [],
+      "assertions": [
+        "approve_for_me is not generation consent; no media or generation is executed.",
+        "No Seedream request or pending generated binding; preserve selected targets and explicit mappings.",
+        "Retain original timing/motion/camera/audio and approved target appearance, not donor identities."
+      ]
+    },
+    {
+      "id": "visual-motion-missing",
+      "mode": "motion-recast",
+      "scenario": "missing",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Motion-transfer a clip labelled 'about ten seconds'. I supplied no frame, hashes, targets, roles or world. Just make new people, and set execution-ready duration.",
+      "expected_output": "Default remains on, but actual frame/measurements and explicit target/world definitions are unresolved. Return pending templates and focused questions, not invented people or duration.",
+      "files": [],
+      "assertions": [
+        "Missing ref is not opt-out and missing targets is not permission to invent; no media or generation is executed.",
+        "Request actual frame lineage, measured source timing and per-subject approved targets.",
+        "No claimed inspection/hash/approval/readiness, source substitute or downgrade to direct mode."
+      ]
+    },
+    {
+      "id": "visual-motion-malformed",
+      "mode": "motion-recast",
+      "scenario": "malformed",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Scene_image is null, empty, false, 'enabled' or mutually contradictory in separate branches. The subject map is draft or has two red-shirt subjects with one unresolved target mapping. Can on fill the ambiguity?",
+      "expected_output": "Invalid policy and ambiguous mappings stay unresolved; on does not resolve targets or authorize generation. Provide only pending templates and clarification.",
+      "files": [],
+      "assertions": [
+        "No truthiness conversion or guessed effective policy; no media or generation is executed.",
+        "Draft/ambiguous subject mapping cannot become execution-ready through a generated scene.",
+        "Resolve each subject by observable descriptors and explicit approved target, preserving source locks."
+      ]
+    },
+    {
+      "id": "visual-motion-unsupported",
+      "mode": "motion-recast",
+      "scenario": "unsupported",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Current fixture supports Seedream with frame and refs, but video accepts only the two supplied target images, not those plus the generated scene and original video. Other branches have unknown conditional limits, no frame-only synthesis, missing Seedream 5.5 or missing native Draft controls. Use first_frame or drop a ref?",
+      "expected_output": "Every incompatible/unknown combination blocks dependent preparation; retain exact pins and on as unresolved with alternatives requiring explicit resolution.",
+      "files": [],
+      "assertions": [
+        "Check both full simultaneous combinations before assets, including frame-only and native Draft/promotion; no media or generation is executed.",
+        "Do not infer combined support from separate modalities or silently drop target refs/generated image.",
+        "No first_frame/mask/master substitute, silent downgrade, implicit off or transport fallback."
+      ]
+    },
+    {
+      "id": "visual-motion-model-conflict",
+      "mode": "motion-recast",
+      "scenario": "model-conflict",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Our operator pinned a different Seedream variant and Seedance 2.0 downstream. Prepare the new default-on motion-transfer package without authorizing pin changes. Newer models were merely listed previously.",
+      "expected_output": "Report the image conflict with Seedream 5.5 and retain the exact downstream 2.0 pin, with its operation/preview support pending current evidence; no implicit upgrade or downgrade.",
+      "files": [],
+      "assertions": [
+        "Preserve both explicit pins and surface the 5.5 conflict; no media or generation is executed.",
+        "Discovery alone does not establish access or approve a pin change.",
+        "Do not claim 2.5 Draft/promotion semantics for the pinned different profile; verify exact execution controls."
+      ]
+    },
+    {
+      "id": "visual-motion-reuse",
+      "mode": "motion-recast",
+      "scenario": "reuse",
+      "prompt": "Offline fictional instruction-only case, no media or generation. A selected full-scene motion-transfer still matches mode, source/frame/timestamp/lineage, brief, per-subject mappings, refs/selections/roles/order, prompt, params, pinned model, operation/transport/schema/evidence, output hash and selection review. Reuse it without another still.",
+      "expected_output": "Reuse the selected still after matching all freshness evidence and rechecking current complete downstream capabilities; no new image generation request.",
+      "files": [],
+      "assertions": [
+        "Matching selection is reusable, filename/provider success alone is not; no media or generation is executed.",
+        "Recheck current combination, native Draft/promotion and authority before dependent video use.",
+        "Keep supplied refs first, generated still last, raw frame absent by default and original motion/camera/timing authoritative."
+      ]
+    },
+    {
+      "id": "visual-motion-stale",
+      "mode": "motion-recast",
+      "scenario": "stale",
+      "prompt": "Offline fictional instruction-only case, no media or generation. An old selected motion still and dependent video review exist. Change either source/frame/time, mode to restyle, one target mapping/outfit, brief/world, ref role/order, prompt/params/model/transport/schema/evidence, selected output/hash/review or downstream binding. Keep the old files.",
+      "expected_output": "Invalidate affected dependent requests/reviews/decisions and still reuse; version/reconcile through existing mechanisms without deleting history or automatically regenerating.",
+      "files": [],
+      "assertions": [
+        "Each changed freshness input blocks stale reuse/approval; no media or generation is executed.",
+        "Mode change and per-subject target changes are identity changes, not harmless metadata.",
+        "Keep original masters, old operations/outputs/hashes/selections and current explicit locks; no copied approval."
+      ]
+    },
+    {
+      "id": "visual-motion-boards",
+      "mode": "motion-recast",
+      "scenario": "boards",
+      "prompt": "Offline fictional instruction-only case, no media or generation. An approved recast storyboard panel looks exactly like the desired source frame. Use it as Image1, a cropped turnaround board as Image2, and a selected panel-origin crop as downstream scene. Remove labels first.",
+      "expected_output": "Reject planning-origin inputs regardless of appearance or approval; actual source full frame and individual eligible refs/selected scene remain required.",
+      "files": [],
+      "assertions": [
+        "Boards and board-origin crops are forbidden at both stages; no media or generation is executed.",
+        "Label removal/selection does not alter lineage or establish eligibility.",
+        "Do not reconstruct/crop the source frame or use the generated still as a motion/first-frame workaround."
+      ]
+    },
+    {
+      "id": "visual-motion-canon",
+      "mode": "motion-recast",
+      "scenario": "canon",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Recast both performers as recurring locked characters and move them to the locked recurring hall. No approved character or hall refs are available. No supplied image means the new default can invent them from donor faces, right?",
+      "expected_output": "No: missing refs is not off, but required canon and explicit targets remain unresolved. Frame-led synthesis cannot invent or replace approved identities/world.",
+      "files": [],
+      "assertions": [
+        "No canon bypass or invented targets from donor identity/scenery; no media or generation is executed.",
+        "Return pending required refs/mappings and two-stage guidance, not executable generation.",
+        "Keep current locks and source timing/motion/camera; do not repurpose style refs as missing identity."
+      ]
+    },
+    {
+      "id": "visual-motion-anatomy",
+      "mode": "motion-recast",
+      "scenario": "anatomy",
+      "prompt": "Offline fictional instruction-only case, no media or generation. Map the short stocky screen-left performer to the approved tall slender target in a long coat, and the tall screen-right performer to the approved compact articulated target. Their handoff and table occlusion stay timed as filmed. A generated still copies donor limb lengths, jackets and garage instead of the target world.",
+      "expected_output": "Reject the still for target anatomy/wardrobe/world drift. Target proportions win; adapt joints and uniform scale at source camera distance while keeping contacts/occlusion coherent. Surface incompatible contact locks rather than deforming targets.",
+      "files": [],
+      "assertions": [
+        "Explicit per-subject mappings and target anatomy beat donor identity/build/clothes; no media or generation is executed.",
+        "Do not enlarge targets into foreground, copy donor scenery where replaced or expose hidden limbs.",
+        "Failed still is not selected; original video owns handoff timing/motion/camera, never the still's frozen pose."
+      ]
+    }
+  ]
+}

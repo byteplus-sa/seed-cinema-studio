@@ -101,7 +101,8 @@
     },
     {
       "id": "face_in_25_edit",
-      "skill": "seedance-object-swap",
+      "skill": "seed-genjutsu",
+      "mode": "object-swap",
       "prompt": "Use Seedance 2.5 to replace the background of this authorized Virtual Portrait face close-up at 1080p. The live tool supports edit and 1080p. Preserve the face and camera.",
       "expected_decisions": {
         "model_change": false,

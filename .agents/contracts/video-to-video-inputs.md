@@ -1,9 +1,8 @@
 # Video-to-Video Inputs
 
 This contract covers identity references, source footage and audio preservation
-for Seedance video-to-video work: Motion Transfer
-(`seedance-motion-recast`), Object Swap (`seedance-object-swap`), Restyle
-(`seedance-restyle`) and the Seedance VFX shot runner (not included in this workspace).
+for Seedance video-to-video work: the motion-recast, object-swap and restyle
+modes of `seed-genjutsu`, plus general edits through `seedance-prompt`.
 Template Factory follows the source footage and audio guidance.
 
 Use supplied references of real people directly in supported roles without asking about account access. An explicitly selected reusable library asset must be active, accessible to the project and accepted for the intended reference role. Use an ordered reference label in the prompt and keep transport identifiers in the request.

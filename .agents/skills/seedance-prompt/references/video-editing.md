@@ -27,8 +27,35 @@ The caller applies the workspace
 [video-to-video inputs contract](../../../contracts/video-to-video-inputs.md):
 bind the supplied footage in the supported source role and preserve its soundtrack.
 Only create a muted derivative for a specifically requested or approved audio change.
-Narrower edit families retain `seedance-object-swap`, `seedance-motion-recast`
-and `seedance-restyle`; the caller owns composition and execution.
+Specialized source transformations use the object-swap, motion-recast and
+restyle modes of `seed-genjutsu`; the caller owns composition and execution.
+
+For character-class object swaps only, that leaf includes default-on
+[Seedream 5.5 scene-image preparation](../../seed-genjutsu/references/scene-image.md).
+Explicit user off retains direct character views. The enabled downstream roles
+are original `@Video1` for authoritative motion/camera/timing, approved
+`@Image1` for identity and selected generated `@Image2` for scene appearance
+only, never `first_frame`, mask or editing master. Verify the full simultaneous
+combination before dependent generation; missing inputs or support stay
+unresolved. Prompt-only returns two-stage prompts with a pending scene slot,
+not uploads or generation. Other swap classes do not use that character recipe.
+
+For restyle and motion transfer, the caller uses the separate default-on
+[visual-reference package](../../seed-genjutsu/references/visual-reference.md).
+Seedream 5.5 takes actual full source-frame Image1 and optional supplied
+refs Image2+ with declared style/identity/scene roles. Seedance takes original
+@Video1 for timing/motion/camera, supplied refs Image1..N and selected generated
+scene ImageN+1 (Image1 with none supplied). The raw frame is not automatically
+included downstream; the still is appearance-only, never first_frame, editing
+master, mask or motion authority. Restyle keeps identities/layout/place without
+importing style-ref people/composition; motion uses explicit target mappings,
+target anatomy over donor and no donor identity/scenery where replaced.
+Explicit off/words-only/no-image-generation wins; missing user imagery is not
+opt-out. Check both full combinations, including frame-only synthesis, before
+dependent assets. Missing canon, unclear targets or unknown support stays
+pending, not a downgrade or implicit off. Return two prompts and a pending scene
+in writing-only work; caller-owned scope/review/selection and matching-still
+reuse follow existing contracts.
 
 ### General editing pattern
 

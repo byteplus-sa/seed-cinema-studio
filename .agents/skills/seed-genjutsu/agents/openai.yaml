@@ -1,0 +1,4 @@
+interface:
+  display_name: "Seed Genjutsu"
+  short_description: "Source-video swap, recast and restyle prompt packages"
+  default_prompt: "Use $seed-genjutsu to choose object-swap, motion-recast or restyle for this source clip, preserving locks, timeline and audio. Character swaps retain their identity-first recipe and reserved scene slot. Restyle and motion transfer use the actual full source frame then optional declared refs for default-on Seedream 5.5. Return two prompts and a pending selected scene when on. For restyle/motion, downstream keeps original video, supplied refs then generated still for appearance only. Explicit off/words-only/no-image-generation wins, missing user imagery is not opt-out. Check both complete combinations and canon without generating, uploading or changing pins."
