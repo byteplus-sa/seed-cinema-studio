@@ -18,6 +18,9 @@ ALLOWED_FILES = {
     SKILLS / "showcase-html" / "scripts" / "portfolio.py",
     SKILLS / "seedream-prompt" / "references" / "image-generation.md",
     SKILLS / "seedream-prompt" / "references" / "quick-reference.md",
+    SKILLS / "seed-tts-3" / "SKILL.md",
+    SKILLS / "seed-tts-3" / "references" / "languages.md",
+    SKILLS / "seed-tts-3" / "references" / "expressive-speech.md",
 }
 PACK_NAME = re.compile(r"(filipino-micro-drama|seedance-prompt-25-filipino)")
 
