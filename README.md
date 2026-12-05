@@ -250,6 +250,7 @@ Edit skills only under `.agents/skills/`.
 | **seed-genjutsu** | Write source-preserving swap, motion-transfer and restyle prompts; characters, restyle and motion use default-on Seedream 5.5 scene preparation with explicit opt-outs, two-stage gates and caller-owned execution. |
 | **seedance-acting-console** | Encode supplied performance plans as concise Seedance intent, trigger and response cues; preserve framing, restraint and dialogue locks. |
 | **seedance-camera-presets** | Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing. |
+| **seedance-character-sheet** | Write video turnaround and performance-card prompts from selected character designs, with separate appearance, performance and voice roles; state studies are explicit and experimental. |
 | **seedance-fight-choreography** | Plan fictional screen-fight beats with stable participants, readable reactions and prop continuity; prompt-only, with style explicitly selected and outcome locks preserved. |
 | **seedance-lens-presets** | Compose lens, focus and sensor intent as visible targets; scope reliability evidence and offer authorized post alternatives without changing the selected model. |
 | **seedance-lighting-presets** | Translates a named lighting setup (rim light, backlight, golden hour, night and moonlight, soft/hard light, three-point, Rembrandt, practicals, silhouette, contre-jour) into a Seedream `Lighting:` recipe and a matching Seedance phrase, and words timed light cues inside a shot. |
@@ -259,8 +260,8 @@ Edit skills only under `.agents/skills/`.
 | **seedance-prompt-25-filipino** | Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio. |
 | **seedance-shot-design** | Design requested coverage, resolve difficult staging and preserve the scene’s intended action, sound and source locks. |
 | **seedance-virtual-portrait** | Prepares direct portrait inputs and reusable ModelArk character assets, and diagnoses provider reference errors. |
-| **seedream-character-outfit** | Writes Seedream image-to-image prompts that change the outfit on an approved character sheet, with always-worn accessories, a change contract, and identity-drift QA. |
-| **seedream-character-sheet** | Writes structured Seedream prompts for three-panel character sheets and identity references. Produces the canonical character turnarounds that Seedance uses as face anchors. |
+| **seedream-character-outfit** | Write clothing-only Seedream prompts preserving the approved parent's identity, medium, anatomy, views and background, with scoped changes and derivative QA. |
+| **seedream-character-sheet** | Write static character identity sheets in the selected medium and anatomy, using back, front and face views by default while honoring requested coverage. |
 | **seedream-character-sheet-cleanup** | Cleans Seedream character sheets by removing the head from the full-body panels so only the close-up panel keeps a readable face. |
 | **seedream-edit** | Prepare bounded Seedream image edits with point or bounding-box targets, preserving the selected model and verifying provider and connected-tool support before submission. |
 | **seedream-location-asset** | Writes structured Seedream prompts for cinematic location assets and reusable environment sheets. Use for creating locations, interiors, exteriors, set references, or establishing stills. |

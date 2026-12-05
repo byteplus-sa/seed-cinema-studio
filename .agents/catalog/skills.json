@@ -334,6 +334,15 @@
       "upstream_hash": null,
       "overlay_notes": null
     },
+    "seedance-character-sheet": {
+      "kind": "leaf",
+      "description": "Write Seedance video character-sheet prompts. Use for 360 turnarounds, animated identity references or performance cards. Not for static sheets, generation or asset registration.",
+      "readme_summary": "Write video turnaround and performance-card prompts from selected character designs, with separate appearance, performance and voice roles; state studies are explicit and experimental.",
+      "dependencies": [],
+      "source_revision": "workspace",
+      "upstream_hash": null,
+      "overlay_notes": "Independently authored local adaptation of the public Higgsfield animated-character guide. Prompt-only, with caller-owned execution/review, exact-model Draft gates and no Studio video canon implementation."
+    },
     "seedance-fight-choreography": {
       "kind": "leaf",
       "description": "Plan fictional screen fights with readable action and continuity. Use for fight choreography, brawls or staged combat prompts. Not for real-world combat instruction or generation.",
@@ -426,8 +435,8 @@
     },
     "seedream-character-outfit": {
       "kind": "leaf",
-      "description": "Write Seedream image-to-image prompts that change the outfit on an approved three-panel character sheet while keeping face, hair, build, layout, background and lighting identical. Always-worn accessories such as glasses, hats, jewelry and shoes are part of the outfit. Use for a new look, costume or wardrobe for an existing character, from a text description or garment photos. Not for handheld props, scene-only wearables, new identities, or face, hair or body changes.",
-      "readme_summary": "Writes Seedream image-to-image prompts that change the outfit on an approved character sheet, with always-worn accessories, a change contract, and identity-drift QA.",
+      "description": "Write outfit-change prompts for approved Seedream character sheets, preserving identity, medium, anatomy and layout. Use for clothing and always-worn accessories. Not for identity or body changes.",
+      "readme_summary": "Write clothing-only Seedream prompts preserving the approved parent's identity, medium, anatomy, views and background, with scoped changes and derivative QA.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -435,8 +444,8 @@
     },
     "seedream-character-sheet": {
       "kind": "leaf",
-      "description": "Write structured Seedream prompts for three-panel character sheets and identity references. Invoke when the user asks for character sheets, model sheets, turnaround sheets, or Seedance-facing identity anchors.",
-      "readme_summary": "Writes structured Seedream prompts for three-panel character sheets and identity references. Produces the canonical character turnarounds that Seedance uses as face anchors.",
+      "description": "Write Seedream static character-sheet prompts in the selected medium and views. Use for model sheets and identity anchors. Not for video turnarounds or generation.",
+      "readme_summary": "Write static character identity sheets in the selected medium and anatomy, using back, front and face views by default while honoring requested coverage.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

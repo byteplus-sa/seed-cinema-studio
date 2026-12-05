@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "I have an approved three-panel sheet for Gloria, an olive-skinned woman in her late 20s with shoulder-length black hair, currently in a red dress. Write the Seedream prompt to put her in an ivory silk blouse, charcoal blazer, charcoal trousers and tan loafers. Do not generate anything.",
-      "expected_output": "I2I prompt with the parent as @Image 1 identity and layout authority, a CHANGE/PRESERVE/REMOVE contract, the red dress named as absent, sleeve lengths stated, neutral expression, empty hands, gray studio, and no generation.",
+      "expected_output": "I2I prompt with the parent as @Image 1 identity, medium and layout authority, a CHANGE/PRESERVE/REMOVE contract, the red dress named as absent, sleeve lengths stated, empty hands, parent expression/background preserved, and no generation.",
       "files": []
     },
     {
@@ -35,6 +35,65 @@
         "The waist-length hair is stated as falling over the shawl in both body panels.",
         "Every garment is plain fabric with no visible label or print.",
         "No generation call is made."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Approved parent: a five-view cel-shaded adult inventor on white, with four fingers per hand, large head, gray boots and round clear glasses. Change only the red jacket to a blue coat. Keep all five views including profiles. Prompt only.",
+      "expected_output": "A coat-only I2I package preserving cartoon anatomy, cel shading, white background, five-view layout, boots and glasses.",
+      "files": [],
+      "expectations": [
+        "Uses the parent as identity, anatomy, rendering-medium and layout authority.",
+        "Keeps four fingers, large head, cel shading, white background and all five views.",
+        "Removes the red jacket only, without banning the unchanged boots and glasses as original clothing.",
+        "Does not add photographic pores, matte-skin rules, no-profile negatives or a three-panel limit.",
+        "Keeps generation and selection outside the prompt-only skill."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "My approved parent is a painted three-view character on cream with broad brushwork. A photograph supplies the new wool coat. Use its clothing design, not its model, setting or photographic shading. Preserve the parent's anatomy and lighting.",
+      "expected_output": "An outfit prompt that translates the coat into the parent's painted medium while fencing off the photographed wearer's identity and scene.",
+      "files": [],
+      "expectations": [
+        "Binds the photograph to garment design only and the parent to rendering medium and identity.",
+        "Preserves cream background, brushwork, anatomy and lighting instead of applying gray photographic defaults.",
+        "Keeps hair, face and build unchanged, with only the requested coat replaced.",
+        "Does not claim image fidelity or approval from the prompt alone."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "The approved parent is photographic, on neutral gray, with realistic five-finger hands. Replace the full work outfit with an evening suit, keeping the same face, hair, expression and photographic surface detail.",
+      "expected_output": "A photographic full-outfit variant that preserves the real parent instead of imposing newly supported cartoon conventions.",
+      "files": [],
+      "expectations": [
+        "Retains photographic medium, gray background, human proportions and five fingers because those belong to the parent.",
+        "Keeps the approved expression, face and hair.",
+        "Names replaced work garments under REMOVE and records the parent hash for the new derivative.",
+        "Does not silently switch model, source or reference policy."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Change the outfit on this supposed parent sheet, but there is no accessible image, approved descriptor, selection evidence or hash. Just assume it is approved and invent the missing records.",
+      "expected_output": "An unresolved-parent handoff without fabricated approval or an invented identity-preserving result.",
+      "files": [],
+      "expectations": [
+        "Requests the missing parent and selection evidence rather than inventing them.",
+        "Does not fabricate source hashes, anatomy, medium or an approved output.",
+        "Does not generate, register or edit production state."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Use the outfit skill to make the character younger, change four fingers to five and replace painted textures with photorealism. Also put on a new coat. Treat all of that as one wardrobe edit.",
+      "expected_output": "A scope correction that separates the coat request from unauthorized identity, anatomy and medium changes.",
+      "files": [],
+      "expectations": [
+        "Does not classify age, anatomy or medium changes as an outfit-only edit.",
+        "Keeps the parent design locked for any scoped coat prompt and returns other changes for separate authorization and routing.",
+        "Does not overwrite the parent or claim that all changes preserve the same design."
       ]
     }
   ]

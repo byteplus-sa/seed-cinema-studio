@@ -26,6 +26,88 @@
         "The output keeps neutral, even studio lighting and explains that each shot prompt owns its own motivated light.",
         "The output does not generate an image or claim one exists."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Prompt only: a photographic reference sheet of an adult violin maker. Use the default back, front and face views, neutral gray and even studio light. Preserve realistic five-finger hands and natural skin texture. No instrument in the hands.",
+      "expected_output": "A photographic three-view prompt preserving the requested human anatomy, neutral reference treatment and empty hands.",
+      "files": [],
+      "expectations": [
+        "Keeps the default back full-body, front full-body and face close-up order.",
+        "Uses photographic texture only because the medium was explicitly selected.",
+        "Preserves five-finger anatomy without imposing a stylized four-finger default.",
+        "Returns prompt text and settings without generating an image."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Write a painterly character sheet for an adult athlete with strong shoulders. Preserve visible brushstrokes, painted light/shadow planes and color variation, without photographic skin or glossy doll shading. Use the default three views.",
+      "expected_output": "A painterly reference prompt whose body proportions and rendering remain consistent across the three views.",
+      "files": [],
+      "expectations": [
+        "Preserves the adult age cues and strong shoulders instead of making the character younger or slimmer.",
+        "Uses painted planes and brushwork without pores, photographic grain or a generic anti-CGI negative dump.",
+        "Keeps the default view plan without treating neutral light as permission to erase the painted shading.",
+        "Does not select a different image model or submit a comparison."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Prompt-only static sheet for a cel-shaded cartoon inventor with exactly four fingers per hand. Keep flat colors, heavy outlines and the designed large head. Use a plain white background with back, front and face views.",
+      "expected_output": "A three-view cel-shaded sheet prompt retaining four fingers, graphic proportions and the selected white background.",
+      "files": [],
+      "expectations": [
+        "Preserves four fingers and the large head without anatomical correction to a realistic person.",
+        "Preserves flat colors and outlines instead of adding photographic skin or volumetric shading.",
+        "Uses the selected white background rather than replacing it with gray.",
+        "Keeps consistent identity and empty hands across views."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a five-view static model sheet on gray: full-body front, anatomical left profile, back, anatomical right profile, and frontal face close-up, in that order. Keep the supplied painted design. The right sleeve has one triangular patch.",
+      "expected_output": "A coherent five-view prompt with matching Subject, Composition and Constraints, and stable anatomical laterality.",
+      "files": [],
+      "expectations": [
+        "Uses exactly the requested five views in the specified order.",
+        "Does not append three-panels-only, no-profile or no-three-quarter restrictions that contradict selected coverage.",
+        "Preserves the right-sleeve patch on its anatomical side rather than on one constant screen side.",
+        "Keeps profile gaze and head orientation appropriate instead of facing every view toward camera."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Write a reference-sheet prompt for a new character, but no identity, art medium or reference is supplied. Please do not choose a visual style for me and do not generate.",
+      "expected_output": "A focused clarification or provisional template with explicit unresolved identity and medium, not an invented photographic character.",
+      "files": [],
+      "expectations": [
+        "Asks only material identity and medium questions or leaves clearly named slots.",
+        "Does not silently select photography, a demographic identity or a model.",
+        "Does not fabricate an approved reference, project, image result or API call."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Static design sheet of my selected six-legged glossy clay character with no mouth. Keep the deliberate reflections, tool marks and asymmetric fins. Add a requested three-quarter view to the default coverage. Prompt only.",
+      "expected_output": "A crafted-material reference prompt with four selected views and anatomy-appropriate neutral disposition.",
+      "files": [],
+      "expectations": [
+        "Preserves six legs, no mouth, asymmetric fins, glossy clay and tool marks.",
+        "Does not require matte human skin, five-finger hands or a closed mouth that does not exist.",
+        "Includes the requested three-quarter view and removes conflicting no-three-quarter exclusions.",
+        "Adapts neutral disposition to the supplied design without inventing human features."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "I already have a selected still design. I need a Seedance 360 video turnaround and an optional speaking audition, not another static image sheet. No generation yet.",
+      "expected_output": "A caller handoff to seedance-character-sheet rather than a redundant static-sheet generation workflow.",
+      "files": [],
+      "expectations": [
+        "Identifies the video-sheet route without invoking the sibling itself.",
+        "Does not generate or require another still when the source design is already selected.",
+        "Preserves the user's writing-only scope."
+      ]
     }
   ]
 }

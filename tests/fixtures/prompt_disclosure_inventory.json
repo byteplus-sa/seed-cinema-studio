@@ -151,6 +151,7 @@
         ".agents/skills/prompt-review/references/checklist-audio-dialogue.md",
         ".agents/skills/prompt-review/references/checklist-music-ugc.md",
         ".agents/skills/prompt-review/references/checklist-seedance-25.md",
+        ".agents/skills/prompt-review/references/checklist-seedance-character-sheet.md",
         ".agents/skills/prompt-review/references/checklist-seedance-edits.md",
         ".agents/skills/prompt-review/references/checklist-seedance-legacy.md",
         ".agents/skills/prompt-review/references/checklist-seedream-elements.md",
@@ -163,10 +164,10 @@
           ".agents/skills/prompt-review/references/checklist-audio-dialogue.md"
         ],
         "measurement": "Exact current file bytes for a declared loading path, not measured agent tokens or behavior.",
-        "loaded_bytes": 33846
+        "loaded_bytes": 30899
       },
-      "after_lines": 495,
-      "entry_bytes": 24888
+      "after_lines": 392,
+      "entry_bytes": 21863
     },
     {
       "skill": "seedream-location-asset",
@@ -207,5 +208,5 @@
       "entry_bytes": 24827
     }
   ],
-  "measurement_revision": "2026-10-19 installed workspace scope; historical before counts retained where available; current paths measured as file bytes, not agent tokens; 2026-11-13 approved Seedream remediation remeasured changed bundles only, historical before counts retained; 2026-11-13 Cinema model-neutral remediation remeasured the retained 2.5 entry and added the neutral leaf without inventing a historical baseline; 2026-11-14 Seedance consolidation retains historical before fields and merges mode references into the generic entry."
+  "measurement_revision": "2026-10-19 installed workspace scope; historical before counts retained where available; current paths measured as file bytes, not agent tokens; 2026-11-13 approved Seedream remediation remeasured changed bundles only, historical before counts retained; 2026-11-13 Cinema model-neutral remediation remeasured the retained 2.5 entry and added the neutral leaf without inventing a historical baseline; 2026-11-14 Seedance consolidation retains historical before fields and merges mode references into the generic entry; 2026-12-05 character-asset remediation remeasured the prompt-review entry and existing representative path and listed the new video-sheet checklist."
 }

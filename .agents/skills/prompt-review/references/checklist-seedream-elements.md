@@ -9,15 +9,15 @@ Source skill: `seedream-character-sheet`
 
 ### Layout
 
-1. **Three-panel default.** Back full-body, front full-body, face close-up. Unless user
-   explicitly asks for more panels.
+1. **Selected view plan.** Default to back full-body, front full-body and face
+   close-up. An explicitly selected count, order or angle overrides the default,
+   including additional profile or three-quarter views.
 
-2. **Neutral gray background.** Default studio background — neutral gray, never
-   scene-specific. Deviates only if user explicitly wants stylized/filmic sheet
-   background.
+2. **Selected background.** Neutral gray is the default. Preserve the user's
+   explicit background or an approved parent's background; white is not a defect.
 
-3. **Panel order.** Back full-body first, front full-body second, frontal close-up
-   third.
+3. **View agreement.** Subject, Composition and Constraints use the same selected
+   view count, order and angles. No default exclusion contradicts requested views.
 
 ### Subject
 
@@ -28,7 +28,9 @@ Source skill: `seedream-character-sheet`
    only when supplied and relevant; its absence is not a defect and never
    authorizes inferring it from appearance or the operator's market.
 
-6. **Same person statement.** Explicitly states it is the same person in all panels.
+6. **Same character statement.** Every selected view depicts the same character.
+   Preserve the approved anatomy and proportions, including designed limb/finger
+   counts. Four-finger cartoons or nonhuman anatomy do not need human correction.
 
 7. **No held props.** Nothing held, carried, aimed, or operated appears in the sheet;
    branded, recurring, or story-critical ones need separate `prop_` sheets,
@@ -38,20 +40,22 @@ Source skill: `seedream-character-sheet`
 
 ### Setting
 
-8. **Default background.** Neutral gray seamless, no props, no held objects, no
-   furniture, no environmental clutter.
+8. **Background consistency.** The selected background stays consistent across
+   views, without unrequested props, furniture or clutter.
 
 ### Lighting
 
-9. **Neutral, not scene-specific.** Soft, even studio light, flat fill, neutral
-   white balance, no mood, no dramatic shadows, no hotspots, no blown highlights.
-   Lighting never changes to match the character's scene or story mood.
+9. **Readable reference lighting.** Neutral, even illumination is the default,
+   not scene mood. Preserve explicit choices and the medium's shading/material
+   response; do not remove intended gloss or add photographic lighting to cel art.
 
-10. **Consistent across panels.** Lighting is identical across all three panels.
+10. **Consistent across views.** Lighting conditions agree across the selected
+    views. They do not require frozen highlights or identical shading on
+    differently oriented surfaces.
 
 ### Composition
 
-11. **Three panels only.** No extra panels.
+11. **Selected count only.** No unrequested views or duplicated subjects.
 
 12. **Same identity.** Same character identity across all panels.
 
@@ -61,9 +65,18 @@ Source skill: `seedream-character-sheet`
 
 ### Constraints
 
-15. **Common negatives.** No extra panels, no profile panel, no 3/4 panel, no props in
-    hands, no held objects/weapons, no background variation, no scene lighting or
-    color cast, no distorted hands, no extra fingers, no watermark.
+15. **Compatible constraints.** Protect the selected identity, view plan and
+    anatomy. A requested profile cannot coexist with "no profile"; a custom
+    count cannot coexist with "three panels only". Do not force pores,
+    photographic skin, matte surfaces or human finger counts onto an approved
+    stylized design. Held props, unwanted text and unrequested subjects remain
+    excluded.
+
+**Medium check.** Match the selected photographic, painterly, cel-shaded,
+stop-motion or custom treatment. Preserve line work, brushwork, shading,
+surface construction and local colors across views. Intentional flat shading,
+gloss and graphic symmetry are not generic quality failures. Missing material
+style choices remain unresolved instead of silently defaulting to photography.
 
 ### Workflow
 
@@ -75,7 +88,32 @@ Source skill: `seedream-character-sheet`
 17. **Element saved.** Saved under `elements/<character-id>/`.
 
 18. **Selected variant.** Approved filename recorded as `selected_variant` in
-    `character.md`.
+    `element.md`; existing character notes remain sidecars.
+
+Storage and selection checks apply to production persistence, not to inventing
+an initialized project or approval for a prompt-only request.
+
+## Seedream outfit variant
+
+Source skill: `seedream-character-outfit`. Apply the character checks above
+using the actual approved parent's medium, anatomy and view plan, not the
+new-sheet defaults.
+
+- **Parent authority.** Parent identity, medium, anatomy, expression, view
+  count/order, background, lighting and current hash are supplied. Missing
+  approval or inspection evidence is unresolved, never fabricated.
+- **Bounded change.** Change only the requested garments and always-worn
+  accessories. Preserve unchanged clothing, face, hair, build and body marks.
+  Keep held/operated props and scene-variant wearables on their existing routes.
+- **Reference roles.** Outfit photographs supply clothing design only; do not
+  import the pictured wearer's identity, anatomy, photographic style or setting.
+- **Parent-specific QA.** Preserve four-finger designs, white backgrounds,
+  profiles, additional views, flat shading or intended gloss when present.
+  Reject contradictory generic five-finger, gray-background or three-panel
+  requirements rather than treating the parent as defective.
+- **Lineage.** Preserve the parent file. The variant records its parent hash
+  and needs its own review/selection in `element.md`; changed parent evidence
+  invalidates dependent review. Prompt instructions do not prove image fidelity.
 
 ---
 

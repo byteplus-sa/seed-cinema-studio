@@ -69,6 +69,12 @@ and follow [Performance direction](../../contracts/performance-direction.md):
 `acting.plan_bound`, plus `fight.readable_exchange` for staged fights; missing
 material input is incomplete. The contract defines exemptions and severity.
 
+For video character sheets, also collect the card mode, selected character/state,
+protected medium/anatomy, view plan and separate appearance/performance/voice
+roles. A pure geometric turnaround needs coverage and identity checks, not an
+invented story obstacle or acting task. An audition segment retains applicable
+performance requirements; a static camera or silence alone is not an exemption.
+
 For the same request, use generation rules for generate, 2.5 edit rules for a
 2.5 edit, legacy VFX rules for a supported 2.0 edit, and extension rules for
 extend. Language and named-axis checklists are additive only when applicable.
@@ -83,6 +89,7 @@ Use explicit input first; filenames below are fallback hints, not authority:
 |---|---|---|
 | Seedance 2.5 video | `prompt_sNN_shNNN_tNN_vNN.md` | `checklist-seedance-25.md` |
 | Seedance 2.0 video (4K/Fast/Mini) | `prompt_sNN_shNNN_tNN_vNN.md` | `checklist-seedance-legacy.md` |
+| Seedance video character sheet, turnaround, performance card or explicit state study | explicit model + operation + card mode, not a `prompt_char_*` filename guess | `checklist-seedance-character-sheet.md` plus applicable model/operation checks |
 | Seedance 2.5 edit, object swap, recast or restyle | explicit model + operation | `checklist-seedance-edits.md` (plus the 2.5 reference items) |
 | Seedance VFX (video-to-video edit, legacy path) | `prompt_sNN_shNNN_tNN_vNN.md` | `checklist-seedance-legacy.md` |
 | Seedance multilingual or market-pack dialogue | `prompt_sNN_shNNN_tNN_vNN.md` | `checklist-seedance-25.md` + `checklist-audio-dialogue.md` |
@@ -280,6 +287,8 @@ validation detects unreviewed checklist changes.
 Check declared applicability before applying a heuristic: narrative shots need
 observable events and intent. An ordinary shot can satisfy `shot.plan_bound`, `shot.variety` and `shot.axis_carry` inline with its event, readability and applicable locks. For explicitly planned coverage, check against the actual plan. In contrast, static character sheets, location plates, UI,
 product references, music beds, SFX, and ambience do not need a story obstacle.
+Pure geometric video turnarounds likewise need no invented narrative or acting
+task; performance-card auditions are checked against their supplied intention.
 Static assets need composition and visible-consistency checks. Prefer positive
 observable direction; concise technical exclusions and explicit preservation
 constraints are permitted. Supported parameters are checked against the selected

@@ -72,7 +72,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "ebd1a6a531e826bd69ae8a35297bb2f5abab6ebe1f2bc0ccd71091b8eba710ae"
+      "computedHash": "46b7409c4e663e94494de3a9cee874bc626d995504c126e11e2baf6e7822c686"
     },
     "html-graphic-render": {
       "source": "./local",
@@ -180,7 +180,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "88956ca405c75be6406a426d0142db246c90f8aed3baf036ead3827f27f97b8a"
+      "computedHash": "97be0c9dea3e209f3c3e31300154ec0dea66d8b169ceaeadfd5dd26407b7d944"
     },
     "roblox-style-voice": {
       "source": "./local",
@@ -225,6 +225,13 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-camera-presets/SKILL.md",
       "computedHash": "a1f31b7e53be6daa92c570eb620dc29c4fdcade69c3c75f354a1076026f216fe"
+    },
+    "seedance-character-sheet": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/seedance-character-sheet/SKILL.md",
+      "computedHash": "3412abb0157ea0e290741bf2e76eabd2c0d7e5580b2ea4a15d2866a54525b26e",
+      "sourceNotes": "Independently authored local prompt-only adaptation informed by the public Higgsfield guide How to Create Consistent AI Animated Characters, consulted 2026-12-05. No external skill code, media, license grant or provider capability is asserted; see references/source-notes.md."
     },
     "seedance-fight-choreography": {
       "source": "./local",
@@ -292,13 +299,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-outfit/SKILL.md",
-      "computedHash": "64b11b44f8caf535b70e1e50dc297eba4b403ef3974a3feb88bc100177635198"
+      "computedHash": "1d87036d66365a68205b9e2163b9d5f42a5d41679fccdb088da987a97668f4da"
     },
     "seedream-character-sheet": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-sheet/SKILL.md",
-      "computedHash": "0e856bbbe451b28771eed0dcb5afc6f69cf3410653e5af78bc728438a5c0d007"
+      "computedHash": "9b1c66372902476dff1342528fc05a2b5cab1a857fabe43be3fe3839e6bcc6be"
     },
     "seedream-character-sheet-cleanup": {
       "source": "./local",

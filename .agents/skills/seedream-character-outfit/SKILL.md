@@ -1,6 +1,6 @@
 ---
 name: seedream-character-outfit
-description: Write Seedream image-to-image prompts that change the outfit on an approved three-panel character sheet while keeping face, hair, build, layout, background and lighting identical. Always-worn accessories such as glasses, hats, jewelry and shoes are part of the outfit. Use for a new look, costume or wardrobe for an existing character, from a text description or garment photos. Not for handheld props, scene-only wearables, new identities, or face, hair or body changes.
+description: Write outfit-change prompts for approved Seedream character sheets, preserving identity, medium, anatomy and layout. Use for clothing and always-worn accessories. Not for identity or body changes.
 ---
 
 # Seedream Character Outfit
@@ -36,7 +36,8 @@ Composition hints: `seedream-character-sheet` made the parent sheet,
 ## Inputs and output
 
 Inputs:
-1. The approved parent sheet: file, SHA-256, pixel size, and approved identity descriptor.
+1. The approved parent sheet: file, SHA-256, pixel size, approved identity
+   descriptor, rendering medium, anatomy and selected view plan.
 2. The outfit as a text description, garment or outfit photos, or an acquired
    real-brand garment.
 3. Always-worn accessories, if any.
@@ -71,13 +72,18 @@ Write both lists before the prompt, and restate them in it.
 
 ```text
 CHANGE:   top, bottom, footwear, [each accessory], layers and sleeve lengths
-PRESERVE: face, eyes, brows, nose, mouth, skin tone, marks, hair, build,
-          proportions, neutral expression, panel order, spacing, framing,
-          gray studio background, neutral even lighting
-REMOVE:   every named item of the original outfit
+PRESERVE: approved face/features, surface colors, marks, hair, build,
+          proportions, anatomy, expression, medium, shading/material treatment,
+          parent view count/order, spacing, framing, background and lighting
+REMOVE:   only the original outfit items explicitly replaced or removed
 ```
 
 `PRESERVE` quotes the approved identity descriptor from the parent element manifest or its existing character sidecar word for word.
+Inventory the actual parent before adapting the template. Retain four-finger
+hands, stylized proportions, painted/cel-shaded/crafted surfaces and any
+approved non-gray background. Missing parent evidence stays unresolved; do not
+invent its medium, anatomy or selection. Clothing changes do not authorize
+restyling the character, changing anatomy or redesigning the sheet.
 List body marks (mole, scar, tattoo) that a lower neckline or shorter sleeve
 could newly expose, or hide.
 
@@ -87,14 +93,14 @@ Use Image-to-Image with the parent sheet as `@Image 1`. Use the section order of
 `seedream-character-sheet`: References, Task, Subject, Setting, Style,
 Lighting, Composition, Constraints.
 
-- `@Image 1` is the identity and layout authority. Say: same person, same face,
-  hair, build, proportions, panel order, spacing, background and light as
-  `@Image 1`.
+- `@Image 1` is the identity, medium and layout authority. Say: same character,
+  face, hair, build, proportions, anatomy, rendering treatment, view count/order,
+  spacing, background and light as `@Image 1`.
 - Describe the new outfit item by item, observable and positive: garment, cut,
   color, fabric, length, fit.
-- **Residual-original guard.** Name the old outfit and state it does not appear
-  anywhere on the sheet. Image models carry the source clothing over unless told
-  otherwise.
+- **Residual-original guard.** Name the replaced garments and exclude their
+  remnants. Preserve unchanged garments and accessories; changing a jacket
+  does not authorize removing the parent's shoes or glasses.
 - State layered garments with sleeves so back and front agree.
 - When a shawl, scarf, blanket or high collar covers the shoulders, state where
   the hair falls over it, for example "the same shoulder-length black hair
@@ -102,10 +108,15 @@ Lighting, Composition, Constraints.
 - Describe every garment without canonical graphics as plain fabric with no
   visible label or print. Neck labels, cuffs and chest areas otherwise grow
   invented lettering that the video then animates.
-- Keep frontal gaze in camera-facing panels and keep the rear-facing head turned away. Retain the canonical neutral-expression phrase, the matte-skin and anti-AI-look
-  wording, and the empty-hands constraint from `seedream-character-sheet`.
-- Match the parent's panel layout, size and background. Read the size from the
-  parent file; do not assume 16:9.
+- Preserve the parent's expression and view-appropriate gaze. Use the human
+  neutral-expression phrase only when it fits that parent and its views.
+  Keep empty hands without changing the designed finger count.
+- Preserve the parent's rendering medium, shading and material response.
+  Photographic pores, matte-skin or anti-CGI exclusions apply only when they
+  match the approved photographic treatment, never as universal outfit rules.
+- Match the parent's view count, order, layout, size, background and lighting,
+  including approved profiles or extra views. Read them from the parent; do
+  not assume three panels, 16:9 or gray.
 - Do not add held objects. Do not add text overlays.
 
 Load [outfit prompt patterns](references/outfit-prompt-patterns.md) when
@@ -116,8 +127,9 @@ the outfit comes from photos, or includes glasses, a hat, jewelry or footwear.
 Default to **full-sheet I2I** with `seedream_generate_image` and the parent as
 `@Image 1`. Use a per-panel box edit with the same tool only for one
 small always-worn item on one panel, and only after a full-sheet probe drifts
-the face. A hat or glasses must appear in all three panels, so a one-panel edit
-is rarely enough; see [outfit QA](references/outfit-qa.md) for the retry order.
+the face. A hat or glasses must agree across every parent view where visible,
+so a one-panel edit is rarely enough; see
+[outfit QA](references/outfit-qa.md) for the retry order.
 
 For a bounded edit, put the sheet being repaired first in `images` and pass
 a structured `bbox` in integer 0-999 coordinates; do not duplicate raw tags in
@@ -181,16 +193,18 @@ for the checklist, drift triage and retry order.
 
 Minimum checks: face matches the parent close-up; hair unchanged unless a hat
 covers it as stated; build unchanged; every listed item present and no residual
-original garment; back and front agree; three panels; gray background; neutral
-expression; empty hands with five fingers each.
+replaced garment; all parent views agree; parent layout, background, lighting,
+expression, medium and anatomy unchanged; empty hands with the parent's
+approved finger count. Intentional flat shading, gloss or simplified anatomy
+is not a defect. Do not "repair" it into photography or five-finger hands.
 
 ## Checklist
 
 - [ ] Parent sheet approved; hash and size recorded
 - [ ] Gate applied; no handheld prop in the sheet
 - [ ] Change contract written with CHANGE, PRESERVE, REMOVE
-- [ ] `@Image 1` bound as identity and layout authority; garment photos bound as clothing only
-- [ ] Old outfit named as absent
-- [ ] Neutral expression, matte skin, empty hands, no text
+- [ ] `@Image 1` bound as identity, medium and layout authority; garment photos bound as clothing only
+- [ ] Replaced items named as absent; unchanged garments and accessories retained
+- [ ] Parent expression, anatomy, rendering, background and view plan preserved; empty hands, no added text
 - [ ] Prompt reviewed inline before generation; changed prompts re-reviewed
 - [ ] Samples inspected against the parent; selection follows the project approval mode

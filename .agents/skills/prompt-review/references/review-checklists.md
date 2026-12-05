@@ -15,9 +15,10 @@ specific generation.
 | Seedance 2.5 generation (T2V, R2V, frames, one-click, transitions, extension) | [Seedance 2.5](checklist-seedance-25.md) |
 | Seedance 2.5 edit, object swap, recast, restyle and shared video-to-video inputs | [Seedance edits](checklist-seedance-edits.md) |
 | Seedance 2.0 (4K, Fast, Mini) and the legacy VFX path | [Seedance legacy](checklist-seedance-legacy.md) |
+| Seedance video character sheets, turnarounds, performance cards and explicit state studies | [Video character sheets](checklist-seedance-character-sheet.md), additive to the applicable model/operation checks |
 | Multilingual or market-pack dialogue; Seed Audio | [Dialogue and audio](checklist-audio-dialogue.md) |
 | Seedream image generation and storyboards | [Seedream](checklist-seedream.md) |
-| Seedream character, location and prop sheets | [Seedream elements](checklist-seedream-elements.md) |
+| Seedream character sheets, outfit variants, locations and props | [Seedream elements](checklist-seedream-elements.md) |
 | Seedance music video; UGC hooks and scripts | [Music video and UGC](checklist-music-ugc.md) |
 
 Stack files when a prompt matches several types, for example Seedance 2.5 plus
@@ -66,6 +67,10 @@ policy. Source metadata: `rule-provenance.json`.
    contain observable action and relevant intent. Static turnarounds, location
    plates, UI/product sheets, music beds, SFX, and ambience are not_applicable;
    evaluate their composition, consistency, or sonic event instead.
+   Pure geometric video turnarounds are also not_applicable to narrative-event
+   and acting requirements, with a scope-specific reason. Do not invent an
+   obstacle or emotional arc. Requested audition/performance segments retain
+   their relevant intent, trigger and response checks.
 
 4. **Watermark.** Apply only where the selected tool supports the parameter.
    If the request specifies watermark behavior, it defaults to `false`

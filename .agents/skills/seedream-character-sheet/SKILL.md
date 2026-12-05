@@ -1,6 +1,6 @@
 ---
 name: seedream-character-sheet
-description: Write structured Seedream prompts for three-panel character sheets and identity references. Invoke when the user asks for character sheets, model sheets, turnaround sheets, or Seedance-facing identity anchors.
+description: Write Seedream static character-sheet prompts in the selected medium and views. Use for model sheets and identity anchors. Not for video turnarounds or generation.
 ---
 
 # Seedream Character Sheet
@@ -8,6 +8,10 @@ description: Write structured Seedream prompts for three-panel character sheets 
 Write production-grade prompts for BytePlus Seedream character-sheet generation.
 This skill is specifically for **identity reference sheets**, not general
 character portraits and not environment/location work.
+
+This leaf writes prompts only. The caller owns generation, inspection, storage
+and selection. Video turnarounds and performance cards use
+`seedance-character-sheet`; do not add video generation to a static-sheet task.
 
 Use this skill when the user wants:
 - a character sheet
@@ -32,11 +36,16 @@ Do **not** use this skill for:
 ## Default production rule
 
 For project character sheets, default to a **three-panel** layout unless the
-user explicitly asks for more angles:
+user explicitly selects different views or a different layout:
 
 1. **Back full-body**
 2. **Front full-body**
 3. **Face close-up**
+
+Record the selected view count, order, angles and detail crops before composing
+the prompt. Requested profiles, three-quarter views and additional panels
+override the default throughout Subject, Composition and Constraints.
+Do not append "three panels only" or "no profile" to a custom view plan.
 
 Use a **plain gray** studio background and **neutral, even studio lighting**
 by default. Lighting never changes to fit a scene or mood — character sheets
@@ -50,8 +59,8 @@ This layout is optimized for downstream identity consistency:
 - the front full-body view preserves stance and overall costume read
 - the close-up panel acts as the canonical face anchor
 
-Compared with a five-view turnaround, this structure is simpler, easier to
-read, and more stable for later Seedance and Seedream reference use.
+This is a compact starting layout, not evidence that three views always work
+better than five. Preserve requested coverage and keep identity details readable.
 
 ## Flexible prompt structure
 
@@ -97,27 +106,33 @@ references; it is not limited to revisions of an already-approved sheet.
 
 ## 3. Subject
 
-Describe the person and the exact three-panel requirement.
+Describe the character and the selected view plan.
 
 ```text
 Subject:
-[Character identity, age, ethnicity, facial features, hair, clothing, accessories, same person in all panels, three panels only: back full-body, front full-body, face close-up.]
+[Character identity, supplied age/cultural details where relevant, stable facial features, hair, clothing, accessories, approved anatomy, same character in every selected view, exact view count/order.]
 ```
 
 Always include:
 - an inline binding for each supplied reference in the section it controls
-- age
-- ethnicity / cultural identity from the user's brief or market card; never assumed, and complexion in plain words
-- 2–4 stable facial traits, including the appeal traits below
-- hair length, texture, and headwear
+- supplied age or age cues when relevant to the design
+- ethnicity / cultural identity only when supplied and relevant; never inferred,
+  with complexion or the character's designed surface color in plain words
+- 2–4 stable facial or silhouette traits appropriate to the selected design,
+  including brief-requested appeal traits
+- hair length, texture, and headwear when present in the design
 - costume
 - key accessories
 - **a relaxed neutral expression** — the sheet is an identity reference, so the
   face must stay readable and emotionless; the model otherwise injects arbitrary
   mood (smiles, frowns, glare) that bleeds into every downstream use
-- explicit statement that it is the **same person in all panels**
+- explicit statement that it is the **same character in all views**
+- approved proportions, limb/finger counts and asymmetric details; do not
+  correct four-finger cartoons or nonhuman designs into human anatomy
 
-Use this canonical neutral-expression phrase verbatim in every character sheet:
+For human designs with the default views, use this neutral-expression phrase.
+For custom views or nonhuman anatomy, preserve its neutral intent while adapting
+gaze and visible features to the selected design; do not invent eyes or a mouth:
 
 ```text
 Relaxed neutral expression in all panels: mouth relaxed and closed, eyes toward camera in the frontal views and head facing away in the back view, no smile, no frown, no raised brows, no emotion.
@@ -190,53 +205,58 @@ The setting for character sheets is typically simple and controlled.
 
 ```text
 Setting:
-Clean plain gray studio background, consistent across all three panels.
+[Selected background, neutral gray if unspecified], consistent across all selected views.
 ```
 
-Keep the background free of props, furniture, and clutter. Only deviate if the
-user explicitly wants a stylized or filmic sheet background.
+Keep the background free of props, furniture, and clutter. Preserve an explicitly
+selected background, including plain white; gray is a default, not a correction
+to an approved design.
 
 ## 5. Style
 
-Define the image language.
+Resolve the medium from the brief or selected design before writing style cues.
+If neither establishes it and the choice is material, ask a focused question;
+do not silently select photorealism. Preserve a custom or mixed medium as given.
 
 ```text
 Style:
-[Photorealistic, cinematic, editorial, film still, grounded realism, wardrobe-reference quality.]
+[Selected medium, surface treatment, shading or line language, local colors and protected design details, identical across the selected views.]
 ```
 
-Recommended anchors:
-- photorealistic
-- cinematic
-- naturalistic editorial reference
-- grounded realism
-- film-photo finish
+Use only the branch that fits the selected medium:
 
-For a realistic (non-AI-looking) sheet, add the anti-AI-look cues: documentary
-editorial portrait photography, shot on a
-full-frame camera with a 50mm lens, visible skin pores, fine flyaway hair,
-subtle film grain, and slight facial asymmetry. Keep skin matte and diffuse — never glossy, never reflective —
-and forbid plastic/airbrushed skin and unnatural symmetry in Constraints.
+| Medium | Preserve or describe | Do not add automatically |
+| --- | --- | --- |
+| Photographic | Brief-selected skin texture, natural hair, optical treatment and material response | Plastic smoothing or an invented age/build change |
+| Painterly / painted 3D | Brushwork, painted planes, local color variation and intended volume | Skin pores, camera grain or glossy doll surfaces |
+| Cel-shaded / drawn 2D | Line weight, flat color regions, designed shadow shapes and proportions | Realistic skin, extra volumetric shading or a fifth finger |
+| Stop-motion / crafted | The selected clay, paper, cloth or other material and construction details | Human skin replacing crafted surfaces |
+| Custom | The approved design's own rendering and anatomy descriptors | Any unselected branch's assumptions |
+
+Photographic detail such as visible pores, fine flyaway hair, a 50mm portrait
+look or subtle grain is conditional on a photographic brief. Matte skin and
+anti-CGI wording are not universal quality requirements. Intentional gloss,
+flat shading, graphic symmetry or simplified anatomy may be part of the design.
 
 ## 6. Lighting
 
-Character sheets use **neutral, even studio lighting** — never scene-specific
-lighting. Do not change the light to match the character's world or story mood;
-the sheet is an identity reference, so lighting must stay flat, readable, and
-identical across all panels.
+Character sheets default to **neutral, even studio lighting**, not a scene mood.
+Keep conditions consistent across selected views, with readable features and
+materials. Preserve explicit lighting choices without changing the selected
+medium's shading language.
 
 ```text
 Lighting:
-[Soft, even, neutral studio light, flat fill, no mood, no dramatic shadows, no light reflection on the skin, consistent across all panels.]
+[Neutral, even, readable illumination with stable conditions across the selected views; retain the approved medium's shading and material response.]
 ```
 
-Keep skin matte and diffuse, with no hotspots, blown highlights, specular
-shine, or color cast. Neutral sheet light lets each shot prompt own its own
-motivated light without fighting a baked-in mood.
+Avoid highlights or color casts that obscure identity. Do not erase intentional
+material reflections or replace cel shading with photographic lighting.
+Neutral reference lighting lets later scenes own their motivated light.
 
 ## 7. Composition
 
-Explicitly enforce the three-panel structure.
+Enforce the selected count and order. The default example is:
 
 ```text
 Composition:
@@ -244,12 +264,12 @@ Three-panel character sheet with even spacing: back full-body view on the left, 
 ```
 
 Core rules:
-- three panels only
-- back full-body first
-- front full-body second
-- frontal close-up third
+- exactly the selected views, without unrequested extra panels
+- default order is back full-body, front full-body, frontal close-up
+- explicit custom count, order and angles override that default
 - same character identity across all panels
-- relaxed neutral expression across all panels, face square to camera in the close-up
+- neutral expression/disposition matching the approved anatomy; gaze and head
+  direction follow each selected view, not a frontal gaze imposed on a profile
 - readable costume silhouette in the body panels
 - close-up panel is the face authority
 
@@ -261,42 +281,47 @@ overlays unless requested.
 
 ## 9. Constraints
 
-Describe the wanted result positively in the sections above; keep Constraints
-to the few exclusions that protect the layout and identity (extra panels,
-profile or 3/4 panels, held objects, skin shine, text, watermark). Set output
+Describe the wanted result positively in the sections above; derive Constraints
+from the selected view plan, medium and anatomy. Exclude unrequested panels,
+held objects, unwanted text and identity drift; do not forbid requested
+profiles/three-quarter views or the design's intended material response. Set output
 resolution with the `size` parameter, not a "4K" quality word, and use the
 smallest size whose close-up panel keeps the face legible.
 
 ## Standard prompt template
 
+Fill this template from the selected medium and view plan. The default is the
+three-view layout above, not a mandatory photographic treatment.
+
 ```text
 Task:
-Text-to-Image (T2I)
+[T2I without references, or I2I with ordered reference bindings]
 
 Subject:
-Character reference sheet, single character [name / description, complexion, appeal traits, hair length relative to the garments]. Same person in all panels, consistent identity. Plain fabric with no visible label or print unless the costume has canonical graphics. Relaxed neutral expression in all panels: mouth relaxed and closed, eyes toward camera in the frontal views and head facing away in the back view, no smile, no frown, no raised brows, no emotion. Three-panel sheet only: one full-body back view, one full-body front view, and one face close-up panel. Worn outfit elements only — hat, helmet, always-worn eyewear, jewelry — nothing held in the hands, no props, no weapons.
+One character [selected identity, proportions, anatomy, surface colors, hair, outfit, accessories and asymmetric details], depicted consistently in [selected views]. Neutral expression/disposition with gaze appropriate to each view. Plain garments without visible label or print unless graphics are canon. Worn outfit elements only; empty hands, no held props.
 
 Setting:
-Clean plain gray studio background, consistent across all three panels. No props, no held objects, no furniture, no background variation.
+[Selected background, neutral gray if unspecified], consistent across all selected views, without furniture or clutter.
 
 Style:
-Documentary editorial portrait photography, shot on a full-frame camera with a 50mm lens, natural skin texture with visible pores, subtle film grain, professional character-sheet quality, consistent skin tone and wardrobe detail across all panels. Realistic, not airbrushed.
+[Selected medium and its protected line, brushwork, shading, surface and color treatment].
 
 Lighting:
-Soft, even, neutral studio light, flat fill, neutral white balance, no mood, no dramatic shadows, no light reflection on the skin, no specular shine or flash on the skin, identical lighting across all panels.
+[Selected reference lighting, neutral and even if unspecified], consistent and readable across views; preserve the chosen shading language and material response.
 
 Composition:
-Three-panel character sheet with even spacing: back full-body view on the left, front full-body view in the center, face close-up on the right. Eye-level camera, consistent framing across the two body panels, relaxed neutral expression in every panel.
+[Exact selected view count, order, angles and framing]. Keep consistent body scale and readable silhouette; use the selected close-up as face authority.
 
 Constraints:
-Quality: rich skin texture, natural hair detail, consistent character identity across all panels
-Negative: no props in hands, no held objects, no weapons, no background variation, no scene lighting or color cast, no exaggerated expressions, no smiling, no frowning, no strong emotions, no glossy skin, no light reflection on the skin, no specular shine or flash on the skin, no plastic skin, no airbrushed skin, no over-smoothing, no waxy texture, no CGI sheen, no unnatural symmetry, no extra panels, no side profile, no 3/4 view, no text overlays, no watermarks, no distorted anatomy, no extra fingers
+Preserve identity, selected anatomy, wardrobe construction, asymmetric details and rendering medium in every view. No unrequested views, extra subjects, held objects, text overlays or watermarks. Add only exclusions compatible with the selected design.
 ```
 
 ## Worked example: Film-style pirate sheet
 
-This example follows the sample image in `examples/` but differs from it in
-panel order and lighting. Set a
+This fictional example assumes an explicitly photographic brief and the
+default three-view layout. Its skin, lens and no-profile cues are not global
+defaults. It follows the sample in `examples/` but differs in panel order and
+lighting. Set a
 16:9 `size` (for example `2816x1584`) in the request rather than naming the
 ratio in the prompt.
 
@@ -328,7 +353,7 @@ Negative: no extra panels, no 3/4 view, no profile view, no props, no missing li
 
 Recommended sequence:
 1. Use this skill to write the character-sheet prompt.
-2. Generate the sheet with Seedream.
+2. The caller generates only within authorized scope and verified model controls.
 3. Inspect the body panels for extra readable faces.
 4. If needed, optionally compose with `seedream-character-sheet-cleanup`.
    For a new outfit on an approved sheet, compose with

@@ -11,12 +11,13 @@ Inspect every sample next to the parent sheet. A tool answer from
 | Hair | Same style, length and color; only a stated hat hides it |
 | Build | Same height-to-head ratio and shoulders; clothing may change silhouette, not the body |
 | Outfit | Every listed item present, correct colors and lengths |
-| Residual original | No fragment of the old outfit: collar, strap, sleeve, shoe |
-| Back/front agreement | Same layers, sleeve length and colors |
+| Residual original | No fragment of replaced garments; unchanged garments and accessories remain |
+| View agreement | Same layers, sleeve length, construction and colors across all selected parent views |
 | Accessories | Glasses lenses clear with eyes visible; hat covers only what was stated; jewelry on the stated side |
-| Layout | Three panels, parent order and spacing, plain gray background, neutral even light |
-| Expression | Mouth closed, no smile, no emotion |
-| Hands | Empty, five fingers each |
+| Medium | Same photographic, painted, cel-shaded, crafted or custom treatment; retain line work, shading and intended material response |
+| Layout | Parent view count, order, angles, spacing, framing, background and lighting unchanged; gray and three views are not universal gates |
+| Expression | Parent expression and view-appropriate gaze preserved |
+| Hands/anatomy | Empty hands with the parent's approved finger count, limb structure and proportions; no correction of stylized anatomy |
 | Text | No lettering, labels or watermarks |
 | Single face | Body panels show no second readable face when the downstream policy needs one |
 
@@ -32,7 +33,9 @@ Inspect every sample next to the parent sheet. A tool answer from
 | Invented label, logo or lettering on a garment | Garment not described as plain | Add "plain fabric, no visible label or print" for that garment |
 | Extra readable face in a body panel | Parent behavior or new pose | Use `seedream-character-sheet-cleanup` on the new version |
 | Panels merged or reordered | Layout description too brief | Copy the parent Composition text verbatim |
-| Skin tone shifted | Clothing color cast | Restate the skin tone from the descriptor; keep neutral white balance |
+| Surface color shifted | New clothing introduced a color cast | Restore the parent's approved surface color and lighting; do not neutralize an intentionally colored parent |
+| Four fingers become five, or painted surfaces become skin | Generic anatomy or photographic cues conflict with the parent | Restore the parent's anatomy and medium locks; remove contradictory generic cues |
+| White background or requested profile changed to the default | Template defaults replaced parent evidence | Restore the actual parent background and complete view plan |
 
 ## Retry order
 

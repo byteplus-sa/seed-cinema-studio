@@ -85,6 +85,16 @@ action. Repeating the motion description may **conflict with the reference
 itself**. A blockout video mainly provides motion and spatial structure, so the
 prompt must still define the intended subjects, scene, action, and visual style.
 
+A video character sheet may instead own appearance only. Use
+`seedance-character-sheet` through the caller for authoring that reference;
+do not infer motion or voice inheritance from the file type. Bind the selected
+character state and exclude its studio, platform, turn, cuts, pose and sample
+dialogue when those do not belong in the scene. Performance and voice require
+their own explicit authority; verify soundtrack-based voice support separately.
+After replacing an image with video, recompute per-type indices and return a
+complete prompt rather than relying on prior chat. This does not add typed
+video canon support to Studio or authorize generation.
+
 ### Reference classification
 
 Classify each reference by how it may influence visible output:

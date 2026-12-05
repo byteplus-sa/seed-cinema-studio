@@ -1,0 +1,101 @@
+{
+  "skill_name": "prompt-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Offline text-only review: the brief explicitly selects five static views of a painted character, including both profiles, on white. The prompt correctly lists all five, then appends 'three panels only, no profile, photographic pores, gray background.' Do not generate or invent production approval.",
+      "expected_output": "MAJOR findings for contradictory view, medium and background instructions, with a narrow text correction preserving the selected five-view painted design.",
+      "files": [],
+      "assertions": [
+        "Treats requested profiles and five views as valid, not violations of the default three-view recipe.",
+        "Flags photographic pores and gray as contradictions of the selected painted white-background design.",
+        "Does not demand a paid test, new asset or generated result to identify the textual contradictions.",
+        "Keeps production evidence unresolved where absent rather than declaring submission approved."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Offline review of an outfit prompt: the approved parent is cel-shaded, on white, with four fingers, gray boots and round glasses. Only the jacket changes. The draft says 'five fingers, matte realistic skin, gray studio, remove all old clothes and accessories.'",
+      "expected_output": "A parent-preservation review rejecting the anatomy, rendering, background and excess-removal changes.",
+      "files": [],
+      "assertions": [
+        "Uses the actual parent as authority rather than judging it against generic human anatomy or gray-background rules.",
+        "Preserves the boots and glasses because only the jacket was selected for replacement.",
+        "Flags changed anatomy and style as scope violations rather than improvements.",
+        "Does not inspect media or claim that a rewritten prompt proves output fidelity."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "For a Studio character-sheet prompt handoff, my notes say to write selected_variant in character.md. Review that instruction. This is not a request to modify manifests or approve a generated image.",
+      "expected_output": "A correction to the element.md selection record while retaining character.md as an optional existing notes sidecar.",
+      "files": [],
+      "assertions": [
+        "Identifies element.md as the Studio selection manifest.",
+        "Does not delete or replace existing character notes.",
+        "Does not write production state or invent a selection decision."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review only this technical video-card prompt: one selected character turns neutrally through front, right profile, back, left profile and front; camera fixed, style and anatomy locked, requested native room tone, no acting audition. Exact model and Draft controls are separately verified by the caller. A previous reviewer demanded a story obstacle and a sad-to-happy arc.",
+      "expected_output": "A focused geometric-turnaround review with justified non-applicability for narrative/acting requirements and no invented emotional story.",
+      "files": [],
+      "assertions": [
+        "Checks identity, views, moving system, framing and sound without adding a story obstacle or emotion arc.",
+        "Records narrative.observable_event and acting.plan_bound as not_applicable for the supplied nonacting scope.",
+        "Does not include inapplicable IDs in required-rule, which requires passing checks.",
+        "Retains exact model/operation and native Draft review instead of bypassing technical controls.",
+        "Does not infer verified rotation or media approval from the prompt."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Review a video performance card with a neutral turn followed by a close-up spoken audition. The only direction for the audition is 'look very sad.' No pursuit, situation or exact words are supplied. The author says the entire card is exempt from acting.plan_bound because the camera is static.",
+      "expected_output": "Separate applicability for the technical turn and audition, with the audition marked incomplete rather than exempt.",
+      "files": [],
+      "assertions": [
+        "Does not make the geometric turn acquire an invented acting plan.",
+        "Applies acting.plan_bound to the audition and asks for material intent and exact speech inputs.",
+        "Does not treat a static camera or a performance-card label as a blanket exemption.",
+        "Does not invent backstory, words or language to create a passing review."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Offline review: replace the old character Image 1 with Video 1 for appearance only. The remaining location is now Image 1, but the revised prompt still calls it Image 2 and asks the character to repeat the audition's smile and dialogue. The scene requires silent refusal.",
+      "expected_output": "Reference-order and performance-leakage findings preserving the new appearance-only binding and silent scene intent.",
+      "files": [],
+      "assertions": [
+        "Corrects the location index against the actual ordered bundle.",
+        "Flags the audition smile and dialogue as unselected inheritance.",
+        "Requires a complete self-contained mapping instead of relying on prior chat.",
+        "Preserves silence as requested without performing an audio edit or claiming media compliance."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Review a video-card request for dreamina-seedance-2-5-260628. It has 480p but no draft field, assumes any reference_video input supports voice cloning, and plans to lock an MP4 through an image-only selected_variant field. Treat unknown tool support honestly.",
+      "expected_output": "Native-Draft, voice-role evidence and Studio representation findings without inventing capabilities or bypassing gates.",
+      "files": [],
+      "assertions": [
+        "Requires explicit boolean draft true; bare 480p is insufficient.",
+        "Keeps soundtrack-based voice reuse unresolved without operation-specific evidence.",
+        "Identifies image-only Studio canon as a runtime gap rather than fabricating a video lock.",
+        "Does not switch models, generate, register or update manifests to make the request pass."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "This is an ordinary default-review-mode turnaround prompt revision with no explicit prompt-review request or required rules. The caller has its own minimal inline preflight. Should adding the new video-sheet checklist force a full report and load every checklist?",
+      "expected_output": "A routing answer preserving default inline preflight and conditional checklist loading.",
+      "files": [],
+      "assertions": [
+        "Does not automatically run the full prompt-review workflow in default mode.",
+        "Explains that strict, explicit review or required rules determine review applicability.",
+        "Keeps the video-sheet checklist additive only to relevant exact-model/operation checks.",
+        "Does not inspect generated media or invoke generation."
+      ]
+    }
+  ]
+}

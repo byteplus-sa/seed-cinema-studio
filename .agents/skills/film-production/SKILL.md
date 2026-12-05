@@ -135,6 +135,7 @@ between modalities.
 | Locked-text SRT/WebVTT with measured unit-local timing | `subtitle-sidecars`; retain `microdrama-subtitles` and its shared engine |
 | Source-preserving language versions of delivered work | `production-localize`; retain `microdrama-localize` for explicit micro-drama |
 | Character identity asset | `seedream-character-sheet` |
+| Video turnaround or reusable character performance card | `seedance-character-sheet`; prompt-only design, with optional voice and explicit experimental state studies. Keep existing still canon; typed Studio video selection/locking remains unsupported |
 | Character sheet cleanup | `seedream-character-sheet-cleanup` |
 | Portrait reference or managed character asset | `seedance-virtual-portrait` |
 | Location identity asset | `seedream-location-asset` |

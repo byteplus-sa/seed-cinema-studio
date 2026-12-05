@@ -10,11 +10,15 @@ Bind and fence it in the References block, then restate the binding in Subject.
 
 ```text
 References:
-@Image 1: approved character sheet — identity authority and layout authority.
+@Image 1: approved character sheet — identity, anatomy, rendering medium and layout authority.
 @Image 2: photo of the target outfit — garments only: cut, color, fabric, fit.
 From @Image 2 use clothing only. Its face, hair, body, pose, expression,
 background and lighting are not used.
 ```
+
+Render the garments in Image 1's medium. A photographic garment reference
+supplies clothing design, not photographic skin or shading for a cartoon,
+painted or crafted character.
 
 Subject line: `Same person as @Image 1; wear the [top], [bottom] and [shoes]
 from @Image 2.` If two photos show different items, give each its own role:
@@ -42,11 +46,12 @@ Part of the outfit, listed with the garments.
 
 ```text
 Round thin gold-framed glasses with clear non-reflective lenses and eyes fully
-visible through them, worn in all three panels.
+visible through them, consistent in every selected parent view where visible.
 ```
 
 The close-up panel now shows the glasses on the face anchor. Record in
-`character.md` that this variant's close-up differs from the bare-face parent.
+`element.md` that this variant's close-up differs from the bare-face parent;
+preserve existing character notes as sidecars.
 
 ## Hats and headwear
 
@@ -71,9 +76,9 @@ them under REMOVE.
 
 ## Footwear
 
-Footwear is part of the outfit and shows in both body panels. Name type, color
-and height. Floor contact is plain gray studio floor with a faint contact
-shadow, as in the parent.
+Footwear is part of the outfit and appears in the parent's full-body views.
+Name type, color and height. Preserve the parent's floor/background and contact
+shadow treatment; do not add a gray studio floor to a different approved design.
 
 ## Exposure and body marks
 
@@ -84,6 +89,7 @@ area, do not invent a mark.
 
 ## Negative line
 
-Extend the parent's Negative list with: `no original outfit, no old clothing
-carried over, no face change, no hairstyle change, no held objects, no props in
-hands`.
+Retain only negatives compatible with the parent and requested delta. Name the
+replaced garments rather than banning all original clothing. Keep unchanged
+items, face, hair, anatomy and medium, with no held objects or props in hands.
+Do not copy "no profile" into a parent that includes a profile view.

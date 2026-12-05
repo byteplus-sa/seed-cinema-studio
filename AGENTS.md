@@ -99,6 +99,10 @@ This policy overrides older skill fallback and production-setup recipes.
   exact model and verify its operation-specific controls without switching models.
   Resolve exact model and operation before genre or language. Prompt-only
   work needs no credentials, project initialization, generation or paid probe.
+- Use `seedance-character-sheet` for video turnarounds and reusable performance
+  cards; state studies are explicit and experimental. It writes prompts only,
+  separates appearance/performance/voice authority and does not add Studio video
+  canon support. Static identity sheets retain `seedream-character-sheet`.
 - Micro-drama story only: use `microdrama-story-formats` for any market. A market
   pack (for example `filipino-micro-drama`) supplements it only when explicitly
   selected for the confirmed audience. These are not mandatory formats for

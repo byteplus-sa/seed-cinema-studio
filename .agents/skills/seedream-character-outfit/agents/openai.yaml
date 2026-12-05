@@ -1,4 +1,4 @@
 interface:
   display_name: "Seedream Character Outfit"
   short_description: "Change the outfit on an approved character sheet"
-  default_prompt: "Use $seedream-character-outfit to write a Seedream prompt that changes the outfit on an approved character sheet and keeps the person identical."
+  default_prompt: "Use $seedream-character-outfit to write a clothing-only Seedream prompt from my approved parent sheet. Preserve identity, medium, anatomy, expression, view plan, background and lighting. Keep unchanged garments and accessories; do not generate or overwrite the parent."
