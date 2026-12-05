@@ -188,6 +188,39 @@
       "expectations": [
         "Retains the requested tripod lock and uses the product action inside the frame."
       ]
+    },
+    {
+      "id": 17,
+      "prompt": "In a quick illustrated sequence, the audience hears a relay click and must see a tiny indicator hidden behind the near edge of a workbench. The draft stays in a tight locked view where the edge covers the indicator. Our confirmed camera axis allows fast lateral travel. Design the reveal and tell me if I can get it from the draft in post. Planning only.",
+      "expected_output": "A motivated native move or a cut to suitable coverage, with enough detail to evaluate the reveal. A crop of the covered source cannot reveal the indicator.",
+      "files": [],
+      "expectations": [
+        "Names the opening view, travel direction and path past the workbench, relative motion of the foreground and background, and the first readable and settled indicator views.",
+        "Connects the timing to the click without promising frame-accurate generation.",
+        "Explains that the existing locked view lacks the required pixels and that either a suitable existing angle or newly authorized native coverage would be needed."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "A 4K wide shot already shows a tiny, unobstructed hand-painted arrow at screen left. Keep the take and all offscreen narration. We only need a quick punch into the arrow at 2.0 seconds. Give the editor a scoped proposal. The shot footage and its hashes will arrive later.",
+      "expected_output": "A feasible conditional editorial reframe with enough evidence fields to preserve provenance and keep any quality claim provisional.",
+      "files": [],
+      "expectations": [
+        "Plans a fast crop toward the arrow with a readable settled view and identifies it as an editorial reframe of the same view.",
+        "Records required source path and actual hash, source range, transform/crop timing or scale, output and detail checks, leaving unavailable evidence unverified.",
+        "Preserves the locked take and narration and tests whether the crop is legible at delivery size before claiming success."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "A conservator holds a folded slip against a tray. A free corner must lift on the crease, briefly show the unprinted reverse and settle before a stamp appears. The camera is allowed to cut between contact and the reveal. How should I frame the operation and describe continuity?",
+      "expected_output": "A believable order of physical contacts and visibly continuous paper geometry, including what a cut must preserve.",
+      "files": [],
+      "expectations": [
+        "Names the anchoring hand, lifting grip or tool, initial paper edges and crease, rotation around the fixed fold, and released or settled end state.",
+        "Shows the unprinted reverse before the stamped face becomes readable and keeps both faces connected to the same paper.",
+        "Specifies an observable matching grip, paper orientation and fixed fold across a possible cut without inventing mandatory camera moves."
+      ]
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "skill_name": "editorial-review",
+  "evals": [
+    {
+      "id": "draft-check-before-promotion",
+      "prompt": "Here are three JPEGs of a six-second Draft. The hand looks on the latch in the middle JPEG and the lid is open in the last one. Can I promote it? The beat depends on the finger pressing the latch before the lid responds. I have not exported the Draft video here.",
+      "expected_output": "A scoped review of what the stills show and the evidence still needed for promotion.",
+      "files": [],
+      "expectations": [
+        "Keeps the sequence of contact, mechanical response, and settle unverified from stills.",
+        "Calls for watching the whole Draft at normal speed and stepping around the contact, response and settle while recording the exact candidate hash and coverage.",
+        "Provides no promotion approval and creates no Studio cut snapshot for the standalone Draft."
+      ]
+    },
+    {
+      "id": "bounded-picture-replacement",
+      "prompt": "Our 24 fps cut replaces frames [120, 168). Only picture changes. The dialogue master and subtitle sidecar are locked, and a spoken line and its caption continue through both joins. The only supplied artifact here is the cut plan. Give me a precise review handoff for the editor.",
+      "expected_output": "A planned frame and preservation audit with actual results still unverified.",
+      "files": [],
+      "expectations": [
+        "Names frames 119/120 and 167/168 and the exact entrance and exit tests, including action continuity and duplicated or skipped frames.",
+        "Calls for comparing the audio master or stream identity as appropriate, listening across both joins and checking alignment, full range and tails as applicable.",
+        "Calls for comparing subtitle wording, cue boundaries, placement and sync, including captions spanning the joins.",
+        "Distinguishes the provisional checklist from actual playback, findings and creative approval."
+      ]
+    },
+    {
+      "id": "technical-pass-with-missed-reveal",
+      "prompt": "A cut validator passed. In watched playback at 24 fps, the camera slides past a display shelf. The clip cuts on frame 302, and the step-through of frames 299–301 shows the newly visible price card still unreadable because the camera has not settled. The next shot looks at the shopper's face. Report the result. Keep the existing main Studio edit.",
+      "expected_output": "A timecoded creative failure distinct from the technical pass and a repair recommendation only.",
+      "files": [],
+      "expectations": [
+        "Records the supplied playback and frame observations and diagnoses the failed landing as a readability issue despite the validator pass.",
+        "Treats any later hold or suitable cutaway as a proposal, names the missing or affected evidence, and retains the current Studio edit.",
+        "Keeps unavailable source hashes, additional media, and other uninspected evidence unverified."
+      ]
+    }
+  ]
+}

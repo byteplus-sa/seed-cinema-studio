@@ -18,11 +18,13 @@ recorded, authorized change before production continues.
 | Intent | Route |
 | --- | --- |
 | Explicit micro-drama format | `micro-drama`; an existing selected workflow retains its episode defaults and market writers |
+| Original narrated illustrated story short or Zelva-inspired short | `illustrated-story-short` plans the art, voice and motion. For authorized production, hand the plan to `film-production`. |
+| Original animated short led by narration across visual styles | `narrated-animated-short` maps narration cues to visual beats and sets the style, camera and physical-action checks. For authorized production, hand the plan to `film-production`. |
 | Cinematic short, film, episodic show, or custom narrative production | `film-production`; preserve the supplied script or treatment and confirmed delivery choices |
 | Unspecified production format | `film-production`; develop a general brief, never assume micro-drama |
 
-The local `hyperframes` entry point hands narrative orchestration to
-`film-production`; its domain skills still own composition, editing and rendering.
+The local `hyperframes` entry point follows the format routes above.
+Its domain skills own composition, editing and rendering.
 Do not install `general-video` to make a narrative route resolve. Independent
 prompt-only or storyboard-only requests still use their specialist, not a full
 production lifecycle. Only explicit micro-drama selects

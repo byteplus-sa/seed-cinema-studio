@@ -123,16 +123,22 @@ shot_plan:
 | `composition` | Optional. Balanced or deliberately unbalanced (isolation, tension), with the reason when unbalanced |
 | `angle` | Eye level, over-the-shoulder, low, high, overhead or first-person. A dirty single, over-the-shoulder or over-the-hip framing records over-the-shoulder, and a point-of-view framing records first-person |
 | `angle_reason` | Explain the chosen viewpoint when it matters to the brief |
-| `move` | The primary move with subject, start and end, or `static hold` |
-| `move_reason` | What the move reveals or emphasizes |
+| `move` | The primary move with opening view, path and speed relative to a scene landmark, and landing view or hold. A locked frame uses `static hold` |
+| `move_reason` | What becomes visible, changes scale or draws attention, and the beat it serves |
 | `static_reason` | Optional production rationale for an intentional hold or an existing exemption |
 | `lens_intent` | A visible result (sharp plane, soft background, compression), never a number alone. Describe the requested focus transition and its endpoint; consider a post repair after an observed failure |
-| `depth_layers` | Optional when depth staging matters. A named foreground, the subject and a named background, each a visible thing in the declared location |
+| `depth_layers` | Optional when depth staging matters. Name the foreground, subject and background, and describe the overlap or relative scale the move should change |
 | `wow` | Optional marker for a selected standout image; no required count |
 | `light` | A declared `source`, the `key_side` relative to the lens, and the quality and contrast |
 | `contrast_with_previous` | What repeats or changes and why it serves attention; `n/a` for the first shot |
 | `blocking_change`, `axis_crossed`, `state_change`, `sub_beats` | Optional. Facts the scene board reads to mark a shot key and to pick its panel states: `blocking_change: true` when positions change inside the shot, `axis_crossed: true` when the 180 degree axis is crossed or restated, `state_change` as a list of prop, wardrobe or location changes, and `sub_beats` as the named beats an L3 board draws |
 | `transition_in`, `dialogue`, `sound_cue`, `screen_direction`, `continuity_carry`, `elements` | Optional. Copied onto the scene board's annotation strip and panel prompts; leave them out when the shot has nothing to say |
+
+Use `sub_beats` for a contact sequence, such as a thumb seats on a latch,
+the latch pivots on the visible hinge, then the lid separates and stops.
+Carry the same fixed parts and prop state in `continuity_carry`. For a
+planned post reframe, keep the source, transform and intended result in the
+editorial handoff. The shot plan still describes the actual native coverage.
 
 A cue that lands inside a shot is written once on the source and named on the
 shot's `light` line:

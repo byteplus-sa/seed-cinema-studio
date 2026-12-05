@@ -11,24 +11,31 @@ never invoke sibling skills, place clips, render, or approve a stage. Read the
 
 ## Inputs
 
-Require an actual watchable cut, its hash, available Studio edit snapshot,
-selected take paths/hashes, source durations and relevant story/continuity
-intent. A shot plan alone supports a coverage proposal, not a cut review.
-Record the unit, primary cut `main` and exact artifact reviewed.
+For a cut, require the actual watchable artifact and its hash. Use the
+available Studio edit snapshot, selected take paths and hashes, source
+durations and relevant story or continuity intent. Record the unit, primary
+cut `main` and exact artifact reviewed. For a supplied Draft or take, record
+the candidate's version, path and hash and the intended beat it must show.
+A shot plan alone supports a coverage proposal, not a cut review.
 
 ## Procedure
 
-1. Inventory the actual ordered placements and source trims. Preserve Studio
+1. For a cut, inventory the actual ordered placements and source trims. Preserve Studio
    as the editable authority. Draft `editorial/<unit>/main.json` only as a
    candidate snapshot or reconcile an existing record explicitly; never
    silently replace an accepted snapshot. Preserve previous versions.
-2. Validate the snapshot with the read-only command below. Version 1 represents
+2. When a snapshot is available, validate it with the read-only command below. Version 1 represents
    straight cuts, source trims and timeline gaps. For overlaps, dissolves,
    speed changes or unsupported layers, record the limitation and retain the
    actual Studio edit; do not flatten it to make validation pass.
 3. Watch the entire relevant cut at playback speed. Log player/method, artifact
-   hash and covered ranges. If only stills or a partial preview are available,
-   mark temporal criteria `unverified`.
+   hash and covered ranges. For a Draft or take considered for promotion,
+   watch the whole candidate at normal speed, then step through each critical
+   reveal, contact, response and landing that the brief identifies. Record
+   the full playback interval, stepped frame or time ranges, and observed
+   versus intended motion. Keep a take review separate from the Studio cut
+   snapshot. Mark temporal criteria
+   `unverified` if the required playback or frame access is missing.
 4. Write timecoded notes for narrative clarity, coverage, eyelines, screen
    direction, state continuity, entrances/exits, pacing, transitions and
    opening/ending intent. Evaluate a quiet hold by its purpose; do not
@@ -44,10 +51,19 @@ Record the unit, primary cut `main` and exact artifact reviewed.
    cuts; fights retain readable exchanges and prop/participant continuity.
    Missing plan evidence stays unresolved, not invented. Do not report vocal
    delivery as verified unless the actual sound was heard.
-5. Separate observed defects, artistic suggestions and unavailable evidence.
+5. For a bounded replacement, step across **both** splices. Compare the
+   last retained frame and first replacement at the entrance, then the last
+   replacement and first retained frame at the exit. Use the actual timeline
+   frame rate or frame timestamps and the approved source ranges. Record
+   those four frames and check for a missing or repeated frame, a change in
+   screen direction, an action jump, or a broken sound or caption cue.
+   For picture-only work with locked audio or subtitles, compare the actual
+   outputs with the locked assets and sync using the
+   [splice review notes](references/splice-review.md).
+6. Separate observed defects, artistic suggestions and unavailable evidence.
    Each proposed trim/reorder names clip ID, old/new range, rationale and
    downstream effects on sound and subtitles. Never apply it in this leaf.
-6. Return a versioned review with outstanding blockers and required rechecks.
+7. Return a versioned review with outstanding blockers and required rechecks.
    A passing technical validator does not certify the cut or close Studio.
 
 ```bash
@@ -62,6 +78,10 @@ hash-bound observations. A candidate's `source_edit` binds the current Studio
 entrypoint or a supplied exported edit snapshot; it is not a whole-Studio-tree
 fingerprint. The calling integration must compare current selections, full
 provenance and render state.
+
+For a standalone Draft or take under review, return evidence tied to that
+candidate for the caller's promotion decision. Keep planned checks separate
+from observations and keep the Studio edit record scoped to the actual cut.
 
 This leaf and its structural validator do not apply edits. The calling
 integration can use `editorial.py export`, `check` and explicit `reconcile` to

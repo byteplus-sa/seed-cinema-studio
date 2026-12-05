@@ -63,6 +63,8 @@ re-preparation instead of silently migrating old hashes or approvals.
 
 | Intent | Owner |
 | --- | --- |
+| Original narrated illustrated story short or Zelva-inspired short | `illustrated-story-short` plans the art, voice and motion. For authorized production, hand the plan to `film-production`. |
+| Original animated short led by narration across visual styles | `narrated-animated-short` uses the selected read to plan visual beats, style, camera and physical action. For authorized production, hand the plan to `film-production`. |
 | Cinematic short, film, episodic show, custom narrative, or unspecified production format | `film-production`; follow the supplied script or treatment |
 | Explicit micro-drama format | `micro-drama`; choose market and episode structure from the brief |
 | Existing composition edit or render | HyperFrames domain skills and `studio_project.py` |
@@ -231,6 +233,8 @@ Edit skills only under `.agents/skills/`.
 | **hyperframes-keyframes** | Seek-safe 2D/3D keyframes — punch-ins, camera moves, Ken Burns, match-cut handoffs, masks, SVG morph/draw, and runtime-specific APIs. |
 | **hyperframes-registry** | Search, install, and wire hosted registry blocks and components into compositions before hand-building named visuals. |
 | **hyperframes-studio** | Working with a person in HyperFrames Studio — when a message asks for a change at all, how a new film is planned and built, and timeline layout conventions with safe zones; the final gate runs through studio_project.py check. |
+| **illustrated-story-short** | Plan original shorts with Seedream character and location art, measured Seed TTS 3 narration and Seedance camera movement. |
+| **narrated-animated-short** | Plan narration-first animated shorts across visual styles with measured cues, Seedream art, Seedance motion, and playback checks for style, camera and physics. |
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |
 | **microdrama-story-formats** | Offer micro-drama story formats for the requested market and language; preserve custom structures, confirmed scripts and subtitle choices. |
 | **microdrama-localize** | Orchestrates localizing a delivered episode to another language: register-preserving translation, subtitles, route choice (subtitles only, line-scoped re-voice, full regenerate), and approval, reconciliation and QA gates. |
@@ -238,6 +242,7 @@ Edit skills only under `.agents/skills/`.
 | **micro-drama** | Produce source-led micro-drama episodes with optional serial recipes, mode-aware review, native drafts, multilingual subtitles and Studio delivery. |
 | **prompt-review** | Review BytePlus prompts in strict review_mode or for explicit review/required rules; default generation uses minimal inline preflight without full checklists. |
 | **roblox-style-voice** | Write Roblox-style narration and generate it with Seed TTS 3 through a compatible MCP connection. Includes a reusable MP3 reference and a script handoff at 1.05×. |
+| **story-short-voice** | Write and synthesize expressive short-story narration with Seed TTS 3 using authorized voices, a reusable example script, and a 1.12× starting pace. |
 | **scene-board-sheet** | Derive a scene's storyboard record from its shot plan at L1, L2 (default) or L3, register generated and edited panels, plan panel-only repairs, and build annotated sheets, an animatic and a static review page. |
 | **seed-audio-prompt** | Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. |
 | **seed-audio-15-prompt** | Repository-managed, prompt-only optimization for explicitly selected Seed Audio 1.5 speech, soundscapes, visual-script conversion and stem separation; no API execution. |

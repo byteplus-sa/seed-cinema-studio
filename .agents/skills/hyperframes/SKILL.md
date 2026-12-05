@@ -23,13 +23,16 @@ matching row:
 | Intent | Route |
 | --- | --- |
 | Explicit micro-drama format | `micro-drama`; preserve an existing selected micro-drama workflow and its market writers |
+| Original narrated illustrated story short or Zelva-inspired short | `illustrated-story-short` plans the art, voice and motion. For authorized production, hand the plan to `film-production`. |
+| Original animated short led by narration across visual styles | `narrated-animated-short` plans narration cues, art, motion and quality checks. For authorized production, hand the plan to `film-production`. |
 | Cinematic short, film, episodic show, or custom narrative production | `film-production`; follow the supplied script or treatment |
 | Unspecified production format | `film-production`; do not assume micro-drama from aspect, runtime, genre or medium |
 
-Read the selected local orchestrator and let it own the lifecycle. HyperFrames
-domain skills own composition, editing and rendering, not a competing production
-intake. A landscape cinematic short needs neither Hook/Turn/Cliffhanger nor a
-to-be-continued card. No runtime threshold sends a narrative to another workflow;
+Read the selected local orchestrator. For either narrated short workflow,
+`film-production` owns the production lifecycle after the creative handoff.
+HyperFrames domain skills own composition, editing and rendering. A landscape
+cinematic short needs neither Hook/Turn/Cliffhanger nor a to-be-continued card.
+No runtime threshold sends a narrative to another workflow;
 report unverified production capacity instead of claiming long-form readiness.
 Do not install `general-video` or any other absent workflow for this route.
 

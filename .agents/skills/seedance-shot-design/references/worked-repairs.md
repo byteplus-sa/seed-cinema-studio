@@ -123,3 +123,36 @@ authorization; a repeated frame or equal duration is not itself a defect.
   authorization before adding clips.
 - **Acceptance:** Travel and arrival read as one intended experience within
   30 seconds. Lens, camera and light serve it; no duration or `wow` quota.
+
+## A fast move that uncovers new space
+
+- **Brief.** An illustrator wants a quick reveal of a clock behind a wooden
+  partition. The clock is fully hidden in the opening medium shot.
+- **Direction.** Start with the near partition occupying the right third. On
+  the ticking cue, track right past the edge. The partition sweeps left faster
+  than the clock on the distant wall. Ease to a stop when its face fills the
+  center and hold for the hands to register. Keep the window behind it fixed.
+- **Source choice.** The current view contains no clock. Use a selected angle
+  that already sees it if a cut serves the beat. Otherwise the caller needs
+  an authorized take with the traveling viewpoint. If an existing wide already
+  contains the clock and the brief only needs a punch-in, a crop can work.
+  Keep that wide's hash, time range, crop path and landing in the edit record.
+- **Test.** The reviewer can identify the near edge, the moment it clears,
+  the clock's first readable frame and the settled view.
+
+## A paper fold that has to stay attached
+
+- **Brief.** A conservator opens a folded certificate in a shallow tray.
+  The audience must see the dry, unprinted reverse before the seal appears.
+- **Direction.** Hold a three-quarter insert on the folded certificate. The
+  crease runs across the far side of the sheet. The near edge of the upper
+  flap faces the lens, and the lower sheet's left edge rests on the tray.
+  The right thumb presses the lower-left corner against the tray. The left
+  index finger lifts the upper flap at its free near edge. The flap rotates
+  about the crease, shows the pale reverse and rests on the tray. The seal
+  appears on the exposed inside face of the lower sheet. Keep the fold, the
+  anchored corner and both hand positions visible through the change.
+- **If cutting.** Match the crease direction, same paper edges and left-hand
+  grip in the second angle. The landed flap and exposed seal are the exit
+  state. A disappearing edge, free-floating flap or a seal on the reverse
+  changes the action the audience sees.

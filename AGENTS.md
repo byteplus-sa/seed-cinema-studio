@@ -46,12 +46,22 @@ For explicitly requested standalone Roblox-style voiceover, use
 `roblox-style-voice` with Seed TTS 3. Use its script handoff when compatible
 MCP synthesis is unavailable. Apply the production contracts to work inside
 a registered production.
+Use `story-short-voice` with Seed TTS 3 for standalone story-short voiceovers
+and performance revisions of those voiceovers. Use its script handoff when
+compatible synthesis is unavailable.
 Use Ark CLI for requested platform administration. Connection loss after possible
 submission requires recovery of the existing operation, never duplicate submission.
 This policy overrides older skill fallback and production-setup recipes.
 
 ## Production routing and readiness
 
+- Use `illustrated-story-short` for an original narrated illustrated short or a
+  Zelva-inspired story short. It directs the creative work and hands authorized
+  production to `film-production` for the existing Studio lifecycle.
+- Use `narrated-animated-short` when narration drives the animated action and
+  cut timing in an original short across visual styles. Respect a selected unit
+  workflow or explicit compatible skill choice. The format skill hands
+  authorized production to `film-production` once.
 - Use `film-production` for general narrative production, including an unspecified
   format. Route source-preserving development to `story-development` and compose
   `scene-craft` for scene craft. Use `series-continuity` for shared state
