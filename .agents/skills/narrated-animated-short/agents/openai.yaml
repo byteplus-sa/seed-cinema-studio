@@ -1,0 +1,4 @@
+interface:
+  display_name: "Narrated Animated Short"
+  short_description: "Direct narration-first animated shorts across visual styles"
+  default_prompt: "Use $narrated-animated-short to turn my premise, script, or voiceover into an animated short with Seedream art, Seed TTS 3 narration, and Seedance motion."

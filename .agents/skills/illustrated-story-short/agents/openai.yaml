@@ -1,0 +1,4 @@
+interface:
+  display_name: "Illustrated Story Short"
+  short_description: "Direct narrated shorts in an ink illustration style"
+  default_prompt: "Use $illustrated-story-short to turn my story into an original illustrated short with Seedream art, Seed TTS 3 narration and Seedance shot direction."

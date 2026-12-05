@@ -24,7 +24,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/editorial-review/SKILL.md",
-      "computedHash": "c762dac1854ffe01d63043c59df88a24a620743bcb5978fd24c7b5121a94a79f"
+      "computedHash": "70233a41254a9be6cc7f230f45fbf1fd1a0fe7763f01adc13419726397285348"
     },
     "sound-post": {
       "source": "./local",
@@ -134,6 +134,18 @@
       "skillPath": "skills/hyperframes-studio/SKILL.md",
       "computedHash": "7449da3952155e40e7d76fc29d4415b4030ab6f7f3ff9c3b94fa1b159cad46c4"
     },
+    "illustrated-story-short": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/illustrated-story-short/SKILL.md",
+      "computedHash": "577198a2971b3bf4c6b887e091d7e163aa79bfe909db80970b3c9feb9a0cadf4"
+    },
+    "narrated-animated-short": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/narrated-animated-short/SKILL.md",
+      "computedHash": "7b9a9738cb069102efc1d440dae32806e411d9b9da224c396cf4be0b7405ae68"
+    },
     "media-review": {
       "source": "./local",
       "sourceType": "local",
@@ -175,6 +187,12 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/roblox-style-voice/SKILL.md",
       "computedHash": "dea9c3f7af97b4b82e9017ef091801107005380c115dc4e56fd37c1012a2038d"
+    },
+    "story-short-voice": {
+      "source": "./local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/story-short-voice/SKILL.md",
+      "computedHash": "926f3faf292104af40027666e340eb14779922fb7d6e112e0eba75a0adf916fc"
     },
     "seed-audio-prompt": {
       "source": "./local",
@@ -262,7 +280,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-shot-design/SKILL.md",
-      "computedHash": "00f91c674b1698a796e2fdf002a10cac9dd64af4078bed9b3270e65f2492efca"
+      "computedHash": "630faa08c64621c9a2a6957d4e64876b65036241a57fb41c8c72ed1619f53f1b"
     },
     "seedance-virtual-portrait": {
       "source": "./local",

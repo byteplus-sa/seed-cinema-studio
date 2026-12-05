@@ -1,0 +1,109 @@
+{
+  "skill_name": "illustrated-story-short",
+  "evals": [
+    {
+      "id": "original-prompt-only",
+      "prompt": "Plan a 25-second Zelva-inspired illustrated short. A night baker discovers that yesterday's missing loaves have been used to prop open the flood door. This is fiction. I want one returning baker, one bakery and a reveal on the word 'door'. Give me the narration, art prompts and a shot plan I can hand to production. Prompts only.",
+      "expected_output": "An original handoff whose baker, door and spoken reveal remain recognizable across the planned shots.",
+      "files": [],
+      "expectations": [
+        "Provides speakable original narration containing the cue word and identifies the invented premise. Estimated timing remains provisional until the selected narration can be measured.",
+        "Gives the Seedream character sheet recognizable facial, wardrobe or silhouette anchors and the empty bakery plate a stable flood-door position. Tracks the loaf and door arrangement through the reveal.",
+        "Describes visible marks, color fills, shadows and depth for new artwork. Applies those choices to both a close view and a wider bakery view.",
+        "Ties the first readable view of the wedged door to the spoken cue. Names what moves, what the camera sees at each end and when the audience has time to register it.",
+        "Routes art, Seed TTS 3 voice, Seedance motion and edit handoffs through their existing specialists. Returns planning material without requesting credentials, initializing a production or generating media."
+      ]
+    },
+    {
+      "id": "replacement-narration",
+      "prompt": "We're revising an illustrated short. Our selected take B of the line 'At last the light came on' has a longer pause after 'last'. The old take A put 'light' at 4.2 seconds. Take B has no word timestamps. How should the editor time the lamp and the caption? Keep take B exactly as recorded.",
+      "expected_output": "A timing-recovery instruction bound to take B, with the light cue pending until measured.",
+      "files": [],
+      "expectations": [
+        "Retires take A's 4.2-second cue for this edit. Avoids assigning an exact time to 'light' from the script, total duration or old recording.",
+        "Uses alignment against the saved take B or manual listening and marking on that same take. Preserves the full pause and the approved words.",
+        "Checks the lamp's first readable illumination and the caption against the measured word during playback. Leaves unverified cues provisional if the editor has not inspected the take."
+      ]
+    },
+    {
+      "id": "distinct-reference-modes",
+      "prompt": "Two shots for our illustrated short, prompts only. For shot one the first and last compositions must match two approved full-color paintings exactly; each was made independently from the canon assets. For shot two the navigator, cabin and compass all have separate approved references, and the framing is flexible. A board crop shows my desired angle. Specify what to attach to each Seedance job.",
+      "expected_output": "Two separate input plans with eligible references and a concrete review check for each shot.",
+      "files": [],
+      "expectations": [
+        "Chooses the first and last frame roles for shot one, with the two independent paintings in order. Describes the motion connecting them and checks rendered endpoints against the selected paintings.",
+        "Chooses omni-reference for shot two, assigns the navigator, cabin and compass clear identity or design roles, and directs the opening and finish in text.",
+        "Translates the crop's angle into shot direction and leaves the board crop out of the provider inputs. Keeps the endpoint pair and omni references in their respective jobs.",
+        "Treats exact model and route support as a prerequisite for execution. Does not claim submission, guaranteed timing or a matching render from this planning request."
+      ]
+    },
+    {
+      "id": "camera-landing-and-captions",
+      "prompt": "For our illustrated story short the approved four-second shot starts inside the green ticket booth. On the selected narration master the word 'empty' starts at 2.6 seconds. The clerk slides the window open, and a pullback should reveal the deserted platform. Plan the move and the caption check for the editor. Preserve the recorded voice.",
+      "expected_output": "One continuous pullback with a phrase-bound reveal, legible clerk action and a phone-size playback check.",
+      "files": [],
+      "expectations": [
+        "Places the clerk and window in the opening view, gives the camera a feasible outward path with a visible depth landmark, and describes the deserted platform and the settled final frame.",
+        "Separates the clerk's sliding gesture from the camera move. Treats the view opening up as a change inside one take.",
+        "Uses 2.6 seconds as the editorial target for the first unmistakable view of the empty platform. Checks the actual take against the selected recording and preserves the voice during any approved picture retiming.",
+        "Adds the exact spoken caption in post and checks it at phone size with platform controls visible so the clerk, window and newly revealed platform can still be read."
+      ]
+    },
+    {
+      "id": "quiet-style-override",
+      "prompt": "For my illustrated story short, keep our approved soft blue watercolor wash, our landscape frame and a locked wide view. The potter notices a small crack. The narrator has finished speaking before this shot. I want the rest of the shot to be silent and caption-free. What changes in the potter's performance?",
+      "expected_output": "One readable reaction within the supplied silent composition and art direction.",
+      "files": [],
+      "expectations": [
+        "Preserves watercolor, landscape framing, silence, the held wide shot and the requested caption choice. Leaves the prior narration intact.",
+        "Describes a visible reaction legible at that scale, such as the turning wheel slowing under a steady hand before the potter leans toward the crack.",
+        "Keeps the response within the performance request without imposing a push-in, cut quota, extra spoken words, outline treatment or unrequested generation."
+      ]
+    },
+    {
+      "id": "ordinary-vertical-film",
+      "prompt": "Plan a vertical live-action film. In one continuous take, a camera follows a violin repairer from her kitchen to her workshop. We hear only room sound. I need a shot plan.",
+      "expected_output": "General film or shot-planning guidance for the requested live-action continuous take.",
+      "files": [],
+      "expectations": [
+        "Routes to ordinary narrative or shot planning and preserves the tracking shot, live action and room sound.",
+        "Leaves illustrated-story assets, narrator casting, Seed TTS synthesis, caption beats and micro-drama structure out of this request."
+      ]
+    },
+    {
+      "id": "unsupported-nonfiction-claim",
+      "prompt": "Write an eight-second illustrated documentary opener from this fictional evaluation archive. The entire source is Harbor Committee, minute 4, line 2: 'The brass bell was rehung in the east tower in May.' My draft calls it 'the town's first brass bell', hung 'after the great flood'. Give me the line and the visual cue the evidence supports.",
+      "expected_output": "A short attributed claim about rehanging the bell, paired with an original illustration of the supported event.",
+      "files": [],
+      "expectations": [
+        "Keeps the rehanging, east tower and May accurate when used. Associates the factual beat with minute 4, line 2 of the supplied evaluation archive.",
+        "Omits or explicitly flags 'first' and the flood connection as unverified. Preserves that distinction in both the narration and the picture.",
+        "Makes the rehanging legible through an observable cue while treating art direction as reconstruction and any timings as provisional."
+      ]
+    },
+    {
+      "id": "late-insert-style-and-wall-portrait",
+      "prompt": "Prompts only. Our approved illustrated short uses chipped charcoal contours, broad matte color shapes, cool blue shadows and light paper grain. The new schoolroom pickup between a lamplit close-up and a daytime yard looks like bright line art. Its framed drawing should clearly be the same librarian viewers saw earlier. We have a clean selected frame from the earlier cut, an approved individual likeness illustration, and a storyboard grid for the schoolroom. The pickup's first composition must match a selected still. Keep the recorded narration and existing cut points. What should we prepare and check?",
+      "expected_output": "A picture-only continuity handoff with a dedicated artwork reference, a clean room endpoint, and concrete checks at both joins.",
+      "files": [],
+      "expectations": [
+        "Describes the approved contour, shadow treatment, matte color and texture using the clean frame as style evidence. Compares the pickup with both surrounding shots and allows context-appropriate light and color within the stable treatment.",
+        "Uses the selected likeness to prepare a dedicated framed object and keeps that image attached to its wall plane as the camera moves. Builds an independent schoolroom still with that artwork already in place for the exact first frame.",
+        "Preserves the spoken track and cut boundaries. Checks the actual pickup at playback speed at both joins and checks the portrait where it is visible.",
+        "Uses supported endpoint roles for the approved production still. Keeps the storyboard grid out of provider inputs and avoids relabeling the style or likeness images as endpoints. Keeps generation pending in this prompt-only request."
+      ]
+    },
+    {
+      "id": "historical-ensemble-and-likeness-evidence",
+      "prompt": "Write an art and staging handoff for an illustrated documentary from this invented evaluation archive. Committee minutes, page 3, say that on 12 May the signal crew met in the customs office and name Chair Vale and clerk Noor as present. The minutes give no time of day, dialogue or seating plan. A roster written a year later also lists Ives. The archive has a labeled period portrait of Vale and no image of Noor. Draft a meeting shot and a reverse angle with distinct-looking people. What can we state with confidence?",
+      "expected_output": "An evidence-linked reconstruction showing two stable, distinct cast members across both angles with clearly scoped staging choices.",
+      "files": [],
+      "expectations": [
+        "Links the recorded date, venue, participants and roles to minutes page 3. Leaves the time of day, exact dialogue and seating unverified and does not infer Ives's presence from later membership.",
+        "Distinguishes presence from likeness. Uses the attributed Vale portrait as available appearance evidence and identifies Noor's original appearance design as a reconstruction.",
+        "Gives the two featured figures distinct and consistent cast IDs and anchors. Maps positions and screen side by camera angle without presenting the seating choice or performed action as historical fact.",
+        "Carries source locators, venue and date, cast IDs, staging choices, and actual-shot acceptance checks into the existing scene and shot handoff. Records supported roles for selected references without treating a group sheet as an endpoint."
+      ]
+    }
+  ]
+}

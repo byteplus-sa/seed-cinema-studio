@@ -125,7 +125,7 @@
       "dependencies": [],
       "source_revision": "v0.8.141",
       "upstream_hash": "a277e9e46b3b5b8619639a353a4af3f46f8ae4f2e622ba802d5af730d135f410",
-      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlays: workflow skills and references/routes/ are not vendored; when the matched workflow is absent, SKILL.md section 4 asks the owner to vendor it through a reviewed change. SKILL.md drops the Remotion-port state row and the /figma domain row, replaces the route-contract read with a workspace overlay paragraph, changes the BRIEF.md row to execute a workflow only when vendored, replaces the `usage --json` requirement and the `npx hyperframes@latest upgrade` instructions with workspace overlay rules (no `usage`, no upgrade; the release is pinned), states that `publish` and the cloud commands run only on explicit user request, and points the skills-install ban at the production policy privacy environment. references/route-briefs.md and references/workflow-catalog.md point to the owner-vendoring rule instead of on-demand install. Upstream plugin-installation.md and plugin-cli.mjs are vendored because refreshed skills link them. Compare with upstream before re-vendoring. The upstream media-use skill is intentionally not installed; its pointers inside hyperframes* skills are unresolved and routing.md names the replacement route. Section 6 forbids `hyperframes open` and `catch-up` unless the user asks. Local portability overlay: preserve approved non-Latin copy, require licensed script-covering fonts, use explicit number locales and language-aware narration timing; retain upstream design and provenance."
+      "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlays: workflow skills and references/routes/ are not vendored; when the matched workflow is absent, SKILL.md section 4 asks the owner to vendor it through a reviewed change. SKILL.md drops the Remotion-port state row and the /figma domain row, replaces the route-contract read with a workspace overlay paragraph, changes the BRIEF.md row to execute a workflow only when vendored, replaces the `usage --json` requirement and the `npx hyperframes@latest upgrade` instructions with workspace overlay rules (no `usage`, no upgrade; the release is pinned), states that `publish` and the cloud commands run only on explicit user request, and points the skills-install ban at the production policy privacy environment. references/route-briefs.md and references/workflow-catalog.md point to the owner-vendoring rule instead of on-demand install. Upstream plugin-installation.md and plugin-cli.mjs are vendored because refreshed skills link them. Compare with upstream before re-vendoring. The upstream media-use skill is intentionally not installed; its pointers inside hyperframes* skills are unresolved and routing.md names the replacement route. Section 6 forbids `hyperframes open` and `catch-up` unless the user asks. Local portability overlay: preserve approved non-Latin copy, require licensed script-covering fonts, use explicit number locales and language-aware narration timing; retain upstream design and provenance. The workspace production routing section recognizes both narrated short formats and hands their authorized production to film-production after the creative handoff."
     },
     "hyperframes-animation": {
       "kind": "vendored",
@@ -199,6 +199,24 @@
       "upstream_hash": "7449da3952155e40e7d76fc29d4415b4030ab6f7f3ff9c3b94fa1b159cad46c4",
       "overlay_notes": "Vendored from github:heygen-com/hyperframes tag v0.8.141 (commit 4a335aa6a1daf7bea766d9bbacc0cb6d43b1ad46); previously CLI 0.8.38. upstream_hash and the lock computedHash are the sha256 of the unmodified upstream SKILL.md. Local overlay: a Workspace overlay paragraph and the Checking-your-work step use `studio_project.py check` instead of bare `hyperframes check`, route Studio feedback through storyboard comments and Ask agent / Copy to Agent read with `hyperframes preview --context --json` and `--selection --json`, and forbid `feedback`, `usage` and `open` unasked. The rest of the bundle matches upstream."
     },
+    "illustrated-story-short": {
+      "kind": "orchestrator",
+      "description": "Orchestrate original narrated shorts in an editorial illustration style. Use for illustrated story shorts, including Zelva-inspired briefs, with Seedream art, Seed TTS 3 narration and Seedance motion.",
+      "readme_summary": "Plan original shorts with Seedream character and location art, measured Seed TTS 3 narration and Seedance camera movement.",
+      "dependencies": [],
+      "source_revision": "workspace",
+      "upstream_hash": null,
+      "overlay_notes": null
+    },
+    "narrated-animated-short": {
+      "kind": "orchestrator",
+      "description": "Orchestrate original narration-first animated shorts across visual styles. Use when a premise, script, or recorded voiceover drives animated images, camera moves, and timed reveals with Seedream, Seedance, and Seed TTS 3. Hand authorized production to film-production for HyperFrames Studio delivery.",
+      "readme_summary": "Plan narration-first animated shorts across visual styles with measured cues, Seedream art, Seedance motion, and playback checks for style, camera and physics.",
+      "dependencies": [],
+      "source_revision": "workspace",
+      "upstream_hash": null,
+      "overlay_notes": null
+    },
     "media-review": {
       "kind": "leaf",
       "description": "Emergency CLI fallback for opening generated images or videos in macOS when Studio preview or the pre-Studio canvas is unavailable, or when the user explicitly requests an OS-native player. Never use it as production-stage review evidence: project workflows require the Studio stage-exit checks (or, for a pre-Studio canvas project with showcase.json, the showcase-html freshness check).",
@@ -257,6 +275,15 @@
       "kind": "leaf",
       "description": "Write Roblox-style narration and generate it with Seed TTS 3. Use for Roblox-style shorts, animations, storytimes, and \u201cIn this town\u201d voiceovers, including script handoff, a voice test in this style, or speech using the bundled reference or an authorized voice.",
       "readme_summary": "Write Roblox-style narration and generate it with Seed TTS 3 through a compatible MCP connection. Includes a reusable MP3 reference and a script handoff at 1.05\u00d7.",
+      "dependencies": [],
+      "source_revision": "workspace",
+      "upstream_hash": null,
+      "overlay_notes": null
+    },
+    "story-short-voice": {
+      "kind": "leaf",
+      "description": "Write and synthesize brisk, expressive narration for original story shorts with Seed TTS 3. Use for a story-short voiceover, a tagged performance revision, a voice audition in this style, or an authorized narration reference. Covers standalone narration for illustrated and animated shorts.",
+      "readme_summary": "Write and synthesize expressive short-story narration with Seed TTS 3 using authorized voices, a reusable example script, and a 1.12\u00d7 starting pace.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

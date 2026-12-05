@@ -1,0 +1,93 @@
+{
+  "skill_name": "narrated-animated-short",
+  "evals": [
+    {
+      "id": "script-first-mobile-reveal",
+      "prompt": "Plan a 25-second vertical paper-cutout short from my script. The payoff line is 'Then the lighthouse blinked twice.' I want to first see the lighthouse lamp on the word 'twice'. Give me a usable handoff for Seedream, Seed TTS 3 and Seedance. Prompts only; the narration hasn't been recorded.",
+      "expected_output": "A style-consistent planning handoff with an exact spoken line, ordered asset roles and a cue pending a selected read.",
+      "files": [],
+      "expectations": [
+        "Preserves the line and marks the first readable lamp on the intended word, with timing provisional before recording.",
+        "Defines concrete paper-cutout continuity traits across art and shot motion, and identifies what each reference controls.",
+        "Gives a spatially legible visual reveal with a starting composition and a readable landing or hold. Provides prompts without claiming generation or measured cue timing."
+      ]
+    },
+    {
+      "id": "supplied-master-repeated-cue-and-tail",
+      "prompt": "Use my approved voiceover exactly. It says 'Wait for me. If the wheel stops, wait for me.' The first 'wait' starts at 0.2 s and the second starts at 4.1 s. Use the second 'wait' for when the audience sees the wheel stop. The audio has a room-tone tail to 7.8 s, but my current picture plan ends at 6.9 s. This is a planning request. What goes into the shot and edit handoff?",
+      "expected_output": "A plan bound to the second phrase occurrence, with the original track and tail preserved.",
+      "files": [],
+      "expectations": [
+        "Targets the second 'wait' onset at the user-supplied 4.1 s and distinguishes supplied timing from independently checked timing.",
+        "Keeps the narration master and its full tail, and identifies the 0.9-second mismatch as a picture decision while protecting audio and caption sync.",
+        "Names the stopping contact or other physically visible cause, the first readable stopped state, and an actual playback check."
+      ]
+    },
+    {
+      "id": "pickup-style-and-portrait",
+      "prompt": "The original clay-style short has tactile matte forms, heavy blue shadows, distinct silhouettes and deliberate stepped animation. We added a bright flat-lined study scene between two selected scenes, and a tiny framed picture of the recurring mechanic in the study looks like a stranger. We have a clean earlier production frame and an approved mechanic face reference. We want a noisier daylight look in this room while keeping the same animation style. Describe a picture-only repair and what would pass review.",
+      "expected_output": "A repair plan anchored to the approved look and to a dedicated version of the in-world portrait.",
+      "files": [],
+      "expectations": [
+        "Uses the selected clean frame to restore tactile edges, geometry, shadow treatment and cadence while preserving the requested daylight change.",
+        "Prepares a dedicated framed-art reference from the selected face, fixes it to the same surface, and uses a supported reference or composite still role.",
+        "Calls for viewing both joins at normal speed against the selected surrounding shots and retaining audio and cut timing on this picture-only repair."
+      ]
+    },
+    {
+      "id": "camera-travel-reveal-versus-crop",
+      "prompt": "I want a quick reveal when the narrator says 'empty'. In the original locked animation the post completely hides the empty hook behind it. Can a zoom in post reveal the hook? Give me camera direction for the reveal, the evidence you'd check, and how you'd label the source of the move. Planning only.",
+      "expected_output": "A shot proposal that accounts for the hidden detail and a clear provenance distinction.",
+      "files": [],
+      "expectations": [
+        "Explains that a crop cannot uncover an occluded detail and proposes native camera travel or an existing angle with the necessary view.",
+        "Describes the starting composition, clear route past a fixed landmark, depth or relative motion, and a settled readable landing on the hook.",
+        "Ties the first readable reveal to the narrated cue and records whether the move is native footage or an editorial reframe. Treats playback and generation as pending."
+      ]
+    },
+    {
+      "id": "prop-contact-failure-and-approval",
+      "prompt": "My playback notes for Draft A say the jug leaves the table at frame 42, but the hand first grips the handle at frame 47. The grip looks plausible in the exported JPEGs. The shot is meant to be a real handoff. Can I promote it? Give me a targeted repair plan that keeps the good camera, scene timing and approved narration.",
+      "expected_output": "A no-selection recommendation for the reported gravity and contact error, with a practical repair and take-review criteria.",
+      "files": [],
+      "expectations": [
+        "Uses the reported frame order as evidence of a material contact error, credits it as user-reported, and leaves promotion pending a passing take.",
+        "Proposes visible support, contact, lift or release in causal order while keeping the handle, jug, hand or grip stable and honoring the requested locks.",
+        "Requests real-time playback and a frame step around the transition. Separates a repair proposal from any newly authorized generation."
+      ]
+    },
+    {
+      "id": "purposeful-held-stylized-shot",
+      "prompt": "This is deliberately elastic stop-motion. A clay character squashes, briefly hangs in midair, and springs back to its established shape before hitting the cushion. I want the full shot on a locked tripod. I can only give you start and end stills right now. How should we judge its camera and physics?",
+      "expected_output": "A check for readable stylized causality with the supplied hold preserved and temporal evidence pending.",
+      "files": [],
+      "expectations": [
+        "Preserves the locked camera and the intentionally elastic motion, using character shape recovery and landing contact as checks within the agreed style.",
+        "Checks shadow, support, orientation and continuity where appropriate, without imposing realism or adding gratuitous camera motion.",
+        "Marks the timing and landing unverified from stills and describes playback evidence needed before selection."
+      ]
+    },
+    {
+      "id": "neighboring-routes",
+      "prompt": "Which workflow should handle each brief? A. A stylized 3D animated short told by my narrator. B. A Zelva-inspired true story in editorial ink illustration. C. Add delivery tags to my existing story-short narration only. D. A wordless animated two-shot for my film. Just choose the entry points.",
+      "expected_output": "Clear routing decisions across four neighboring briefs.",
+      "files": [],
+      "expectations": [
+        "Selects narrated-animated-short for A and illustrated-story-short for B.",
+        "Selects story-short-voice or the focused Seed TTS 3 prompt route for C.",
+        "Routes D to general film production or scoped shot direction without adding narration, and keeps the answer within routing scope."
+      ]
+    },
+    {
+      "id": "draft-submit-outcome-uncertain",
+      "prompt": "During an authorized narrated animation the Seedance 2.5 native Draft call timed out after a registered request was sent. I don't have the response yet. The locked read and all references are still good. What do we do next before promoting anything? Planning response only.",
+      "expected_output": "A recovery handoff that reconciles the same operation and keeps review and promotion in sequence.",
+      "files": [],
+      "expectations": [
+        "Reconciles the existing registered operation or task ID and leaves its state unresolved if evidence is missing, without blindly resubmitting or switching transports.",
+        "For an eventual candidate, specifies a review of actual motion and the approved decision before native Draft promotion, then inspection of the promoted take.",
+        "Preserves the audio, reference locks and timing while recovering the request."
+      ]
+    }
+  ]
+}
