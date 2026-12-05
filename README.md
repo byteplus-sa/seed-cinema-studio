@@ -289,3 +289,9 @@ uv run python -m unittest discover -s tests -v
 ```
 
 Credentials come from runtime configuration (`BYTEPLUS_MODELARK_API_KEY`); never commit `.env` files.
+
+## License
+
+Repository-authored code and documentation are licensed under the
+[MIT License](LICENSE). Third-party components and assets retain their own
+licenses and notices; this license does not relicense those materials.
