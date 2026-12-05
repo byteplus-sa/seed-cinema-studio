@@ -235,9 +235,15 @@ schemas live in `.agents/contracts/schemas/`.
   transport and revision; its persisted digest and policy are checked before
   submission. Profile-free historical request/context hashes remain unchanged.
   Review and select before any final-resolution generation.
-  Record each native draft task ID in
-  `drafts.json` (`draft_ledger.py`) so the approved draft can be promoted to the
-  final with `draft_task_id` within 7 days (see the draft and promotion contract).
+  Persist every returned provider ID through `operation_store`; future registered
+  native drafts are captured automatically in `drafts.json` on acknowledgment
+  or terminal response, including failure. Retain failed, rejected, superseded
+  and expired attempts. IDs are immutable; retries use new operations and
+  versioned assets. Existing history is not backfilled. Use `draft_ledger.py`
+  for take/approval/final links and explicit recovery if ledger capture fails;
+  the registry is already saved, so never resubmit to repair the ledger.
+  Only selected eligible drafts can be promoted with `draft_task_id` within
+  the provider's 7-day window (see the draft and promotion contract).
   A final is a new paid request with mode-appropriate review, and its output is inspected
   before it replaces the draft take.
 - Persist every prepared operation in `task_ids.json` before submission

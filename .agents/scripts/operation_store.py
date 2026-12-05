@@ -17,6 +17,7 @@ from typing import Any
 from budget_report import cancelled_before_submission
 from ruamel.yaml.error import YAMLError
 from validate_request import (
+    native_task_identity_supported,
     operational_context,
     parse_frontmatter,
     prepared_evidence_findings,
@@ -166,10 +167,26 @@ def _replace_registry(path: Path, document: dict[str, Any]) -> None:
     identifiers = [record["operation_id"] for record in document["tasks"]]
     if len(identifiers) != len(set(identifiers)) or not set(previous).issubset(identifiers):
         raise ValueError("Registry writes must preserve unique operation history")
+    new_drafts = []
     for record in document["tasks"]:
         existing = previous.get(record["operation_id"])
         if existing == record:
             continue
+        task_id = record["provider_task_id"]
+        if task_id is not None and (existing is None or existing["provider_task_id"] is None):
+            if not task_id.strip():
+                raise ValueError("A provider task identity must not be blank")
+            if sum(task["provider_task_id"] == task_id for task in document["tasks"]) != 1:
+                raise ValueError("A provider task identity must belong to one operation")
+        if (
+            existing is not None
+            and (
+                existing["provider_task_id"] is None
+                or existing["submission_status"] not in ("acknowledged", "terminal")
+            )
+            and native_task_identity_supported(record)
+        ):
+            new_drafts.append(record)
         if record["provider_status"] == "cancelled_before_submission":
             if existing is None:
                 raise ValueError("Cancellation requires an existing prepared operation")
@@ -228,6 +245,20 @@ def _replace_registry(path: Path, document: dict[str, Any]) -> None:
             os.close(directory)
     finally:
         temporary.unlink(missing_ok=True)
+    if new_drafts:
+        import draft_ledger
+
+        for record in new_drafts:
+            try:
+                draft_ledger._record_draft(
+                    path.parent, record["asset_id"], record["operation_id"],
+                    record["provider_task_id"], draft_ledger.today(), None, None, None,
+                )
+            except (ValueError, KeyError, TypeError, OSError) as error:
+                raise ValueError(
+                    f"Registry saved for {record['operation_id']}; draft ledger capture failed: "
+                    f"{error}. Recover with draft_ledger.py record; do not resubmit"
+                ) from error
 
 
 def require_current_approval_contract(

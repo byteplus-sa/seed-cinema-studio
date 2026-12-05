@@ -404,13 +404,26 @@ def _record_draft(
     return entry
 
 
+def task_state(task: dict[str, Any] | None) -> dict[str, Any]:
+    return {
+        key: (task or {}).get(key) for key in (
+            "operation_id", "provider_task_id", "submission_status",
+            "provider_status", "review_status",
+        )
+    }
+
+
 def report(project: Path, on: date) -> list[dict[str, Any]]:
+    registry = read_json(project / REGISTRY_FILE, {"tasks": []})
     rows = []
     for entry in read_ledger(project)["drafts"]:
         status = effective_status(entry, on)
         remaining = days_left(entry, on)
+        task = registry_task(project, entry["operation_id"])
         rows.append(
             {
+                **task_state(task),
+                "operation_id": entry["operation_id"],
                 "asset": entry["asset"],
                 "draft_task_id": entry["draft_task_id"],
                 "status": status,
@@ -418,6 +431,10 @@ def report(project: Path, on: date) -> list[dict[str, Any]]:
                 "expiring_soon": status in ("drafted", "approved")
                 and remaining <= EXPIRY_WARNING_DAYS,
                 "final_operation_id": entry["final_operation_id"],
+                "promotion_attempts": [
+                    task_state(final) for final in registry["tasks"]
+                    if final.get("params", {}).get("draft_task_id") == entry["draft_task_id"]
+                ],
             }
         )
     return rows

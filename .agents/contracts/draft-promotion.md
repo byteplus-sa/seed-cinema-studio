@@ -38,17 +38,50 @@ result as capability evidence.
 
 1. Prepare and register the Draft as its own operation (`prepare_request.py
    --register`) with params `draft: true` and `resolution: "480p"`. Save the
-   acknowledged provider task ID in the registry at once (`provider_task_id`).
-2. Add the Draft to `projects/<project>/drafts.json` with `draft_ledger.py record`.
-   Each entry holds the shot or asset, the Draft operation ID, the **draft task
-   ID**, the prompt and request hashes, the take file, the submission date, the
-   expiry (submission date plus 7 days), a status and, later, the final operation.
-3. Status moves `drafted` to `approved` (the Draft passed review and a mode-valid
+   returned provider task ID at once through `operation_store.transition_operation`
+   (`provider_task_id`). Never edit registry JSON directly.
+2. For future registered attempts, the registry writer automatically adds the
+   native 480p Draft to `projects/<project>/drafts.json` on first acknowledgment
+   or terminal response with an ID, including failed responses. Revision-checked
+   registry updates also capture a late first ID on a terminal operation.
+   Capture copies the registered asset/operation, **draft task ID**, prompt/request
+   hashes and any context/execution profile. It starts as `drafted`, with no take
+   or final operation; it does not imply success, selection or approval.
+3. Use `draft_ledger.py record` to attach the take, record a valid approval or
+   link the final. Automatic capture uses the UTC acknowledgment date and the
+   existing date-based seven-day expiry. It does not rewrite dates on polling.
+   Delayed acknowledgment is not evidence of the provider's creation time:
+   verify the actual provider deadline before promotion, especially across days.
+   Existing acknowledged IDs are not backfilled. Historical adoption stays
+   manual with `record --submitted YYYY-MM-DD` using the actual submission date,
+   never today's date merely because the job was recovered today.
+4. Status moves `drafted` to `approved` (the Draft passed review and a mode-valid
    selection) to `promoted` (a final operation exists). A Draft past its expiry
-   that was never promoted is `expired`.
-4. Keep the ledger in step with the registry: the registry is authoritative for
+   that was never promoted is reported as `expired`, without deleting history.
+5. Keep the ledger in step with the registry: the registry is authoritative for
    provider IDs and submission state, the ledger for expiry and promotion state.
-   `draft_ledger.py list` reports both and flags Drafts about to expire.
+   `draft_ledger.py list` reports provider/review states and all registered
+   `promotion_attempts` linked by `params.draft_task_id`, including unsuccessful
+   finals. These are observations, not promotion authorization.
+
+### Retention And Recovery
+
+- **Retain every returned ID**, not just the selected take. Failed, cancelled,
+  rejected, superseded and expired attempts remain in the registry and ledger.
+  Provider state, review state and ledger state are separate; do not add ad hoc
+  ledger statuses or remove an entry because it is no longer useful.
+- A returned provider ID cannot be cleared, replaced or assigned to another
+  operation. A retry or changed prompt needs a separately authorized operation
+  and versioned asset identity. Preserve the old request, ID and result.
+  Unknown acceptance requires recovery of that operation, not another submission.
+- Registry persistence precedes ledger capture under the existing writer lock.
+  **The two files are not one atomic transaction.** If capture fails or the
+  process stops between writes, the registry retains the ID. Inspect it, repair
+  the ledger problem and use `draft_ledger.py record` with the registered asset,
+  operation, provider ID and actual submission date. Do not resubmit, reset the
+  registry or delete unrelated ledger entries. Polling does not backfill history.
+- Retention cannot extend provider availability. Expired, failed or unselected
+  drafts remain auditable but cannot be promoted merely because their IDs exist.
 
 ## Promoting a Draft
 
@@ -70,6 +103,11 @@ result as capability evidence.
    through a second transport.
 4. Save the final's provider task ID, run `draft_ledger.py record` to mark the
    Draft `promoted` with the final operation ID, and download the final.
+   The final's ID never replaces the source draft ID. `promoted` records a
+   linked attempt, not a successful or approved final. The existing singular
+   `final_operation_id` is immutable; this retention change does not authorize
+   replacing it or retrying a linked promotion. A new native Draft and final
+   require their own authorization when that existing gate blocks reuse.
 5. Inspect the final output (picture, audio, timing) before it replaces the Draft
    take in Studio; a promotion does not skip QA, and a different output is a new
    take with its own selection.

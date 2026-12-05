@@ -465,6 +465,7 @@ class ScopedLifecycleTests(unittest.TestCase):
     def test_late_native_history_requires_original_request_digest(self):
         request = self.request()
         self.complete(request, "known")
+        before = (self.root / "drafts.json").read_bytes()
         path = self.root / "task_ids.json"
         registered = operation_store.read_registry(path)
         registered["tasks"][0]["params"]["duration"] = 9
@@ -474,7 +475,7 @@ class ScopedLifecycleTests(unittest.TestCase):
                 self.root, request["asset_id"], request["operation_id"], "known",
                 date(2026, 10, 19),
             )
-        self.assertFalse((self.root / "drafts.json").exists())
+        self.assertEqual((self.root / "drafts.json").read_bytes(), before)
 
     def test_scoped_draft_status_cannot_invent_approval_or_promotion(self):
         request = self.request()
