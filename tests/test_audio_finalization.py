@@ -30,7 +30,7 @@ class AudioPolicyTests(unittest.TestCase):
         self.assertNotIn("pad short audio", text)
 
     def test_no_mandatory_carve_or_muted_source_policy(self):
-        audio = (ROOT / ".agents/skills/hyperframes-audio/SKILL.md").read_text()
+        audio = (ROOT / ".agents/skills/hyperframes/references/mixing.md").read_text()
         self.assertNotIn("Carve by default", audio)
         self.assertNotIn("required whenever music plays under a voice", audio)
         self.assertIn("explicitly requested", audio)

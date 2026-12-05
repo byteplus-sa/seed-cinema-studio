@@ -57,12 +57,12 @@ class CinemaRoutingTests(unittest.TestCase):
         self.assertIn("microdrama-story-formats", microdrama)
         self.assertIn("to-be-continued card", microdrama)
 
-    def test_hyperframes_overlay_precedes_upstream_state_and_intake(self):
+    def test_hyperframes_overlay_precedes_upstream_composition_and_intake(self):
         document = read_document(".agents/skills/hyperframes/SKILL.md")
         self.assertIn("## Workspace production routing", document)
         self.assertLess(
             document.index("## Workspace production routing"),
-            document.index("## 1. Start from project state"),
+            document.index("## Composition capability"),
         )
         self.assertNotRegex(document, r"\|\s*[^|\n]*\|\s*`/general-video`")
         self.assertNotIn("always executes in `/general-video`", document)

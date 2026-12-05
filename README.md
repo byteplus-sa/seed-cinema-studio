@@ -209,6 +209,19 @@ a local bundle. Loading the skill does not configure or connect an MCP server.
 
 Edit skills only under `.agents/skills/`.
 
+HyperFrames skills follow **v0.10.15**, consolidated into `hyperframes`,
+`hyperframes-cli` and `hyperframes-registry`. Composition, motion, look,
+runtimes, Studio and scoped mixing guidance now live under `hyperframes`.
+Selective audio helpers remain local; `media-use` is not installed.
+The renderer and `studio_project.py` remain pinned to **0.8.141**.
+New documentation does not establish support on that runtime; verify features
+before use. The upstream launcher's 0.9.80 security floor remains intact and
+is not Cinema's execution path. Read the
+[workspace overlay](.agents/skills/hyperframes/references/workspace-overlay.md)
+and [vendor provenance](.agents/skills/hyperframes/references/vendor-provenance.md).
+Cinema production owners, canonical briefs, native audio, privacy controls,
+creative freedom and existing production assets are unchanged.
+
 | Skill | Summary |
 |---|---|
 | **acting-direction** | Plan character intentions, listening and performance beats before shot design; prompt-only direction, with no generation or take approval. |
@@ -224,15 +237,9 @@ Edit skills only under `.agents/skills/`.
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
 | **film-production** | General narrative orchestrator for cinematic shorts, films, shows and custom production, with scoped Studio edits and preserved legacy workflows. |
 | **html-graphic-render** | Author and render exact-size static posters, cards, product grids, UI, and transparent overlays from one project-local HTML entrypoint with CSS/SVG dependencies, exact-copy checks, and schema-valid provenance. |
-| **hyperframes** | HyperFrames entry point with local narrative routing to film-production, preserved micro-drama workflows, and composition/editing domains; no workflow installation. |
-| **hyperframes-animation** | Atomic motion rules, multi-phase scene blueprints, transitions, and the seven runtime adapters (GSAP, Lottie, Three.js, Anime.js, CSS, WAAPI, TypeGPU). |
-| **hyperframes-audio** | Mixing audio already placed in a composition — fades, crossfades, ducking, effect chains, automation envelopes, and submix buses. |
-| **hyperframes-cli** | HyperFrames CLI development loop — init, add, catalog, capture, lint, check, snapshot, and render workflows, run through the pinned workspace entry. |
-| **hyperframes-core** | Composition contract for renderable HTML video — timing data-attributes, clips, tracks, sub-compositions, variables, determinism rules, and validation. |
-| **hyperframes-creative** | Non-animation creative direction — design specs, palettes, typography, narration, beat planning, audio-reactive visuals, and brand style. |
-| **hyperframes-keyframes** | Seek-safe 2D/3D keyframes — punch-ins, camera moves, Ken Burns, match-cut handoffs, masks, SVG morph/draw, and runtime-specific APIs. |
-| **hyperframes-registry** | Search, install, and wire hosted registry blocks and components into compositions before hand-building named visuals. |
-| **hyperframes-studio** | Working with a person in HyperFrames Studio — when a message asks for a change at all, how a new film is planned and built, and timeline layout conventions with safe zones; the final gate runs through studio_project.py check. |
+| **hyperframes** | Consolidated composition, motion, design, Studio layout and scoped audio editing; Cinema production remains with film-production or explicit micro-drama. |
+| **hyperframes-cli** | HyperFrames checks, snapshots, previews, renders and diagnostics through the pinned workspace wrapper; verify newer features before use. |
+| **hyperframes-registry** | Find and wire registry blocks and components, verify compatibility with the pinned renderer, and keep search-miss reports local. |
 | **illustrated-story-short** | Plan original shorts with Seedream character and location art, measured Seed TTS 3 narration and Seedance camera movement. |
 | **narrated-animated-short** | Plan narration-first animated shorts across visual styles with measured cues, Seedream art, Seedance motion, and playback checks for style, camera and physics. |
 | **media-review** | Emergency OS-player fallback when the required HTML/browser review surface is unavailable. |

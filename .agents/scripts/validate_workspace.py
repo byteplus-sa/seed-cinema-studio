@@ -18,6 +18,8 @@ from ruamel.yaml.error import YAMLError
 RETIRED_SKILLS = frozenset({
     "seedance-prompt-20", "seedance-prompt-25",
     "seedance-object-swap", "seedance-motion-recast", "seedance-restyle",
+    "hyperframes-core", "hyperframes-animation", "hyperframes-keyframes",
+    "hyperframes-creative", "hyperframes-studio", "hyperframes-audio",
 })
 
 

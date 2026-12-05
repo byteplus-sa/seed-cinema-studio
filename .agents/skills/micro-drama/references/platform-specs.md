@@ -59,7 +59,7 @@ platform before treating it as accepted.
 | Codec compatibility | H.264 masters, because some platforms play HEVC poorly | [production recipe](production-recipe.md) |
 | Audio | Native audio preserved unchanged; no default loudness target or processing. A requested delivery specification scopes any approved correction | [production recipe](production-recipe.md) |
 | Captions | Generated footage stays text-free; titles, cards and subtitles are added in post, with a sidecar per language named `<master-stem>.<language-code>.srt` | [micro-drama entrypoint](../SKILL.md), [production recipe](production-recipe.md) |
-| Safe margins | Everything visible stays inside the action-safe box (90% of the frame, 5% inset per edge); captions and key content stay inside the title-safe box (80%, 10% inset per edge) | [hyperframes-studio](../../hyperframes-studio/SKILL.md) section 4 |
+| Safe margins | Everything visible stays inside the action-safe box (90% of the frame, 5% inset per edge); captions and key content stay inside the title-safe box (80%, 10% inset per edge) | [HyperFrames Studio conventions](../../hyperframes/SKILL.md#keep-it-editable) |
 | Final files | Only `studio_project.py render` produces the delivered master; post work made elsewhere is placed in Studio and rendered | [production policy](../../../contracts/production-policy.md) |
 
 The Studio safe boxes are generic broadcast-style margins. They are not the

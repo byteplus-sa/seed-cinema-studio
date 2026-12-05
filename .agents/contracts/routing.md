@@ -24,7 +24,10 @@ recorded, authorized change before production continues.
 | Unspecified production format | `film-production`; develop a general brief, never assume micro-drama |
 
 The local `hyperframes` entry point follows the format routes above.
-Its domain skills own composition, editing and rendering.
+Its consolidated references cover composition, motion, design, Studio layout
+and explicitly scoped mixing; `hyperframes-cli` and `hyperframes-registry`
+remain separate capabilities. Follow its workspace overlay before upstream
+recipes; the skills release does not change the pinned renderer.
 Do not install `general-video` to make a narrative route resolve. Independent
 prompt-only or storyboard-only requests still use their specialist, not a full
 production lifecycle. Only explicit micro-drama selects
