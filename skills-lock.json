@@ -206,7 +206,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-camera-presets/SKILL.md",
-      "computedHash": "daec68c2853f4fde6448f3e27958c1a264d2e1a0e1eaaeff1d13f3081353fa02"
+      "computedHash": "a1f31b7e53be6daa92c570eb620dc29c4fdcade69c3c75f354a1076026f216fe"
     },
     "seedance-fight-choreography": {
       "source": "./local",

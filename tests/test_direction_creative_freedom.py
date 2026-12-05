@@ -72,7 +72,10 @@ class DirectionCreativeFreedomStaticTests(unittest.TestCase):
             self.assertIn(concept, text)
 
     def test_camera_templates_parameterize_pace_and_preserve_quiet_styles(self):
-        text = normalized(SKILLS / "seedance-camera-presets/SKILL.md")
+        camera_dir = SKILLS / "seedance-camera-presets"
+        text = " ".join(
+            normalized(path) for path in sorted(camera_dir.rglob("*.md"))
+        )
         for name in ("pan left", "pan right", "dolly in", "dolly out"):
             match = re.search(rf"\| {name} \| ([^|]+)", text)
             if match is None:

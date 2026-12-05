@@ -2,7 +2,7 @@
 
 The value-first hook and claim defaults apply only when the brief explicitly
 selects launch or promotional content. Narration, a story, a PR, an explainer
-or a `/general-video` route alone does not select this structure. Music-led
+or a generic video route alone does not select this structure. Music-led
 pieces, source-preserving recuts and presenter-owned slides retain their own
 structure, as do narrative films and custom stories.
 
