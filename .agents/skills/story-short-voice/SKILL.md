@@ -23,7 +23,7 @@ Listen to the saved audition and note the hook's pace, where the emotion turns, 
 
 For an audio request, discover the connected model and verify that the tool supports Seed TTS 3, native speed, and audio delivery the client can save or attach. Use `dola-seed-tts-3.0` where the tool accepts a model. Reuse the customer's compatible, authorized `voice_id`. When a new voice ID is needed, see [Seed TTS 3 setup](references/seed-tts-3.md) for enrollment and the request mapping.
 
-Submit one synthesis with the approved words, the selected voice, and `voice_settings.speed` set to `1.12` or the requested override. Save the audio and check playback, wording, and measured duration. For a tag-only revision, carry over the existing voice and synthesis settings. For a job-based server, follow the existing job to completion. If delivery is uncertain, retain its identifiers and reconcile that request before any retry.
+Submit one synthesis with the approved words and selected voice. Set `voice_settings.speed` to the requested or approved speed and use `1.12` when pace is open. Save the audio and check playback, wording, and measured duration. For a tag-only revision, carry over the existing voice and synthesis settings. For a job-based server, follow the existing job to completion. If delivery is uncertain, retain its identifiers and reconcile that request before any retry.
 
 When asked to make a reusable voice reference, produce a short, clean spoken clip with an original script and a matching plain transcript. Use 24 kHz mono PCM WAV when the available tools support it. This [example script](assets/voice-reference.txt) shows the target length and delivery.
 

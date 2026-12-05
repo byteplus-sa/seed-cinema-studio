@@ -192,7 +192,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/story-short-voice/SKILL.md",
-      "computedHash": "926f3faf292104af40027666e340eb14779922fb7d6e112e0eba75a0adf916fc"
+      "computedHash": "5887af6859638fa345f6feea732b85b190f2e44a54e3d8d08af2aaa600b76f7b"
     },
     "seed-audio-prompt": {
       "source": "./local",
