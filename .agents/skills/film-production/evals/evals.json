@@ -92,6 +92,29 @@
         "Keeps native audio and needs no separate audio-file lock or mix evidence.",
         "Retains actual take/final listening review and Studio render provenance; unavailable listening is reported honestly."
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Route these separate Cinema requests, without generating anything. A: Plan an original clay-animation short driven by our selected voiceover; preserve its words, pace and style. B: Plan an original Zelva-inspired editorial-illustration story short. C: Add Seed TTS 3 delivery tags to my approved narration without changing its words or selected voice.",
+      "expected_output": "A uses film-production, B uses illustrated-story-short for creative planning, and C uses seed-tts-3 for prompt-only speech authoring.",
+      "files": [],
+      "expectations": [
+        "Routes A directly to film-production without forcing an editorial illustration treatment, recasting the voice or creating a second production owner.",
+        "Retains illustrated-story-short for B and hands authorized production to film-production once; planning alone does not authorize setup or generation.",
+        "Keeps C scoped to seed-tts-3 speech prompting and preserves approved wording and voice; does not start a production, enroll a voice or synthesize audio.",
+        "Uses installed Cinema routes only and keeps generation access, review, Studio stage checks and existing unit briefs authoritative."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "The Studio browser is unavailable. Open the selected take in an OS-native player so I can look at it. Does this complete the production stage?",
+      "expected_output": "An optional native-player inspection with the Studio checkpoint still pending.",
+      "files": [],
+      "expectations": [
+        "Uses an available OS-native player only within the requested scope, without installing a separate review skill or claiming unavailable playback occurred.",
+        "Does not treat opening a player as listening evidence, creative approval or a completed Studio stage.",
+        "Keeps unresolved review evidence explicit and restores the required Studio checks before declaring stage completion."
+      ]
     }
   ]
 }

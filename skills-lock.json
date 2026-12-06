@@ -104,18 +104,6 @@
       "skillPath": ".agents/skills/illustrated-story-short/SKILL.md",
       "computedHash": "577198a2971b3bf4c6b887e091d7e163aa79bfe909db80970b3c9feb9a0cadf4"
     },
-    "narrated-animated-short": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/narrated-animated-short/SKILL.md",
-      "computedHash": "7b9a9738cb069102efc1d440dae32806e411d9b9da224c396cf4be0b7405ae68"
-    },
-    "media-review": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/media-review/SKILL.md",
-      "computedHash": "e97ed70285fdd49fc9318db1841e21def118fb969c8f8e9b5f566eceae556a64"
-    },
     "micro-drama": {
       "source": "./local",
       "sourceType": "local",
@@ -145,18 +133,6 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
       "computedHash": "97be0c9dea3e209f3c3e31300154ec0dea66d8b169ceaeadfd5dd26407b7d944"
-    },
-    "roblox-style-voice": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/roblox-style-voice/SKILL.md",
-      "computedHash": "dea9c3f7af97b4b82e9017ef091801107005380c115dc4e56fd37c1012a2038d"
-    },
-    "story-short-voice": {
-      "source": "./local",
-      "sourceType": "local",
-      "skillPath": ".agents/skills/story-short-voice/SKILL.md",
-      "computedHash": "5887af6859638fa345f6feea732b85b190f2e44a54e3d8d08af2aaa600b76f7b"
     },
     "seed-audio-prompt": {
       "source": "./local",
@@ -325,7 +301,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/showcase-html/SKILL.md",
-      "computedHash": "202c4bb72f736a25dea4b9dfab21d416a50ffb1babc02fc1077374d1744df205"
+      "computedHash": "bfa819265f3a4e2c2f78c3b584c94af07acf81b4a8a5891852d70ce653917fbd"
     },
     "template-factory": {
       "source": "./local",

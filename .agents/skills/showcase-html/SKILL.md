@@ -45,9 +45,9 @@ grid view.
 
 Do **not** use for Lark/Feishu documents. For composing the side-by-side/grid
 video itself, use `ffmpeg`.
-The production canvas is required for project workflows. `media-review` is only
-an unavailable-browser or explicitly requested OS-player fallback and never
-satisfies a production stage checkpoint.
+The production canvas is required for pre-Studio canvas project workflows.
+An OS-native player is only an unavailable-browser or explicitly requested
+fallback and never satisfies a production stage checkpoint.
 
 ## The data-driven model
 
@@ -314,8 +314,9 @@ step with `template.html`.
 Use `--quick` for ad-hoc files, or optionally for a Studio project's elements,
 audio and candidate takes (write it under `projects/<project>/review/`, never at
 the project root). A pre-Studio canvas project's review uses its persistent
-production canvas so the result remains part of lifecycle state. `media-review` remains an emergency or explicitly requested OS-player
-fallback.
+production canvas so the result remains part of lifecycle state. An OS-native
+player remains an unavailable-browser or explicitly requested fallback, never
+a replacement for the required checkpoint.
 
 ## Section recipes
 

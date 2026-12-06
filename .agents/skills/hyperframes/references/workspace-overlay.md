@@ -52,8 +52,9 @@ The [Cinema routing overlay](../SKILL.md#workspace-production-routing) applies
 before upstream intake and work-loop recipes, including direct reference use.
 `film-production` owns general narrative and unspecified production formats;
 explicit `micro-drama` retains its selected workflow. `illustrated-story-short`
-and `narrated-animated-short` hand authorized production to `film-production`
-once, after creative planning. Aspect and duration never choose micro-drama.
+hands authorized production to `film-production` once, after creative planning.
+Other narration-led animated shorts use `film-production` directly, preserving
+the selected style and narration. Aspect and duration never choose micro-drama.
 
 `project.md` and validated `production.json` unit briefs own intent.
 Unit `BRIEF.md` is a generated, hash-bound adapter; reconcile modifications

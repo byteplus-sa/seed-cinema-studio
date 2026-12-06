@@ -210,9 +210,9 @@ timeline: a pre-assembled master cannot stand in for its shots, and titles,
 overlays and registry blocks are extra compositions beside the shot frames. A
 render is discarded when the Studio tree changes while it runs. Open the project
 in Studio for visual review and keep its preview server on loopback. A missing, stale or failing
-project leaves the stage incomplete. `media-review` is an OS-player fallback
-only when the browser is unavailable or explicitly requested; it never replaces
-the stage checkpoint.
+project leaves the stage incomplete. An OS-native player is a fallback only
+when the browser is unavailable or explicitly requested; it never replaces the
+stage checkpoint. Record unavailable review evidence as unresolved.
 
 ## Explicit Editorial Snapshots
 

@@ -20,7 +20,7 @@ operation; questions and holds do not authorize changes.
 | --- | --- |
 | Explicit micro-drama format | `micro-drama`; preserve an existing selected micro-drama workflow and its market writers |
 | Original narrated illustrated story short or Zelva-inspired short | `illustrated-story-short` plans art, voice and motion; hand authorized production to `film-production` once |
-| Original animated short led by narration across visual styles | `narrated-animated-short` plans narration cues, art, motion and quality checks; hand authorized production to `film-production` once |
+| Original animated short led by narration across visual styles | `film-production`; preserve the selected visual style, narration, timing and unit brief. Planning alone does not authorize production. |
 | Cinematic short, film, episodic show, or custom narrative production | `film-production`; preserve the supplied script or treatment |
 | Unspecified production format | `film-production`; do not infer micro-drama from aspect, runtime, genre or medium |
 

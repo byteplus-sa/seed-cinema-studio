@@ -208,8 +208,8 @@ stage locks.
 
 ## Review fallback
 
-The production canvas is required for project workflows. Use `media-review`
-only when the browser or HTML generator is unavailable, or when the user
+The production canvas is required for pre-Studio canvas project workflows.
+Use an OS-native player only when the browser or HTML generator is unavailable, or when the user
 explicitly requests an OS-native player. Record that fallback as unavailable
 canvas evidence, restore the synchronized HTML before the stage exit, and never
 treat an OS-player review as satisfying the canvas checkpoint.

@@ -154,24 +154,6 @@
       "upstream_hash": null,
       "overlay_notes": null
     },
-    "narrated-animated-short": {
-      "kind": "orchestrator",
-      "description": "Orchestrate original narration-first animated shorts across visual styles. Use when a premise, script, or recorded voiceover drives animated images, camera moves, and timed reveals with Seedream, Seedance, and Seed TTS 3. Hand authorized production to film-production for HyperFrames Studio delivery.",
-      "readme_summary": "Plan narration-first animated shorts across visual styles with measured cues, Seedream art, Seedance motion, and playback checks for style, camera and physics.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
-    },
-    "media-review": {
-      "kind": "leaf",
-      "description": "Emergency CLI fallback for opening generated images or videos in macOS when Studio preview or the pre-Studio canvas is unavailable, or when the user explicitly requests an OS-native player. Never use it as production-stage review evidence: project workflows require the Studio stage-exit checks (or, for a pre-Studio canvas project with showcase.json, the showcase-html freshness check).",
-      "readme_summary": "Emergency OS-player fallback when the required HTML/browser review surface is unavailable.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
-    },
     "micro-drama": {
       "kind": "orchestrator",
       "description": "Orchestrate short-form episodic drama from an approved script or premise. Support the requested market, language, pacing and ending, with optional serial recipes, Studio review and delivery. Use for micro-drama episodes and series.",
@@ -216,24 +198,6 @@
       "source_revision": "workspace",
       "upstream_hash": null,
       "overlay_notes": "Portability overlay: preserve current-brief language, market, identity and project scope; remove prior-run assumptions and keep explicit localization examples opt-in."
-    },
-    "roblox-style-voice": {
-      "kind": "leaf",
-      "description": "Write Roblox-style narration and generate it with Seed TTS 3. Use for Roblox-style shorts, animations, storytimes, and \u201cIn this town\u201d voiceovers, including script handoff, a voice test in this style, or speech using the bundled reference or an authorized voice.",
-      "readme_summary": "Write Roblox-style narration and generate it with Seed TTS 3 through a compatible MCP connection. Includes a reusable MP3 reference and a script handoff at 1.05\u00d7.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
-    },
-    "story-short-voice": {
-      "kind": "leaf",
-      "description": "Write and synthesize brisk, expressive narration for original story shorts with Seed TTS 3. Use for a story-short voiceover, a tagged performance revision, a voice audition in this style, or an authorized narration reference. Covers standalone narration for illustrated and animated shorts.",
-      "readme_summary": "Write and synthesize expressive short-story narration with Seed TTS 3 using authorized voices, a reusable example script, and a 1.12\u00d7 starting pace.",
-      "dependencies": [],
-      "source_revision": "workspace",
-      "upstream_hash": null,
-      "overlay_notes": null
     },
     "seed-audio-prompt": {
       "kind": "leaf",

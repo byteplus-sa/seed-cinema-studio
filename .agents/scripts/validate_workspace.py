@@ -20,6 +20,7 @@ RETIRED_SKILLS = frozenset({
     "seedance-object-swap", "seedance-motion-recast", "seedance-restyle",
     "hyperframes-core", "hyperframes-animation", "hyperframes-keyframes",
     "hyperframes-creative", "hyperframes-studio", "hyperframes-audio",
+    "roblox-style-voice", "media-review", "narrated-animated-short", "story-short-voice",
 })
 
 

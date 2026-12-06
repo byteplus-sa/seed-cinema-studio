@@ -42,13 +42,11 @@ remain writing-only. Explicitly requested Ark CLI or securely configured
 HTTP/curl generation retains the same review, registry and persistence gates.
 For an explicitly requested standalone Template Factory run in Lumina, follow
 the [standalone Lumina route](.agents/contracts/generation-access.md#standalone-lumina).
-For explicitly requested standalone Roblox-style voiceover, use
-`roblox-style-voice` with Seed TTS 3. Use its script handoff when compatible
-MCP synthesis is unavailable. Apply the production contracts to work inside
-a registered production.
-Use `story-short-voice` with Seed TTS 3 for standalone story-short voiceovers
-and performance revisions of those voiceovers. Use its script handoff when
-compatible synthesis is unavailable.
+For explicitly selected Seed TTS 3 narration or tags-only performance revisions,
+use `seed-tts-3` for prompt-only speech authoring. Preserve the approved wording
+and selected voice. Authorized synthesis is separate and follows generation
+access; the prompt skill does not generate audio. Apply the production contracts
+to work inside a registered production.
 Use Ark CLI for requested platform administration. Connection loss after possible
 submission requires recovery of the existing operation, never duplicate submission.
 This policy overrides older skill fallback and production-setup recipes.
@@ -58,10 +56,9 @@ This policy overrides older skill fallback and production-setup recipes.
 - Use `illustrated-story-short` for an original narrated illustrated short or a
   Zelva-inspired story short. It directs the creative work and hands authorized
   production to `film-production` for the existing Studio lifecycle.
-- Use `narrated-animated-short` when narration drives the animated action and
-  cut timing in an original short across visual styles. Respect a selected unit
-  workflow or explicit compatible skill choice. The format skill hands
-  authorized production to `film-production` once.
+- Use `film-production` for other narration-led animated shorts, preserving
+  the selected style, narration, timing and unit brief. Planning remains
+  writing-only unless production is authorized.
 - Use `film-production` for general narrative production, including an unspecified
   format. Route source-preserving development to `story-development` and compose
   `scene-craft` for scene craft. Use `series-continuity` for shared state
