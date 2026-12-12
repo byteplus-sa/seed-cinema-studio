@@ -9,6 +9,12 @@ Use this format orchestrator when the brief asks for a narrated, editorial-illus
 
 For planning, deliver the treatment, asset directions, voice direction and a shot-by-shot handoff in chat. Respect a narrower request such as voice only or revision of one reveal. Use supplied project or unit material when available. For an authorized production, hand the packet and scope to `film-production` **once**. That manager owns the existing scene and shot records, canon decisions, generation, recovery, review, Studio assembly and delivery. Keep planning free of provider calls and project setup. [Generation access](../../contracts/generation-access.md) · [Production policy](../../contracts/production-policy.md)
 
+**For revisions**, go directly to the affected section. Reuse the selected
+story, drawings, voice and timing unless their inputs change. A voice-only
+request needs no art plan. A camera adjustment needs only the affected beat,
+its adjoining continuity and any dependent edit cues. Preserve explicit
+model choices and verify exact roles and controls before authorized use.
+
 ## Start with the story and the drawing
 
 1. With `story-development`, preserve locked wording, language, ending and source status. Mark invented stories as fiction, fable or hypothetical as appropriate. For nonfiction, connect important claims to a specific source passage or timestamp and identify dramatized details. Flag an unsupported claim for a source or a wording decision before treating it as fact. If the line describes a change, show that change taking place and label the reconstruction. An object already in its final position may leave the claim invisible.
@@ -19,7 +25,7 @@ For documented events or an identifiable historical cast, read [Historical recon
 
 ## Build just the art the shots need
 
-Use Seedream 5.5 (`dola-seedream-5-5-261028`) for original art. Identify existing selected assets first. Mark each missing item as planned, give it a stable element ID and describe which shots depend on it. For production, obtain a selected reference before generating dependent shots. [Element identification](../../contracts/element-identification.md)
+Default to Seedream 5.5 (`dola-seedream-5-5-261028`) for original art. Identify existing selected assets first. Mark each missing item as planned, give it a stable element ID and describe which shots depend on it. For production, obtain a selected reference before generating dependent shots. [Element identification](../../contracts/element-identification.md)
 
 | Art | Specialist and direction |
 | --- | --- |
@@ -50,7 +56,7 @@ For character-performance scenes, use `acting-direction` before coverage. Specif
 
 Give each beat a shot ID, narration cue, timing status, opening composition, actor action, camera path or hold, visible end state, asset IDs and reference roles. Mark cuts separately from within-shot moves. A pull-back can uncover the extent of a room, a lateral track can clear a doorway, a push can isolate a clue, and a locked camera can let a small hand movement carry the reveal. Specify the starting scale, fixed landmark or occluder, direction, destination and where to hold. When stillness carries the beat, hold the illustration and animate only the tell, such as a stopped hand or a glance. Trace the camera’s path through the actual space, including the side of a threshold it starts and finishes on. Preserve screen direction and track what stays visible during and after an occlusion.
 
-Use regular Seedance 2.5 (`dreamina-seedance-2-5-260628`). Choose the input mode per shot. Use a selected first frame, or first/last pair, when a precise endpoint matters. For several character, location or prop references, use supported omni-reference roles and describe the opening and ending in words. Keep these modes distinct. If both identity and an exact endpoint matter, compose the elements into an independent Seedream endpoint first. For either mode, write what the viewer sees first, the specific action connecting the states, and what the viewer sees last. Where a supplied painting or board is unavailable to inspect, give conditional staging in words and identify the detail to confirm. Verify the exact operation, roles and controls before submission. For an authorized run the production manager registers the request and uses native Draft with `resolution: "480p"` and `draft: true`, then inspects and selects before promotion. [Reference and keyframe policy](../seedance-prompt/references/keyframes-storyboards-blockouts.md) · [Draft and promotion](../../contracts/draft-promotion.md)
+Default to regular Seedance 2.5 (`dreamina-seedance-2-5-260628`). Choose the input mode per shot. Use a selected first frame, or first/last pair, when a precise endpoint matters. For several character, location or prop references, use supported omni-reference roles and describe the opening and ending in words. Keep these modes distinct. If both identity and an exact endpoint matter, compose the elements into an independent Seedream endpoint first. For either mode, write what the viewer sees first, the specific action connecting the states, and what the viewer sees last. Where a supplied painting or board is unavailable to inspect, give conditional staging in words and identify the detail to confirm. Verify the exact operation, roles and controls before submission. For authorized regular 2.5 work, the production manager registers the request and uses native Draft with `resolution: "480p"` and `draft: true`, then inspects and selects before promotion. [Reference and keyframe policy](../seedance-prompt/references/keyframes-storyboards-blockouts.md) · [Draft and promotion](../../contracts/draft-promotion.md)
 
 ## Finish in the edit
 

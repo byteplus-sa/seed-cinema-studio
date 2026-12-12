@@ -5,16 +5,13 @@ description: Write micro-drama concepts, briefs, bibles and dialogue for any mar
 
 # Micro-Drama Story Formats
 
-Write micro-drama story material for any market that performs on vertical
-platforms and reads as authentic to its audience. The output is a locked
-episode brief, or a set of briefs for a series or batch. Any production
-orchestrator can consume it. A market pack, such as `filipino-micro-drama`,
-adds deeper local craft; this skill is the market-neutral writer.
+Write the requested concept, brief, bible or dialogue for explicit micro-drama.
+Return a draft. A production orchestrator owns approval and locks. Use
+a market pack only when the audience and pack are explicitly selected.
 
 ## Format authority
 
-Use this skill only for explicit micro-drama story work, not as a generic
-narrative fallback. A confirmed script, custom format and approved timing
+A confirmed script, custom format and approved timing
 override every formula below and in the reference templates. Hook/Turn/Cliffhanger,
 small cast, physical proof and close-up endings are optional starting points,
 not requirements for a supplied story. Preserve wordless passages, resolved
@@ -30,8 +27,8 @@ names, lines or limits.
 
 Output per episode: the brief fields in
 [the episode brief template](references/episode-brief.md), with dialogue in
-`{braces}` and a subtitle translation for every line not in the subtitle
-language. For batches, preserve selected season signatures. Vary structure when the commission calls for different treatments.
+`{braces}`. Supply translations only for requested subtitle languages. Ask
+for a missing target when translation is requested. For batches, preserve selected season signatures. Vary structure when the commission calls for different treatments.
 
 ## Procedure
 
@@ -52,13 +49,13 @@ language. For batches, preserve selected season signatures. Vary structure when 
    reasons to remove approved characters or scenes.
 4. **Build the beats.** Follow the confirmed script and timing. For an
    unstructured brief that adopts the default formula, propose a hook in the first 3 s, then the setup, a turn or reveal
-   with physical proof, and a cliffhanger held on a close-up. Keep each scene
-   to 3-5 short lines.
+   with physical proof, and a cliffhanger held on a close-up. Fit lines to
+   the intended delivery, pauses and response.
 5. **Write the dialogue in the target language.** Keep every story-critical
    line short and speakable, with the plot-critical word mid-sentence at
    normal volume rather than shouted or whispered. When dialogue language is
    not natively supported by the video model, flag it for the dialogue partner
-   skill rather than writing around it.
+   skill and preserve the locked words. Verify the selected operation first.
 6. **Cast and dress the world.** Write fictional roles and preserve the user's
    casting of real performers. Use supplied references in supported roles and
    follow the provider's public-figure policy when applicable. Use fictional

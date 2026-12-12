@@ -40,7 +40,8 @@ The engine remains stdlib-only.
 
 Final time = measured local line time + file `offset_s` + CLI `--offset-s`.
 Times must be finite numbers with end after start; the final start cannot be
-negative. The master duration bounds output. There is no minute or hour cap;
+negative. A trimmed source uses times relative to the retained piece. The
+master duration bounds output. There is no minute or hour cap;
 timestamps retain hours on long timelines.
 
 For independent units, call the command separately with unit-local placements.
@@ -70,6 +71,10 @@ Flags remain `--input` (repeatable), `--master-stem`, `--language`,
 `--max-chars`, `--max-lines`, `--min-duration-s`, `--max-duration-s`,
 `--max-cps`, `--min-gap-s`, `--max-chars-for LANG=N`, `--max-cps-for LANG=N`,
 `--overlap trim|error`, `--rtl-marks auto|on|off`, and `--overwrite`.
+
+Use positive finite limits, a nonnegative gap and distinct language codes.
+Duplicate JSON fields or case-equivalent language keys are ambiguous. A
+split cue needs a positive duration at millisecond precision.
 
 Wrap at words, supplied U+200B and CJK boundaries, preserving grapheme clusters.
 Unspaced scripts without supplied word boundaries can split and warn; this is

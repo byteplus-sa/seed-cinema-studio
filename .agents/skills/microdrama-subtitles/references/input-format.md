@@ -1,12 +1,13 @@
 # Input Format
 
-Read [the entrypoint](../SKILL.md).
+Use the [shared subtitle contract](../../../contracts/subtitle-sidecars.md)
+for limits and delivery checks.
 
 ## Dialogue JSON
 
-The workspace has no structured per-line timing record: shot manifests hold the
-locked dialogue, and takes and Studio hold durations and start times. Keep one
-small JSON per clip, or one per episode, under `projects/<slug>/subtitles/`.
+Keep one file per clip or episode under `projects/<slug>/subtitles/`.
+Each language key must be unique even after lowercasing. Use stable,
+unit-qualified line IDs for multi-file deliveries.
 
 ```json
 {
@@ -20,7 +21,7 @@ small JSON per clip, or one per episode, under `projects/<slug>/subtitles/`.
       "end_s": 3.4,
       "text": {
         "en": "You knew all along.",
-        "es": "Lo sabias todo el tiempo."
+        "es": "Lo sabías todo el tiempo."
       }
     }
   ]
@@ -45,11 +46,14 @@ as a title card inserted ahead of everything.
 | Value | Source |
 | --- | --- |
 | `text` | The shot manifest's locked dialogue (the words inside the braces) and the approved translations from the brief or localization pass |
-| `start_s`, `end_s` | Speech-to-text segment or word times on the placed take, in the take's own clock; confirm by listening |
+| `start_s`, `end_s` | Measure relative to the start of the placed piece. Subtract the source trim-in from take-relative times and confirm by listening |
 | `offset_s` | The clip's `data-start` on the main timeline in `studio/index.html`, or the position recorded in the render. Never the sum of planned durations: dissolves overlap clips |
 
 When a clip is split on the timeline (for example a cold open lifted ahead of
-the title card), write one file per piece with its own `offset_s`.
+the title card), write one file per piece with its own `offset_s`. For example,
+a word at 6 s in a take trimmed to start at 4 s has a local onset of 2 s.
+Placed at 12 s on the master, that word begins at 14 s. When timestamps
+already use the master clock, set both offsets to zero.
 
 ## Output behavior
 

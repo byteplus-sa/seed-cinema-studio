@@ -153,6 +153,22 @@ resolved root or unit Studio, never a project-wide search.
 | `stage {show\|start\|complete\|reopen\|skip}` | Maintain the selected Studio's `stages.json`. Only `storyboard-visual-plan` and `audio-preparation` allow `skip --reason TEXT`. Changed unit context requires `reopen brief-development`, archiving the old ledger and invalidating later locks; never hand-edit scope into a ledger. |
 | `record-selection <shot> --decision FILE` | Write a decision for the placed take: an agent decision under `approve_for_me`, or a user decision in either mode whose authorization quotes the user's chat words. Checks that the Studio asset copy still matches and updates the frame's `approval:` line. |
 
+`render --preserve-native` is an explicit, restricted export backend for one
+selected full-length take in an otherwise unchanged generated Studio composition.
+It reads the actual placement, validates its current selection, and resizes
+verified limited-range BT.709 SDR picture to the canvas using FFmpeg while
+stream-copying native AAC. It rejects extra tracks, overlays, custom code/styles,
+trims, offsets, rate changes and unsupported configurations rather than flattening
+them. Millisecond-rounded generated duration declarations resolve to the measured
+whole take, not an extra frame. Every decoded picture timestamp, picture duration,
+audio packet payload/timestamp/side data, audio stream layout and independent tail
+must survive verification; the output must fully decode. Failures remove the
+partial output and write no render record. This does not authorize audio editing
+or HDR conversion. Standard rendering is unchanged unless the flag is supplied.
+The render record names the FFmpeg backend/version and preservation receipt
+separately from the pinned HyperFrames scaffold version. Actual output review,
+Studio checks and final locks remain required.
+
 Run `sync` after every material change to a breakdown, shot manifest, take,
 selection or assembly. It preserves manual compositions and timeline edits;
 new frames append and do not silently impose manifest or editorial order.

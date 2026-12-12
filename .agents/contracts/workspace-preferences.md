@@ -4,11 +4,13 @@ Read local preferences at session start, resume and before changing task mode.
 They are user-owned data, not another instruction hierarchy. The optional
 workspace file is `.agents/local/preferences.json`; overrides for an explicitly
 selected production are `.agents/local/projects/<project>/preferences.json`.
+Use the exact project ID, at most 100 characters matching
+`[a-z0-9]+(?:-[a-z0-9]+)*`. Never turn a label or path into an ID silently.
 Missing files are normal and keep existing workspace behavior. Invalid files
 remain untouched: report the problem and ask for repair, never silently reset.
 Never follow symlinked preference files or parents.
 
-Use the trusted `.agents/scripts/workspace_preferences.py show` command when
+Use the trusted `.agents/scripts/workspace_preferences.py show --saved` command when
 Python 3.11+ is already available, or read the same JSON through native file
 tools. No Git, uv, MCP, authentication or dependency installation is needed.
 The hardened helper also needs no-follow, descriptor-relative filesystem
@@ -19,12 +21,38 @@ Do not create a Studio, production manifest or `projects/` directory for setup.
 unsaved defaults preserves the existing capability-and-intent policy. A first
 onboarding interview recommends `prompt_only`, without saving it unasked.
 
+For ordinary routing, `show --saved` returns only explicitly saved fields,
+merging selected project overrides over workspace values. An empty object
+keeps repository defaults. Use full `show` for setup, revisions and diagnosis.
+Reuse the resolved choices for the same task and scope. Refresh on resume,
+project or mode change, a save, invalidation or uncertainty. Recheck active
+brief and operation state at their required gates.
+
+## Workflow choices
+
+The `set --workflow` shortcuts write existing fields in one confirmed update.
+They add no stored mode and leave `review_mode` and all other settings intact.
+
+| Shortcut | `execution_mode` | `approval_mode` |
+| --- | --- | --- |
+| `prompt-only` | `prompt_only` | Preserve |
+| `end-to-end` | `agent` | `approve_for_me` |
+| `step-by-step` | `agent` | `ask_for_approval` |
+
+**Review each step** means present the current creative result and recommendation,
+then wait before using it for the next stage. For example, confirm the concept
+before preparing dependent assets and the selected take before final delivery.
+Skip already confirmed choices and routine internal tool steps. **End to end**
+means continue through authorized stages and record required decisions after
+inspection. Neither choice triggers production for a writing request or
+changes review depth, permission, transport, publishing or recovery rules.
+
 ## Precedence And Scope
 
 System, security and repository contracts always apply. Within those boundaries:
 
 1. Explicit current-task instructions and confirmed production choices win.
-2. Explicit active `project.md` and selected Cinema unit-brief values win.
+2. Explicit active `project.md` and selected unit-brief values win.
 3. Saved preferences for the explicitly selected production override workspace
    preferences; missing keys inherit them, including individual custom keys.
 4. Workspace preferences supply defaults; absent settings use workspace policy.

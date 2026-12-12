@@ -33,6 +33,11 @@ CHOICES = {
     "output_detail": {"concise", "detailed"},
     "default_aspect": {"9:16", "16:9", "1:1", "4:5", "3:4", "4:3"},
 }
+WORKFLOWS = {
+    "prompt-only": {"execution_mode": "prompt_only"},
+    "end-to-end": {"execution_mode": "agent", "approval_mode": "approve_for_me"},
+    "step-by-step": {"execution_mode": "agent", "approval_mode": "ask_for_approval"},
+}
 TEXT_FIELDS = {"language", "tone", "visual_style"}
 DEFAULTS: dict[str, Any] = {
     "execution_mode": "agent",
@@ -364,7 +369,9 @@ def preference_result(
     }
 
 
-def show(root: Path, project: str | None = None) -> dict[str, Any]:
+def show(
+    root: Path, project: str | None = None, *, saved_only: bool = False
+) -> dict[str, Any]:
     with PinnedWorkspace(root).opened() as files:
         workspace, workspace_revision = read_state(files, preference_path(root))
         overrides, revision = (
@@ -373,6 +380,8 @@ def show(root: Path, project: str | None = None) -> dict[str, Any]:
             else (workspace, workspace_revision)
         )
         files.validate()
+        if saved_only:
+            return merge_preferences(workspace, overrides) if project else workspace
         return preference_result(
             workspace, workspace_revision, overrides, revision, project
         )
@@ -494,19 +503,27 @@ def main() -> int:
     for command in ("show", "set"):
         subparser = commands.add_parser(command)
         subparser.add_argument("--project")
-        if command == "set":
-            subparser.add_argument("--patch", required=True)
+        if command == "show":
+            subparser.add_argument(
+                "--saved", action="store_true", help="Only explicit, inherited choices"
+            )
+        else:
+            changes = subparser.add_mutually_exclusive_group(required=True)
+            changes.add_argument("--patch", help="JSON object of preference changes")
+            changes.add_argument("--workflow", choices=WORKFLOWS)
             subparser.add_argument("--expected-revision", required=True)
             subparser.add_argument("--confirm", action="store_true", required=True)
     arguments = parser.parse_args()
     try:
         root = arguments.root.absolute()
         result = (
-            show(root, arguments.project)
+            show(root, arguments.project, saved_only=arguments.saved)
             if arguments.command == "show"
             else save(
                 root,
-                decode_json(arguments.patch),
+                WORKFLOWS[arguments.workflow]
+                if arguments.workflow
+                else decode_json(arguments.patch),
                 arguments.expected_revision,
                 arguments.project,
             )

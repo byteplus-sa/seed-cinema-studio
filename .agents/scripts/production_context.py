@@ -4,8 +4,10 @@ import argparse
 import hashlib
 import json
 import re
+from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -152,6 +154,17 @@ def _read_manifest(path: Path) -> dict[str, Any]:
     return data
 
 
+@lru_cache(maxsize=64)
+def _parse_frontmatter(header: str) -> dict[str, Any]:
+    try:
+        metadata = YAML(typ="safe").load(header)
+    except YAMLError:
+        raise ValueError("Malformed YAML brief frontmatter") from None
+    if not isinstance(metadata, dict):
+        raise TypeError("Brief frontmatter must be a mapping")
+    return metadata
+
+
 def _brief(path: Path, *, text: str | None = None) -> tuple[dict[str, Any], str]:
     if text is None:
         text = path.read_text(encoding="utf-8")
@@ -160,13 +173,9 @@ def _brief(path: Path, *, text: str | None = None) -> tuple[dict[str, Any], str]
     match = re.match(r"\A---[ \t]*\r?\n(.*?)\r?\n---(?:\r?\n|$)", text, re.DOTALL)
     if not match:
         raise ValueError("Malformed brief frontmatter")
-    try:
-        metadata = YAML(typ="safe").load(match.group(1))
-    except YAMLError:
-        raise ValueError("Malformed YAML brief frontmatter") from None
-    if not isinstance(metadata, dict):
-        raise TypeError("Brief frontmatter must be a mapping")
-    return metadata, text[match.end():]
+    # Reuse parsing only for identical headers. Always read current content
+    # and isolate nested metadata from changes made by other callers.
+    return deepcopy(_parse_frontmatter(match.group(1))), text[match.end():]
 
 
 def _unique(values: list[str], label: str) -> None:

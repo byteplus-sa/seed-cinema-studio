@@ -16,16 +16,15 @@ native listening evidence may stay in the take/final review.
 
 ## Inputs
 
-Read the explicit edit record and hash, actual master or stems when available,
-locked dialogue, sound intent, rights restrictions and any explicitly requested
-loudness/peak specification. Do not invent a target or block on its absence.
-No audio input means planning
-only, not a listening pass.
+Use the brief, locked dialogue, rights, sound intent and any requested
+loudness or peak target. Do not invent a target or block on its absence.
 
-Consume early sound/editorial intent from the brief: what sound leads, reveals,
-withholds or emphasizes and where silence matters. Early planning needs no
-finished assets or invented cue times. Once the edit exists, conform final
-cues to measured timing and assess their intended effect by actual listening.
+- **Planning before an edit** needs only intent. Describe what sound leads,
+  reveals or withholds and where silence matters. Leave cue times open.
+- **Listening only** starts at step 4 with the exact supplied audio or master.
+  No audio input means no listening verdict.
+- **Cue sheets** require the measured edit record and hash. Recheck timing
+  whenever that edit changes.
 
 ## Procedure
 
@@ -39,7 +38,8 @@ cues to measured timing and assess their intended effect by actual listening.
    when only a scoped dialogue repair is requested.
 3. Write `sound/<unit>/cues.json` bound to the exact editorial JSON. Keep
    proposed gains separate from measured loudness. Overlapping cues are normal
-   in a mix; every cue still stays within the edit's duration.
+   in a mix. Every cue stays within the edit. For a silent cut, use an
+   explicit silence cue with no source and explain the intended silence.
 4. Listen to the relevant full mix and critical transitions when playback is
    available. Evidence records exact media paths/hashes, method, observer,
    covered ranges, findings and limits. Transcripts do not certify accent,
@@ -64,7 +64,7 @@ uv run python .agents/scripts/production_post.py sound projects/<slug> \
 
 ## Outputs
 
-Return the cue record plus versioned listening/mix notes. Preserve source
+Return the requested plan, cue record or versioned listening/mix notes. Preserve source
 masters and stems. The calling orchestrator owns acquisition, generation,
 FFmpeg/Studio execution, new master versions and mode-valid audio approval.
 Validation checks references and structure only; it neither listens nor

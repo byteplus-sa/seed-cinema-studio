@@ -41,6 +41,8 @@ audio needs no separate preparation, post route or mix evidence.
 
 Voice rules:
 
+- Verify voice consent before cloning or reusing a speaker's identity. A
+  source recording alone does not establish permission.
 - Cloning a person's timbre for new speech follows the voice workflow. See the
   [production policy](../../../contracts/production-policy.md).
 - Separate lip-sync audio is opt-in. When the user asks for it, follow the

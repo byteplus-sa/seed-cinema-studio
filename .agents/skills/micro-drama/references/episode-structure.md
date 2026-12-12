@@ -71,10 +71,10 @@ A market writer skill or the author supplies:
 2. Logline in one sentence.
 3. Cast table: name, age, look, wardrobe, always-worn items, role.
 4. Locations: layout, light, time of day, geography-critical landmarks.
-5. Props that pass the threshold: story-critical or identity-critical only.
+5. Branded, recurring or story-critical props under the [element contract](../../../contracts/element-identification.md#prop-threshold).
 6. The selected scenes, each with duration, action beats, exact locked dialogue when present in
    `{braces}` with speaker, the spoken word count, any supplied turn or proof beat, and
    the final visible state.
-7. Subtitle translations for any non-English words.
+7. Subtitle translations only for requested languages. Preserve locked source wording.
 8. Write fictional characters and retain any real performers cast in those roles.
    Use fictional brands, plain unlettered surfaces and non-injurious conflict.

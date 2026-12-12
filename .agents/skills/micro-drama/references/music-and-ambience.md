@@ -17,20 +17,18 @@ audio is opt-in per the entrypoint's audio-preparation stage.
 
 ## Native audio can ignore a negative
 
-In one run with `generate_audio: true` and an explicit "no music, no spoken words"
-line, six of nine ambient-only clips still carried speech, chants, cheers or a
-score. A negated instruction is not a guarantee. Check the delivered render, not
-the draft (a final's audio is not identical to its draft), through actual listening
-and speech-to-text when relevant; extract only if the chosen diagnostic needs it. Treat model-based listening as a flag
-and add a human listen for anything the checks disagree about.
+A draft can contain unwanted speech or music despite a negative prompt.
+Listen to the selected draft and final independently. Use speech-to-text
+where relevant. Model summaries can flag issues. Resolve disputed cues by
+listening before reporting a pass.
 
 ## Generating a bed
 
 Only when the user explicitly requests or approves a separate bed:
 
-1. Use `seed_audio_generate` (text prompt up to 3,000 characters; optional
-   `audio_references` or one image reference; `output.format`, `sample_rate`,
-   `loudness_rate`). Describe the acoustic space and a timeline in positive terms,
+1. Verify the selected audio tool's prompt limits, reference roles and
+   output controls through [generation access](../../../contracts/generation-access.md).
+   Register before submission. Describe the acoustic space and a timeline in positive terms,
    and close with "no voices, no music" when the bed must be ambient.
 2. Name the file `amb_<scene>_<descriptor>_v01.wav` (music: `mus_`, effects:
    `sfx_`) under the project or its `library/`, per the asset-naming contract, and

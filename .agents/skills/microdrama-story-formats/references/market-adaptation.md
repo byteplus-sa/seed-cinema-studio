@@ -28,10 +28,10 @@ new market, then record the answers in the series bible.
 
 ## Language support check
 
-The video model supports a fixed set of natively spoken dialogue languages.
-Check the current list with `seedance-prompt-25-dialogue` before locking
-dialogue in an unlisted language; such scenes may need audio-first production
-or a different spoken language with subtitles.
+Preserve the requested language. The production owner verifies support for
+the selected model and operation before generation. Use
+`seedance-prompt-25-dialogue` for an applicable binding. Flag unknown support
+and offer alternatives for confirmation without rewriting locked lines.
 
 ## When the market deserves a pack
 

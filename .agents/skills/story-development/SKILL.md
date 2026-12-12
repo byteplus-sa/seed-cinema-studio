@@ -19,8 +19,9 @@ independent; a vertical canvas does not imply micro-drama.
 
 ## Procedure
 
-1. Inventory the sources by project-relative path and SHA-256. Read them in
-   full. Distinguish source facts, explicit locks, proposed additions and open
+1. Read supplied material in full. For project files record relative paths
+   and SHA-256. For an idea supplied in chat, work inline without inventing
+   files or hashes. Distinguish source facts, locks, proposed additions and open
    questions. Never rewrite or replace the supplied files.
 2. Choose the smallest requested development output. For a supplied screenplay,
    make a faithful scene list and adaptation notes first; do not substitute a
@@ -29,7 +30,7 @@ independent; a vertical canvas does not imply micro-drama.
 3. Preserve the brief's dramatic and stylistic intent, ending, quiet held
    moments and wordless passages. Do not impose Hook/Turn/Cliffhanger, a fixed
    scene count, a grade, a to-be-continued card or a duration from another format.
-4. Write an ordered scene list with stable scene IDs, source page/section,
+4. When a scene list is in scope, use stable scene IDs, source page/section,
    setting and time, participating characters, visible action, narrative
    purpose, incoming/outgoing state, exact supplied dialogue references and
    duration estimate if useful. Estimates are planning, never measured timing.
@@ -42,7 +43,7 @@ independent; a vertical canvas does not imply micro-drama.
 
 ## Outputs
 
-Use `development/<unit>/` for versioned `sources.json`, `treatment-vNN.md`,
+For project artifacts, use `development/<unit>/` for versioned `sources.json`, `treatment-vNN.md`,
 `outline-vNN.md`, `script-vNN.md` and `scene-list-vNN.md` as requested. A
 legacy scope can use a documented stable label such as `main`; this does not
 activate a production manifest or unit Studio. Omit redundant outputs when a

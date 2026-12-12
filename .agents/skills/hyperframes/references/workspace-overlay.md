@@ -12,6 +12,10 @@ a newer command, attribute, lint rule or helper works on that renderer.
 - Use the repository's `studio_project.py` entrypoints or the pinned privacy
   environment in the [production policy](../../../contracts/production-policy.md).
   `studio_project.py check` and `render` remain the registered production gates.
+  Only an explicit `render --preserve-native` selects the Studio FFmpeg path
+  for a single unedited take. Never forward that flag to the HyperFrames CLI,
+  flatten edits or retry with another renderer on refusal. Verify the render
+  receipt and complete the normal playback, listening and lock checks.
   Do not change pins, run `upgrade`, select `latest`, install dependencies,
   or install skills globally as a side effect of reading these guides.
 - Keep `HYPERFRAMES_SKIP_SKILLS=1`, `HYPERFRAMES_NO_UPDATE_CHECK=1`,
@@ -96,6 +100,12 @@ Use `--dry-run` first, preserve source masters and inspect written attributes
 and actual playback. Do not assume current effect semantics match the old
 renderer. Sourcing and generation stay with workspace media routing; no
 `media-use` skill or its provider integrations are installed.
+
+For waveform or spectrum data only, the optional
+[extraction helper](../audio/scripts/extract-audio-data.py) needs NumPy and
+FFmpeg. Check the selected environment first. This helper is unnecessary
+for ordinary edits. Report missing tools without installing them or treating
+measurements as listening evidence.
 
 ## Creative And Language Authority
 

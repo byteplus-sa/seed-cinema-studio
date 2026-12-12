@@ -5,26 +5,29 @@ description: Orchestrate cinematic shorts, films, episodic shows, commercials, m
 
 # Film Production
 
-Manage one coherent production run while keeping specialist skills modular. Read
-the project's `project.md` and existing manifests first, inspect the existing
-project before creating anything, and advance only as far as the available
-evidence and mode-authorized decisions permit.
+## Choose the shortest route
 
-The workspace `AGENTS.md` and the
-[production policy](../../contracts/production-policy.md) own approval modes,
-Studio commands, stage gates, prompt review, registration and submission
-recovery. This skill owns the sequencing: which stage comes next, which
-specialist runs it, and which production defaults make the result better.
+- **Prompt or plan only.** Honor the resolved [workspace preferences](../../contracts/workspace-preferences.md)
+  and [generation access](../../contracts/generation-access.md). Return the
+  requested writing in chat. Skip production intake, manifests, Studio,
+  generation and paid probes. Recover any already-submitted operation.
+- **Existing production.** Resume from the active unit, stage and registry.
+  Inspect only the relevant artifacts and their dependencies. A narrow edit
+  or review does not restart intake.
+- **Authorized production.** Use one manager for user communication. Follow
+  the [production policy](../../contracts/production-policy.md). Under
+  `approve_for_me`, inspect and record passing decisions and continue within
+  scope. Under `ask_for_approval`, show the result and recommendation and
+  wait before dependent work. Keep confirmed choices and user locks.
 
-Read `review_mode` separately from `approval_mode`: absent means `default`,
-invalid fails, and an explicit selected-unit brief override applies only there.
-Default uses minimal inline preflight and final-output sanity, one image unless
-requested otherwise, and no full prompt-review report/checklist unless required
-checks apply. Native Seedance 2.5 Draft-first and applicable performance checks
-remain required in both modes. Strict retains the full workflow
-below. Explicit required rules need truthful matching reports in either mode;
-provided stale/failing reports block. Keep minimal hash-bound sanity records
-needed for selections and locks; never fabricate listening or approval.
+Read `review_mode` separately from `approval_mode`. A selected-unit override
+applies only there. Missing means `default`, invalid fails. Default uses
+inline preflight, one image unless otherwise requested and actual-output
+sanity. Strict uses full QA. Run `prompt-review` in strict mode, for requested
+review or for required rules. Review inline unless sub-agent review is
+explicitly requested. Required reports must match. Supplied stale or failing
+reports block. Both modes retain native Draft requirements, performance
+checks, hash-bound decisions, truthful playback and listening evidence.
 
 ## Format and brief authority
 
@@ -61,24 +64,9 @@ APIs implement `PLAN_SEED_CINEMA_STUDIO.md`, but technical tests are not a fully
 verified release, creative-pilot approval or feature-length readiness.
 Record capacity gaps and require measured trials; alternate cuts remain deferred.
 
-## Core operating model
-
-- Act as the single manager communicating with the user.
-- Treat project files and manifests as production memory; do not rely on chat
-  history alone.
-- Keep the selected legacy or unit HyperFrames Studio project
-  in step with the manifests through `studio_project.py` for every stage
-  review and handoff. A project with a `showcase.json` is a pre-Studio canvas
-  project and keeps its canvas checkpoint instead.
-- Delegate modality work to the narrowest applicable specialist skill. Run
-  prompt review only in strict mode or for explicit review/required rules,
-  inline unless the user explicitly asks for a sub-agent review.
-- Prefer a deterministic workflow when the next action is known. Use agentic
-  judgment for creative choices, contradiction resolution, and review.
-- Provider success is `review`, never approval. A poll timeout resumes the
-  recorded task; it never triggers a second submission.
-- Never silently replace user writing, approved canon, selected variants, or
-  unrelated project state.
+Use the selected Studio through `studio_project.py` for each checkpoint.
+A pre-Studio project with `showcase.json` retains its canvas checkpoint.
+Provider success enters `review`. Resume pending tasks from the registry.
 
 ## Start or resume a run
 
@@ -91,9 +79,9 @@ Record capacity gaps and require measured trials; alternate cuts remain deferred
    review decisions. Manifests and the registry win over `handoff.md`. A new
    Studio project initializes review and approval from confirmed
    [workspace preferences](../../contracts/workspace-preferences.md), unless
-   the task specifies otherwise. Without applicable saved choices, use
-   `approval_mode: approve_for_me` and `review_mode: default` in `project.md`,
-   `studio_project.py init <project> [--unit ID]`, then
+   the task specifies otherwise. For unresolved fields only, use
+   `approval_mode: approve_for_me` and `review_mode: default` in `project.md`.
+   For each new Studio project run `studio_project.py init <project> [--unit ID]`, then
    `studio_project.py stage <project> [--unit ID] start brief-development`.
 3. **Never hand-write Studio state** (`stages.json`, `provenance.json`,
    storyboard frames, compositions, render records) or a `showcase.json`. A
@@ -111,10 +99,11 @@ Record capacity gaps and require measured trials; alternate cuts remain deferred
 7. State the current stage, the next safe objective, required specialist
    skills, and any unresolved creative or production decision.
 
-Read [stage contracts](references/stage-contracts.md) for entry evidence,
-required outputs and exit conditions, and
-[handoff contracts](references/handoff-contracts.md) before moving an artifact
-between modalities.
+Read the common checkpoint and active stage in
+[stage contracts](references/stage-contracts.md). Read the relevant
+[handoff](references/handoff-contracts.md) only when crossing modalities.
+Reuse unchanged context within a stage. Recheck live hashes, decisions and
+registry state at the required gates.
 
 ## Route specialist work
 
@@ -150,7 +139,7 @@ between modalities.
 | Seedance video prompt for any selected model | `seedance-prompt`; preserve the exact model and verify operation-specific controls |
 | Spoken dialogue in any language | `seedance-prompt-25-dialogue` with `seedance-prompt` |
 | Market-specific video dialogue (for example Filipino or Taglish) | The market's dialogue skill, such as `seedance-prompt-25-filipino`, with `seedance-prompt` |
-| Model submission, polling, artifact access, speech-to-text | `ark-mcp` |
+| Model submission, polling, artifact access, speech-to-text | Follow [generation access](../../contracts/generation-access.md) for the selected operation |
 | Animated exact graphics or timed overlays | appropriate HyperFrames skill |
 | Assembly, media transforms, captions, explicitly requested audio edits | appropriate HyperFrames or FFmpeg skill within the requested scope; retain Studio render provenance without requiring audio processing |
 | Studio project, stage gates, review and selection | `studio_project.py` with `hyperframes` Studio conventions and its workspace overlay; pre-Studio canvas projects use `showcase-html` |
@@ -163,8 +152,8 @@ department workflow.
 
 ## Production defaults
 
-Read [production defaults](references/production-defaults.md) before the first
-paid video submission and again at assembly. In short:
+Consult the relevant [production defaults](references/production-defaults.md)
+before the first paid video submission and again at assembly.
 
 1. **Draft first in both modes.** Preserve the selected exact model and verify
    its operation and transport under the
@@ -197,7 +186,10 @@ paid video submission and again at assembly. In short:
 6. **Text-free footage.** Overlays, end cards and any required labels are added
    in post; add a disclosure label only when the user, platform or brief requires one.
 7. **Ungraded assembly** in original colours, preserving source timing and sound.
-   External conform and intermediate renders are capabilities, not prerequisites.
+   For an explicit full-take native export, follow the
+   [Studio render policy](../../contracts/production-policy.md). Use
+   `render --preserve-native` only for one selected unedited take. Keep
+   normal rendering for other work. External conform remains optional.
 8. **Scoped fixes.** Report defects and obtain the user's audio-editing decision
    before patching or re-voicing. Compare speech-to-text against locked dialogue
    and listen to disputed words; wordless work has no spoken-dialogue gate.

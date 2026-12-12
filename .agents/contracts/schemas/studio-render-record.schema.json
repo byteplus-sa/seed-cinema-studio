@@ -99,6 +99,47 @@
         }
       }
     },
+    "renderer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend", "version", "source", "checks", "picture_frames",
+        "audio_packets", "timeline_sha256"
+      ],
+      "properties": {
+        "backend": {"const": "ffmpeg-native-full-take-v1"},
+        "version": {"type": "string", "minLength": 1},
+        "implementation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "arguments": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "source": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"type": "string", "minLength": 1},
+            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "checks": {
+          "type": "object", "additionalProperties": false,
+          "required": [
+            "picture_timestamps", "picture_duration", "audio_packets",
+            "audio_stream", "dimensions", "source_unchanged"
+          ],
+          "properties": {
+            "picture_timestamps": {"const": true},
+            "picture_duration": {"const": true},
+            "audio_packets": {"const": true},
+            "audio_stream": {"const": true},
+            "dimensions": {"const": true},
+            "color_metadata": {"const": true},
+            "source_unchanged": {"const": true}
+          }
+        },
+        "picture_frames": {"type": "integer", "minimum": 1},
+        "audio_packets": {"type": "integer", "minimum": 0},
+        "timeline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
     "inputs": {
       "type": "object",
       "required": [

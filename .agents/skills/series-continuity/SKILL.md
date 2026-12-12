@@ -12,8 +12,10 @@ or change canon. Follow the
 
 ## Inputs
 
-Read the shared bible, locked canon, source scripts, ordered scene membership,
-existing continuity records and the selected unit's available reviews. Missing
+For a scoped question, trace only the relevant character, fact or object
+from its last supported state through the affected scenes. Use the shared
+bible, locked canon, source scripts, ordered scene membership, existing
+continuity records and the selected unit's available reviews. Missing
 canon, unseen footage or unknown scene order must remain explicit unknowns.
 Preserve an existing `continuity.md`; propose bounded updates, not a replacement.
 

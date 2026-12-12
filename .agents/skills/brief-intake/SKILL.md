@@ -17,6 +17,8 @@ HyperFrames `BRIEF.md` adapter is not a second editable brief. Do not overwrite
 an existing user-authored HyperFrames brief; flag conflicts for reconciliation.
 Validated manifest-backed units use generated, hash-bound adapters.
 
+For a new project, apply task choices, then [workspace preferences](../../contracts/workspace-preferences.md).
+Use defaults only for unresolved fields. Preserve active briefs.
 Record `review_mode: default|strict` independently of `approval_mode`. Missing
 means `default` for new actions; invalid values fail. An explicit unit-brief
 override applies only to that unit; shared canon keeps project mode. Default

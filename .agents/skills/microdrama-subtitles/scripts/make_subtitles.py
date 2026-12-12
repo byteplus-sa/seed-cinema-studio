@@ -93,9 +93,10 @@ class Cue:
 def seconds_to_ms(value: Any, label: str) -> int:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise SubtitleError(f"{label} must be a number of seconds")
-    if not math.isfinite(value):
-        raise SubtitleError(f"{label} must be finite")
-    return round(value * 1000)
+    try:
+        return round(value * 1000)
+    except (ValueError, OverflowError) as error:
+        raise SubtitleError(f"{label} must be finite in milliseconds") from error
 
 
 def base_language(language: str) -> str:
@@ -103,7 +104,7 @@ def base_language(language: str) -> str:
 
 
 def normalize_language(language: str) -> str:
-    if not LANGUAGE_PATTERN.match(language):
+    if not LANGUAGE_PATTERN.fullmatch(language):
         raise SubtitleError(f"invalid language code {language!r}")
     return language.lower()
 
@@ -411,6 +412,8 @@ def extend_for_reading(
         if new_end > cue.end_ms:
             cue = replace(cue, end_ms=new_end)
         duration = cue.end_ms - cue.start_ms
+        if duration <= 0:
+            raise SubtitleError(f"{cue.source_id}: timing is too short for the split cues")
         if duration < settings.min_duration_ms:
             warnings.append(
                 f"{cue.source_id}: cue lasts {duration} ms, below the {settings.min_duration_ms} ms minimum"
@@ -509,17 +512,30 @@ def parse_line(entry: Any, index: int, offset_ms: int, source: str) -> Line:
     for key, value in raw_text.items():
         if not isinstance(value, str):
             raise SubtitleError(f"{label} text for {key!r} must be a string")
-        text[normalize_language(key)] = value.strip()
+        code = normalize_language(key)
+        if code in text:
+            raise SubtitleError(f"{label}: duplicate language {code}")
+        text[code] = value.strip()
     return Line(line_id, speaker.strip(), start_ms, end_ms, text)
+
+
+def unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    fields: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in fields:
+            raise SubtitleError(f"duplicate JSON field {key!r}")
+        fields[key] = value
+    return fields
 
 
 def load_lines(path: Path, extra_offset_ms: int = 0) -> list[Line]:
     try:
-        document = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
+        document = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+    except (json.JSONDecodeError, UnicodeDecodeError, SubtitleError) as error:
         raise SubtitleError(f"{path}: invalid JSON: {error}") from error
     if (
         not isinstance(document, dict)
+        or isinstance(document.get("schema_version"), bool)
         or document.get("schema_version") != SCHEMA_VERSION
     ):
         raise SubtitleError(
@@ -555,18 +571,21 @@ def resolve_settings(
     )
     chars_for = chars_for or {}
     cps_for = cps_for or {}
-    chars = chars_for.get(language, chars_for.get(base_language(language)))
-    cps = cps_for.get(language, cps_for.get(base_language(language)))
+    base = base_language(language)
+    chars = default_chars if max_chars is None else max_chars
+    cps = default_cps if max_cps is None else max_cps
     resolved = Settings(
-        max_chars=chars or max_chars or default_chars,
+        max_chars=chars_for.get(language, chars_for.get(base, chars)),
         max_lines=max_lines,
         min_duration_ms=seconds_to_ms(min_duration_s, "min duration"),
         max_duration_ms=seconds_to_ms(max_duration_s, "max duration"),
-        max_cps=cps or max_cps or default_cps,
+        max_cps=cps_for.get(language, cps_for.get(base, cps)),
         min_gap_ms=seconds_to_ms(min_gap_s, "min gap"),
     )
-    if resolved.max_chars < 1 or resolved.max_lines < 1 or resolved.max_cps <= 0:
-        raise SubtitleError("max chars, max lines and max cps must be positive")
+    if resolved.max_chars < 1 or resolved.max_lines < 1 or not 0 < resolved.max_cps < math.inf:
+        raise SubtitleError("max chars, max lines and max cps must be finite and positive")
+    if min_gap_s < 0:
+        raise SubtitleError("min gap cannot be negative")
     if not 0 < resolved.min_duration_ms <= resolved.max_duration_ms:
         raise SubtitleError("durations must satisfy 0 < min <= max")
     return resolved
@@ -612,7 +631,7 @@ def write_sidecar(path: Path, content: str, overwrite: bool) -> str:
 
 
 def generate(arguments: argparse.Namespace) -> dict[str, Any]:
-    if not STEM_PATTERN.match(arguments.master_stem):
+    if not STEM_PATTERN.fullmatch(arguments.master_stem):
         raise SubtitleError(f"invalid master stem {arguments.master_stem!r}")
     offset_ms = seconds_to_ms(arguments.offset_s, "offset")
     lines = [
@@ -632,8 +651,10 @@ def generate(arguments: argparse.Namespace) -> dict[str, Any]:
     pending: list[tuple[Path, str, str, str, int]] = []
     warnings: list[str] = []
     inputs = {Path(path).resolve() for path in arguments.input}
-    for language in arguments.language:
-        code = normalize_language(language)
+    languages = [normalize_language(language) for language in arguments.language]
+    if len(languages) != len(set(languages)):
+        raise SubtitleError("duplicate output language")
+    for code in languages:
         settings = resolve_settings(
             code,
             max_chars=arguments.max_chars,
@@ -662,8 +683,6 @@ def generate(arguments: argparse.Namespace) -> dict[str, Any]:
             ):
                 raise SubtitleError(f"{target}: output must not overwrite a dialogue input")
             validate_target(target, arguments.overwrite)
-            if any(target == previous[0] for previous in pending):
-                raise SubtitleError(f"{target}: duplicate output language")
             pending.append((target, content, code, extension, len(cues)))
     out_dir.mkdir(parents=True, exist_ok=True)
     for target, content, code, extension, cue_count in pending:

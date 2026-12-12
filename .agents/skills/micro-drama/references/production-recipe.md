@@ -23,12 +23,12 @@ Approval authority is independent; never invent listening or user acceptance.
   instead of one shared tone, so each character is distinct at thumbnail size.
 - Location plates: empty establishing views that fix the landmarks the story
   needs (which side the stairs are on, where the door opens).
-- Props: only story-critical objects such as proof documents, a box, an
-  envelope or a mark on the skin get a sheet. Describe every other recurring
-  object positively as plain ("plain cream envelope, smooth unmarked paper"),
-  because generic jars, cases, folders and labels grow invented lettering.
-- One Seedream image per element in default, three samples in strict, unless
-  another count is requested; inspect what was actually generated.
+- Follow the [prop threshold](../../../contracts/element-identification.md#prop-threshold).
+  Reuse an approved reference for a branded, recurring or story-critical
+  object. Describe incidental items directly, including unmarked surfaces
+  where appropriate.
+- When new images are needed, request one per element in default, three
+  in strict, unless the user specified a count. Inspect the actual results.
 
 ## Storyboards
 
@@ -47,7 +47,8 @@ Build an ordinary shot directly with `seedance-prompt` from the intended event a
 hook/turn/cliffhanger templates do not require distinct shots or close-ups.
 Repeated `performance_hold` shots are valid when they serve the scene. Bind
 element references (character sheets, location plates, threshold props), plus
-a dedicated approved blocking map when required by the blocking contract. A
+a dedicated approved blocking map only when explicitly selected and
+supported. Otherwise use it for analysis and translate staging into text. A
 blocking map is a separate control artifact, never a board panel or overview.
 
 State:
@@ -85,7 +86,10 @@ Budget from measured delivery or a native-language-informed read:
 
 ## Draft, review, promote
 
-Use this native Seedance 2.5 Draft-first sequence in both review modes.
+Use this native Draft sequence for exact standard 2.5 and Premium in both
+review modes. Other models follow their verified [execution profile](../../../contracts/seedance-execution-profiles.md).
+An ordinary preview is separately authorized and non-promotable. Unknown
+controls block execution. Register every paid operation before submission.
 Review depth does not waive draft selection, assembly or promotion source safety.
 
 1. Submit each clip as a 480p native Draft (`draft: true`) with its frozen,
@@ -94,11 +98,11 @@ Review depth does not waive draft selection, assembly or promotion source safety
 2. QA the Draft with the gates below and record a selection.
 3. Record the draft task ID with `draft_ledger.py`, then promote the selected
    Draft with its `draft_task_id` within 7 days to the delivery resolution
-   (1080p by default; the market card may override it). Follow the
+   recorded in the brief. Follow the
    [draft and promotion contract](../../../contracts/draft-promotion.md). The promotion
    reuses every input; a prompt fix needs a new Draft.
-4. Run every gate again on the final. The final soundtrack is not identical to
-   the Draft's, so the dialogue gate is repeated.
+4. Recheck the final at the selected depth. Repeat applicable dialogue
+   checks because words and timing can change.
 
 ## QA gates per take
 
@@ -139,32 +143,20 @@ another shot) are recorded, not retaken.
 
 ## Cost reporting
 
-Seedance cost scales with generated seconds, model and resolution. Never carry a
-price over from an earlier project or from this file; read current pricing from
-the available pricing tool or Ark CLI pricing surface
-(`arkcli pricing models --model <model-id>` after `arkcli auth login`; it covers
-foundation-model video and image pricing but not voice or audio models) (see
-[routing](../../../contracts/routing.md)) for the exact model and resolution
-when estimating, and record where the price was read. Missing pricing or an
-estimate does not block generation.
-
-```text
-estimated_cost = sum(seconds x price_per_second(model, resolution) for each generation)
-```
-
-Include drafts, finals and retakes separately when reporting their costs.
-A promoted Draft is billed again at final resolution (see the draft and
-promotion contract). Report estimates and confirmed billing separately;
-unknown amounts remain unknown. Never present an estimate as confirmed billing.
-Do not declare or enforce per-episode spending caps or ask for budget approval.
+Use verified pricing for the exact model, operation, resolution and billing
+unit under [routing](../../../contracts/routing.md). Record the source.
+Separate drafts, promotions, finals and retakes, and keep estimates distinct
+from confirmed billing. A promotion is a paid operation. Missing prices stay
+unknown and do not block generation. Do not impose per-episode spending caps.
 
 ## Assembly
 
 - Default order, only when adopted by the brief: cold open (the first line of scene 1), title card, the rest of the
   scenes with 6-frame dissolves, a 12-frame dissolve into the to-be-continued
   card.
-- No grade unless the brief records a look: keep the original Seedance colours. Decode HEVC finals as
-  limited-range BT.709 and tag the output BT.709.
+- No grade unless the brief records a look: keep the original Seedance colours. Probe the actual
+  stream depth, range, primaries and transfer before conform. Never infer
+  or relabel color from the codec. Obtain approval for required conversion.
 - Preserve native audio unchanged through the confirmed picture assembly.
   No automatic padding, trimming, normalization, fades or gain matching.
   Preserve independent tails; a timing mismatch requires a scoped decision.
@@ -181,5 +173,6 @@ Do not declare or enforce per-episode spending caps or ask for budget approval.
   `stage_lock.py` tool (`review`, `lock`, `advance`) and reopen with
   `stage_lock.py reopen --stage assembly-review`; the earlier version stays on
   disk either way.
-- Some platforms play HEVC poorly. Deliver H.264 masters, and convert raw
-  Seedance clips to H.264 before embedding them in documents.
+- Some platforms play HEVC poorly. Use H.264 when appropriate for the
+  confirmed delivery. Preserve originals and create compatible proxies for
+  document playback when needed.

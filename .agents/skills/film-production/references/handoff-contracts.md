@@ -41,7 +41,8 @@ framing, blocking and end state into the shot prompt, bind the approved element
 references, and choose one supported mode: R2V or T2V by default, I2V or FLF2V
 only with a clean first (and last) frame rendered in the delivery look and
 explicitly selected for that role. A dedicated approved blocking map remains
-a control reference under the blocking contract; a board overview cannot replace it.
+eligible as a control only when explicitly selected and supported. Maps are
+analysis-only by default. A board overview cannot replace a control.
 
 ## Static graphics to motion or video
 
@@ -72,7 +73,7 @@ mix evidence or audio-file lock; keep listening in the take/final review.
 
 ## Draft to final generation
 
-This handoff is required for Seedance 2.5 draft/promotion in both review modes.
+Use this handoff for verified native Draft and promotion in both review modes.
 Review depth is independent of
 approval mode. Default uses minimal inline preflight and final-output sanity;
 strict retains the full checks. Explicit required rules and supplied reports
@@ -88,8 +89,9 @@ user override or verified operation constraint.
   the output settings (`resolution`, `watermark`, optional chaining fields);
   the provider reuses its prompt, references, seed, duration and audio. Any
   input change means a new Draft, not a promotion.
-- A plain 480p request is not promotable; its final is a fresh generation that
-  may change picture, timing and audio.
+- An ordinary preview is separately authorized, paid and non-promotable.
+  It cannot replace mandatory native Draft. Its final is a new generation
+  that may change picture, timing and audio.
 
 Record the native draft task ID with `draft_ledger.py` and promote within the
 7-day window under the [draft and promotion contract](../../../contracts/draft-promotion.md).
@@ -106,5 +108,4 @@ identify every dependent artifact. Return affected downstream artifacts to
 `review`; preserve their files, prompts, task IDs, hashes, and rejection history.
 Run `studio_project.py sync` and `stage <project> reopen <stage-id>` in the same
 stage change so the visible dependency state cannot lag behind the manifests
-(a pre-Studio canvas project updates its statuses and regenerates `index.html`). Preserve earlier decisions while returning
-affected artifacts to `review`.
+(a pre-Studio canvas project updates its statuses and regenerates `index.html`). Preserve earlier decisions.

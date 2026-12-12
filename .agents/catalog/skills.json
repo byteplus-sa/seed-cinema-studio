@@ -84,8 +84,8 @@
     },
     "ffmpeg": {
       "kind": "vendored",
-      "description": "Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for Remotion. Triggers include converting GIF to MP4, resizing video, extracting audio, compressing files, or any media transformation task.",
-      "readme_summary": "Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for editing and assembly. Covers converting GIF to MP4, resizing video, extracting audio, compressing files, and any media transformation task.",
+      "description": "Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Also handles clip assembly, crossfades and comparison layouts.",
+      "readme_summary": "Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Also handles clip assembly, crossfades and comparison layouts.",
       "dependencies": [],
       "source_revision": null,
       "upstream_hash": "8d5161a994a722d3da88e1183d73bcc2b024291f2773c7e9036b602da2ad579e",
@@ -93,7 +93,7 @@
     },
     "filipino-micro-drama": {
       "kind": "leaf",
-      "description": "Develop micro-drama concepts, loglines, episode briefs, series bibles and dialogue when Filipino-market support is explicitly requested. Offer genre formulas, cultural context and story beats while preserving approved words and requested language, register, code-switching and subtitle choices. Ask about material gaps; do not assume a language mix or English subtitles. This leaf writes story material only and does not generate media or submit tasks.",
+      "description": "Develop Filipino micro-drama stories and episode beats on request. Preserve approved language and register. Use for story work only, separate from dialogue delivery and production.",
       "readme_summary": "Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -111,7 +111,7 @@
     },
     "html-graphic-render": {
       "kind": "leaf",
-      "description": "Author and render deterministic static graphics from one project-local HTML entrypoint with CSS/SVG dependencies into exact-size PNGs with exact typography, approved local assets, optional transparency, and hash-bound provenance. Use for posters, title or end cards, product grids, UI/screens, price and CTA treatments, lower-thirds, and static overlays when copy and layout must be exact. Use a hybrid when generated or acquired imagery needs deterministic type and composition. Do not use for invented photographic or illustrative imagery, semantic image edits, animation/video, or production review galleries.",
+      "description": "Render precise static PNG graphics from local HTML, CSS and SVG. Use for exact copy, title cards, UI, logos, product grids and transparent overlays. Exclude invented imagery, video and galleries.",
       "readme_summary": "Author and render exact-size static posters, cards, product grids, UI, and transparent overlays from one project-local HTML entrypoint with CSS/SVG dependencies, exact-copy checks, and schema-valid provenance.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -201,7 +201,7 @@
     },
     "seed-audio-prompt": {
       "kind": "leaf",
-      "description": "Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience. Supports text-to-audio (T2A) and text-plus-audio-to-audio (TA2A) with voice cloning. Invoke when the user asks to generate Seed Audio 1.0 prompts, write audio prompts for BytePlus audio generation, create audiobook/dialogue/soundscape scripts, or design multi-character audio scenes.",
+      "description": "Write Seed Audio 1.0 or unspecified audio prompts for dialogue, audiobooks, ambience, music and SFX. Use for T2A or voice-reference TA2A. Exclude explicit Seed Audio 1.5 and Seed TTS 3 requests.",
       "readme_summary": "Write structured Seed Audio 1.0 prompts for full-soundscape audio generation including dialogue, music, SFX, and ambience.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -237,7 +237,7 @@
     },
     "seedance-camera-presets": {
       "kind": "leaf",
-      "description": "Turn a named camera move or preset \u2014 dolly, pan, tilt, orbit, crane, jib, tracking, handheld, FPV, aerial, bullet time, dolly zoom, crash zoom, whip pan, optical zoom, Dutch angle, one-take, or static \u2014 or a shot framing (single, two-shot, over-the-shoulder, over-the-hip, point of view, insert) \u2014 into a canonical, drop-in Camera block for a Seedance prompt formula. Use when the user asks for a camera preset, camera movement style, shot framing, or a shot's camera treatment, and when a shot plan names a move or framing to word. Bullet time here is the camera-orbit technique (freeze + orbit); speed-ramp and slow-mo timing belong to seedance-pacing-presets. One-take here is the pass-through camera path; single-shot no-cuts pacing belongs to seedance-pacing-presets. Lens and focal-length optics belong to seedance-lens-presets.",
+      "description": "Write Seedance camera blocks for framing, angles, static holds and moves such as dolly, orbit, pan, FPV and tracking. Use for camera paths, including bullet time. Optics and pacing are separate.",
       "readme_summary": "Compose prompt-only camera moves and framing, including optical zoom, Dutch angle, dolly, orbit, FPV, whip pan, and single, two-shot, over-the-shoulder, point-of-view and insert framing.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -264,7 +264,7 @@
     },
     "seedance-lens-presets": {
       "kind": "leaf",
-      "description": "Turns a lens, focal length, aperture, focus or sensor request into a canonical visible-result phrase for Seedance prompts or the Seedream style. Trigger words: lens, focal length, 35mm, 50mm, 85mm, wide angle, telephoto, anamorphic, fisheye, macro, aperture, f-stop, f/1.4, depth of field, bokeh, shallow DOF, deep focus, rack focus, focus pull, or a lens intent from a shot plan. Keep optical look separate from supported output parameters; preserve the selected model and send unresolved resolution needs to the caller rather than switching models automatically.",
+      "description": "Translate lens, focal length, aperture, sensor, focus or bokeh requests into visible Seedance or Seedream prompt language. Use for optics, including anamorphic and macro looks, separate from camera movement.",
       "readme_summary": "Compose lens, focus and sensor intent as visible targets; scope reliability evidence and offer authorized post alternatives without changing the selected model.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -273,7 +273,7 @@
     },
     "seedance-lighting-presets": {
       "kind": "leaf",
-      "description": "Translate a named lighting setup into a canonical Seedream `Lighting:` recipe and a matching Seedance visual-style lighting phrase, so the same lighting intent works for images (elements, storyboards) and video, and word timed light cues inside a shot (a lamp clicking off, a flicker). Use when the user or a shot plan asks for lighting, light, rim light, backlight, golden hour, night or moonlight, soft or hard light, three-point, Rembrandt, practical lights, silhouette, contre-jour, key light direction, or a light change. Golden hour here means the physical lighting (sun position and light); for a golden-hour color grade, use color-grade-palettes.",
+      "description": "Describe lighting in Seedream and Seedance prompts. Use for motivated sources, relighting, golden hour, rim light, shadows and timed cues. Exclude post-production color grading.",
       "readme_summary": "Translates a named lighting setup (rim light, backlight, golden hour, night and moonlight, soft/hard light, three-point, Rembrandt, practicals, silhouette, contre-jour) into a Seedream `Lighting:` recipe and a matching Seedance phrase, and words timed light cues inside a shot.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -309,7 +309,7 @@
     },
     "seedance-prompt-25-dialogue": {
       "kind": "leaf",
-      "description": "Write or revise spoken-dialogue direction for Seedance in any language: check whether the language is natively supported, preserve approved exact words, speaker identity and register, direct accent, code-switching and delivery, and handle unsupported languages through annotation, a supported spoken language with subtitles, or an explicitly requested audio-first track. Diagnose a specific heard pronunciation or delivery problem before proposing a word-scoped retake or splice. Use for micro-drama and other video prompts with non-English or multilingual dialogue; this independent prompt-only leaf returns a dialogue layer and does not submit generation tasks. Market packs such as seedance-prompt-25-filipino add language-specific depth.",
+      "description": "Write Seedance dialogue direction in any language. Check support, preserve locked words and direct accent, register, code-switching or heard pronunciation repairs. Prompt-only, separate from synthesis.",
       "readme_summary": "Direct spoken dialogue for Seedance in any language: native-language check, register and accent, code-switching, and word-scoped repairs.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -318,7 +318,7 @@
     },
     "seedance-prompt-25-filipino": {
       "kind": "leaf",
-      "description": "Write Seedance dialogue direction when Filipino, Tagalog, Taglish, or Filipino-accent support is explicitly requested. Preserve approved words, speaker identity, meaning, language, register, code-switching and subtitle choices; ask about material gaps. Keep accent notes separate from spoken words and pronunciation hypotheses subject to listening review. Native audio is the default; separate lip-sync audio is opt-in. This prompt-only leaf does not submit generation tasks.",
+      "description": "Write Seedance dialogue direction for explicitly requested Filipino, Tagalog, Taglish or Filipino accents. Preserve approved words, language and register. Prompt-only, separate from story development.",
       "readme_summary": "Opt-in Filipino dialogue support preserving approved words and requested language, register, code-switching and subtitle choices; separate accent notes, listening-based pronunciation review and opt-in separate lip-sync audio.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -363,7 +363,7 @@
     },
     "seedream-character-sheet-cleanup": {
       "kind": "leaf",
-      "description": "Cleans Seedream character sheets by removing the head from the full-body panels so only the close-up panel keeps a readable face. Invoke when a Seedance-bound sheet violates the requested single-face reference policy, or when the user requests this cleanup; inspect before editing.",
+      "description": "Write a Seedream edit prompt for a single readable face on a character sheet. Inspect the sheet first. Use for requested cleanup or a violated single-face constraint, separate from identity design.",
       "readme_summary": "Cleans Seedream character sheets by removing the head from the full-body panels so only the close-up panel keeps a readable face.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -381,7 +381,7 @@
     },
     "seedream-location-asset": {
       "kind": "leaf",
-      "description": "Write structured Seedream prompts for cinematic location assets, reusable environment sheets, day and night lighting-state locks, and same-place environment plates for video restyles. Invoke when the user asks to create a location, interior, exterior, set reference, night version of a location, or establishing still with Seedream.",
+      "description": "Write Seedream prompts for reusable location plates, interiors, exteriors, establishing stills or lighting variants. Preserve set geography. Exclude video restyling and character or object sheets.",
       "readme_summary": "Writes structured Seedream prompts for cinematic location assets and reusable environment sheets. Use for creating locations, interiors, exteriors, set references, or establishing stills.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -399,7 +399,7 @@
     },
     "seedream-prop-asset": {
       "kind": "leaf",
-      "description": "Write structured Seedream prompts for prop and product identity sheets used as Seedance or storyboard references. Applies the prop threshold and acquisition-first rule, then plans the views - front and back by default, plus a side view when the user asks or the object's profile carries its identity. Invoke when the user asks for a prop sheet, product reference, hero object, vehicle, device, tool, scene-variant wearable, or prop state variant with Seedream.",
+      "description": "Plan Seedream prop or product identity sheets, hero objects, vehicles, scene-only wearables and state variants. Check existing references and acquisition first. Exclude standalone product advertising.",
       "readme_summary": "Writes structured Seedream prompts for prop and product identity sheets after the prop threshold and acquisition-first check. Shows front and back views by default, adding a side view when the user asks or the object needs it. Use for held, recurring, story-critical, or scene-variant objects that Seedance must reproduce.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -408,7 +408,7 @@
     },
     "seedream-storyboard": {
       "kind": "leaf",
-      "description": "Create, revise, and optionally generate production-ready cinematic storyboards\u2014from one hero panel with alternatives to a multi-panel continuity sequence\u2014with BytePlus Seedream. Supports two delivery modes \u2014 single-image grid (one image containing all panels, default) and separate images (one image per panel). Boards are planning and review artifacts, never Seedance references. Use whenever the user asks for storyboards, shot boards, continuity boards, storyboard frames, visual sequences, previsualization, scene panels, or image planning for film, advertising, animation, games, or AI video.",
+      "description": "Write or revise Seedream storyboard prompts for panels, shot sequences, continuity boards and previsualization. Default to one grid or use separate images on request. Exclude assembling existing panels.",
       "readme_summary": "Create, revise, and optionally generate production-ready cinematic storyboards\u2014from one hero panel with alternatives to a multi-panel continuity sequence\u2014with BytePlus Seedream. Boards are planning and review artifacts, never Seedance references.",
       "dependencies": [],
       "source_revision": "workspace",
@@ -417,8 +417,8 @@
     },
     "setup": {
       "kind": "tooling",
-      "description": "Interview users and remember local Studio preferences. Use for /setup, onboarding, changing defaults or remember my preferences. Not for credentials, installing tools or starting production.",
-      "readme_summary": "Interview users and remember safe workspace or production preferences across sessions without starting generation.",
+      "description": "Use /setup, \"run setup\" or \"remember my preferences\" to save prompt-only, end-to-end or step-by-step defaults. Exclude one-off requests, credentials and tool installation.",
+      "readme_summary": "Remember prompts only, end to end or review each step for this workspace or a named project.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,
@@ -435,7 +435,7 @@
     },
     "showcase-html": {
       "kind": "tooling",
-      "description": "Build and maintain a self-contained HTML canvas for generated-media projects created before HyperFrames Studio (projects with a showcase.json), and ad-hoc comparison pages (optional for Studio projects). For a pre-Studio canvas project, keep briefs, stage status, elements, prompts, references, images, audio, video takes, selections, review evidence, assemblies, and deliverables synchronized in one data-driven page throughout every production stage, and lock variants back into manifests. New production projects use a HyperFrames Studio project through studio_project.py instead. Use for pre-Studio canvas project review or lifecycle checkpoints, and whenever the user asks for an HTML gallery, before/after comparison, combined view, or local interface for comparing assets and choosing variants.",
+      "description": "Build local HTML galleries, before/after comparisons and pre-Studio production canvases. Use for legacy review checkpoints and variant selection. New productions use Studio.",
       "readme_summary": "Maintain the HTML production canvas of pre-Studio canvas projects and build ad-hoc comparison pages (optional for Studio projects).",
       "dependencies": [],
       "source_revision": "workspace",
@@ -453,7 +453,7 @@
     },
     "blocking-map": {
       "kind": "leaf",
-      "description": "Project-agnostic method for giving Seedance character DISPOSITION via a color-coded outline schematic \u2014 a \"staging reference\" (blocking map). Use WHENEVER a user attaches a frame/still and asks for a blocking map / staging reference, whenever a video prompt needs precise multi-character staging (who is where, facing which way), whenever characters jump seats or swap places between shot sizes, when a clip with people must continue but Seedance cannot extend it, or when these terms clearly refer to cinematic staging. Do not trigger for generic software diagrams, architecture, charts, or maps. Figures are ALWAYS bound to letters A, B, C, D... in PROMPT TEXT ONLY \u2014 no letters are drawn on the map. The map is GEOMETRY ONLY \u2014 it must never bleed style, colors, wardrobe, or location into the shot.",
+      "description": "Map screen positions, facing and eyelines from a still or scene for multi-character staging and continuity. Geometry only, with labels in prompt text. Exclude software diagrams and geographic maps.",
       "readme_summary": "Tigran's project-agnostic method for giving Seedance character DISPOSITION via a color-coded outline schematic \u2014 a \"staging reference\" (blocking map).",
       "dependencies": [],
       "source_revision": "workspace",
@@ -471,7 +471,7 @@
     },
     "scene-board-sheet": {
       "kind": "leaf",
-      "description": "Assemble and time a scene's storyboard from existing sketch panels. Derives the scene board record from the shot plan at a per-scene level (L1, L2 or L3, L2 by default), validates it, registers generated and edited panel files with lineage, plans panel-only repairs so only failed panels are edited, and builds annotated sheet pages, a floor-plan overview, a timed animatic and a static review page. Use for scene-based storyboards that must be granular and detailed, scene board review sheets, animatics, stale-board checks after a shot plan or panel change, and repair planning for failed panels. Planning and assembly only: it never generates images or produces a Seedance reference, and the only approval it records is a panel's scope as the input of a repair edit.",
+      "description": "Plan, validate and assemble scene boards, annotated sheets and timed animatics. Use for panel lineage, stale boards and scoped repairs. Never generates images or supplies video references.",
       "readme_summary": "Derive a scene's storyboard record from its shot plan at L1, L2 (default) or L3, register generated and edited panels, plan panel-only repairs, and build annotated sheets, an animatic and a static review page.",
       "dependencies": [],
       "source_revision": "workspace",
