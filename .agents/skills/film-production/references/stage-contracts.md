@@ -260,17 +260,19 @@ when the user explicitly requests sub-agent prompt review for the project or
 specific generation. The ordered `references:` array is verified 1:1
 against `shot.md` (same files, same order, same `@Image N` / `@Video N` /
 `@Audio N` bindings); the request's `generate_audio` matches the brief's audio
-route; no storyboard image is bound; and a requested Seedance 2.5 draft pass uses
-`resolution: "480p"` as a native Draft when the live schema supports it.
+route and no storyboard image is bound. Exact standard 2.5 and Premium
+require both `resolution: "480p"` and `draft: true`. Stop execution if these
+controls are unavailable. Other bindings follow their verified
+[execution profile](../../../contracts/seedance-execution-profiles.md).
 Initialize Studio at the delivery target, not the draft resolution. Record any
 explicit user override or verified operation constraint under the production
 policy.
 
 Required output: task registry entry, local media, exact prompt snapshot,
-provider metadata, actual media properties, cost fields, SHA-256, semantic QA
-including a comparison of the take against its shot plan, frame samples with
-top-left corner crops for leaked text, a speech-to-text diff for every locked
-line when dialogue exists, and `review` status. Wordless work does not invent a
+provider metadata, actual media properties, cost fields, SHA-256, `review` status and
+actual QA at the selected depth against the shot plan. Strict review includes
+frame samples with top-left corner crops for leaked text and a speech-to-text
+diff for every locked line. Explicit checks apply in either mode. Wordless work does not invent a
 transcript gate; audible ambience/music still needs listening.
 Scoped operations use request v3 and decisions v2 bound to the normalized shared
 project digest and selected unit context, with real unit-brief upstream hashes.

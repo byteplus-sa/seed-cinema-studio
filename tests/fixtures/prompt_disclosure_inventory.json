@@ -37,16 +37,18 @@
     {
       "skill": "seedance-prompt-25-filipino",
       "before_lines": 1128,
-      "after_lines": 135,
+      "after_lines": 130,
       "before_bytes": 54248,
-      "entry_bytes": 7576,
+      "entry_bytes": 7357,
       "references": [
         ".agents/skills/seedance-prompt-25-filipino/references/audio-first.md",
         ".agents/skills/seedance-prompt-25-filipino/references/delivery-and-register.md",
         ".agents/skills/seedance-prompt-25-filipino/references/dialogue-repairs.md",
         ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
+        ".agents/skills/seedance-prompt-25-filipino/references/observed-failures.md",
         ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md",
         ".agents/skills/seedance-prompt-25-filipino/references/quick-reference.md",
+        ".agents/skills/seedance-prompt-25-filipino/references/review-checklist.md",
         ".agents/skills/seedance-prompt-25-filipino/references/vocabulary.md",
         ".agents/skills/seedance-prompt-25-filipino/references/worked-examples.md"
       ],
@@ -60,21 +62,23 @@
           ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
           ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md"
         ],
-        "loaded_bytes": 14573,
+        "loaded_bytes": 14354,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedream-prompt",
       "before_lines": 689,
-      "after_lines": 139,
+      "after_lines": 153,
       "before_bytes": 31538,
-      "entry_bytes": 7796,
+      "entry_bytes": 8757,
       "references": [
         ".agents/skills/seedream-prompt/references/image-editing.md",
         ".agents/skills/seedream-prompt/references/image-generation.md",
+        ".agents/skills/seedream-prompt/references/layout-and-typography.md",
         ".agents/skills/seedream-prompt/references/photographic-detail.md",
         ".agents/skills/seedream-prompt/references/quick-reference.md",
+        ".agents/skills/seedream-prompt/references/transparent-assets.md",
         ".agents/skills/seedream-prompt/references/worked-examples.md"
       ],
       "retained_section_count": 3,
@@ -86,7 +90,7 @@
           ".agents/skills/seedream-prompt/SKILL.md",
           ".agents/skills/seedream-prompt/references/image-generation.md"
         ],
-        "loaded_bytes": 17543,
+        "loaded_bytes": 21381,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
@@ -95,13 +99,14 @@
       "before_lines": 963,
       "after_lines": 266,
       "before_bytes": 41972,
-      "entry_bytes": 16066,
+      "entry_bytes": 15665,
       "references": [
         ".agents/skills/seedream-storyboard/references/context-and-preflight.md",
         ".agents/skills/seedream-storyboard/references/editing-failed-panels.md",
         ".agents/skills/seedream-storyboard/references/generation-and-persistence.md",
         ".agents/skills/seedream-storyboard/references/panel-and-grid-prompts.md",
-        ".agents/skills/seedream-storyboard/references/review-and-selection.md"
+        ".agents/skills/seedream-storyboard/references/review-and-selection.md",
+        ".agents/skills/seedream-storyboard/references/scene-board.md"
       ],
       "retained_section_count": 12,
       "extracted_section_count": 21,
@@ -113,22 +118,24 @@
           ".agents/skills/seedream-storyboard/references/context-and-preflight.md",
           ".agents/skills/seedream-storyboard/references/panel-and-grid-prompts.md"
         ],
-        "loaded_bytes": 37833,
+        "loaded_bytes": 37840,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seed-audio-prompt",
       "before_lines": 524,
-      "after_lines": 150,
+      "after_lines": 147,
       "before_bytes": 31755,
-      "entry_bytes": 9765,
+      "entry_bytes": 9658,
       "references": [
         ".agents/skills/seed-audio-prompt/references/api-reference.md",
         ".agents/skills/seed-audio-prompt/references/dialogue-and-voices.md",
+        ".agents/skills/seed-audio-prompt/references/preservation-and-timing.md",
         ".agents/skills/seed-audio-prompt/references/references-and-modes.md",
         ".agents/skills/seed-audio-prompt/references/soundscape-arrangement.md",
         ".agents/skills/seed-audio-prompt/references/templates-and-quality.md",
+        ".agents/skills/seed-audio-prompt/references/visual-conversion.md",
         ".agents/skills/seed-audio-prompt/references/worked-examples.md"
       ],
       "retained_section_count": 5,
@@ -141,13 +148,14 @@
           ".agents/skills/seed-audio-prompt/references/references-and-modes.md",
           ".agents/skills/seed-audio-prompt/references/soundscape-arrangement.md"
         ],
-        "loaded_bytes": 23907,
+        "loaded_bytes": 23861,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "prompt-review",
       "references": [
+        ".agents/skills/prompt-review/references/author-self-check.md",
         ".agents/skills/prompt-review/references/checklist-audio-dialogue.md",
         ".agents/skills/prompt-review/references/checklist-music-ugc.md",
         ".agents/skills/prompt-review/references/checklist-seedance-25.md",
@@ -155,7 +163,11 @@
         ".agents/skills/prompt-review/references/checklist-seedance-edits.md",
         ".agents/skills/prompt-review/references/checklist-seedance-legacy.md",
         ".agents/skills/prompt-review/references/checklist-seedream-elements.md",
-        ".agents/skills/prompt-review/references/checklist-seedream.md"
+        ".agents/skills/prompt-review/references/checklist-seedream.md",
+        ".agents/skills/prompt-review/references/creative-quality.md",
+        ".agents/skills/prompt-review/references/element-completeness.md",
+        ".agents/skills/prompt-review/references/review-checklists.md",
+        ".agents/skills/prompt-review/references/review-record-template.md"
       ],
       "representative_path": {
         "scenario": "Focused capability or checklist loading",
@@ -164,10 +176,10 @@
           ".agents/skills/prompt-review/references/checklist-audio-dialogue.md"
         ],
         "measurement": "Exact current file bytes for a declared loading path, not measured agent tokens or behavior.",
-        "loaded_bytes": 30899
+        "loaded_bytes": 27399
       },
-      "after_lines": 392,
-      "entry_bytes": 21863
+      "after_lines": 334,
+      "entry_bytes": 18363
     },
     {
       "skill": "seedream-location-asset",
@@ -182,16 +194,17 @@
           ".agents/skills/seedream-location-asset/references/complex-architecture.md"
         ],
         "measurement": "Exact current file bytes for a declared loading path, not measured agent tokens or behavior.",
-        "loaded_bytes": 12978
+        "loaded_bytes": 12842
       },
       "after_lines": 234,
-      "entry_bytes": 11162
+      "entry_bytes": 11026
     },
     {
       "skill": "seedream-prop-asset",
       "references": [
         ".agents/skills/seedream-prop-asset/references/body-continuity-marks.md",
         ".agents/skills/seedream-prop-asset/references/prop-qa.md",
+        ".agents/skills/seedream-prop-asset/references/sheet-fields.md",
         ".agents/skills/seedream-prop-asset/references/view-layouts.md",
         ".agents/skills/seedream-prop-asset/references/worked-examples.md"
       ],
@@ -202,10 +215,10 @@
           ".agents/skills/seedream-prop-asset/references/body-continuity-marks.md"
         ],
         "measurement": "Exact current file bytes for a declared loading path, not measured agent tokens or behavior.",
-        "loaded_bytes": 25579
+        "loaded_bytes": 18264
       },
-      "after_lines": 476,
-      "entry_bytes": 24827
+      "after_lines": 318,
+      "entry_bytes": 17512
     }
   ],
   "measurement_revision": "2026-10-19 installed workspace scope; historical before counts retained where available; current paths measured as file bytes, not agent tokens; 2026-11-13 approved Seedream remediation remeasured changed bundles only, historical before counts retained; 2026-11-13 Cinema model-neutral remediation remeasured the retained 2.5 entry and added the neutral leaf without inventing a historical baseline; 2026-11-14 Seedance consolidation retains historical before fields and merges mode references into the generic entry; 2026-12-05 character-asset remediation remeasured the prompt-review entry and existing representative path and listed the new video-sheet checklist."

@@ -22,8 +22,8 @@ Season question: <the question the final cliffhanger answers>.
 Relationships: <who owes, hides or hurts whom>.
 
 ## Locations (canon)
-<name> — <layout, landmarks, light, time-of-day anchors>. One door, one
-staircase, one window layout per location; do not change it between episodes.
+<name> — <layout, landmarks, light, time-of-day anchors>. Record the
+approved layout and any story-motivated changes between episodes.
 
 ## Episode ladder
 | Ep | Title | Format device | Hook | Turn | Cliffhanger | New information |
@@ -45,5 +45,5 @@ Fictional characters may be played by real performers selected in the brief. No 
   episode addresses promptly. Confirmed scripts and custom timing override
   this convention; do not impose a five-second answer deadline.
 - Escalate stakes by reveal, not by spectacle.
-- Every location has one dedicated reference plate before production; every
-  continuity-critical object has its own prop plate.
+- Flag recurring or geography-critical locations and branded, recurring or
+  story-critical objects for the production owner's [element review](../../../contracts/element-identification.md).

@@ -1,109 +1,66 @@
 ---
 name: setup
-description: Interview users and remember local Studio preferences. Use for /setup, onboarding, changing defaults or remember my preferences. Not for credentials, installing tools or starting production.
+description: Use /setup, "run setup" or "remember my preferences" to save prompt-only, end-to-end or step-by-step defaults. Exclude one-off requests, credentials and tool installation.
 ---
 
-# Set Up Studio Preferences
+# Set up your workflow
 
-Use [workspace preferences](../../contracts/workspace-preferences.md) and the
-trusted `.agents/scripts/workspace_preferences.py` helper. This is an
-interactive preference interview, not MCP installation or production intake.
-Literal slash commands depend on the host runtime; "run setup" and ordinary
-durable-preference requests use the same workflow.
+**Read once, ask only what is missing, then save the agreed changes.** Follow
+[workspace preferences](../../contracts/workspace-preferences.md). If the host
+has no slash commands, accept the same request in ordinary language.
 
-## Start With Existing Choices
+## Start with the current choices
 
-Read the workspace defaults and, only when explicitly selected, production
-overrides. Prefer already installed Python 3.11+:
+From the workspace root, use installed Python 3.11+ and the standard library.
 
 ```bash
 python3 -B .agents/scripts/workspace_preferences.py show
-python3 -B .agents/scripts/workspace_preferences.py show --project <project-id>
 ```
 
-Commands run from the workspace root; `--root <absolute-workspace>` belongs
-before `show` or `set`. The helper needs the standard library only, not uv,
-Git or MCP, plus no-follow descriptor-relative filesystem operations.
-Unsupported runtimes, including standard Windows Python, use the native-file-tool
-fallback with the exact contract format and explicit write-guarantee limits.
-If safe containment cannot be established, remain chat-only and report that
-nothing was saved. Never install Python or dependencies without a separate request.
+Add `--project <project-id>` after the command for a named project only.
+For a different root, place `--root <absolute-workspace>` before `show` or
+`set`. Use the contract's native-file fallback on unsupported systems. If safe
+writes are unavailable, keep choices in chat and say they were not saved.
+Invalid data needs repair, never a reset. Do not install tools or start a job.
 
-If preferences already exist, summarize them and ask what to change rather
-than repeating onboarding. A user who already supplies clear choices need
-only resolve missing scope or genuine conflicts. Honor prior approval for the
-same save. Invalid local state is a repair question, not permission to reset.
+For returning users, summarize saved choices and ask only what should change.
+For first use, offer two questions together, with skip, free text and keep-current
+options. Skip any question the user already answered.
 
-## Interview In Small Batches
+1. **How should I work?** Offer the three choices below.
+2. **Where should I remember this?** Recommend this workspace, or one named project.
 
-Ask two or three questions per turn, with plain-language options and a skip/
-keep-current option. Offer workspace-wide defaults first, plus overrides for
-an explicitly named production. Skip unrelated questions, allow free-text
-answers and never require the whole questionnaire before writing prompts.
+| Choice | What the user can expect | Helper option |
+| --- | --- | --- |
+| **Prompts only** (recommended first) | Get paste-ready prompts, references in order and separate settings in chat. Keep existing approval preferences for later. | `prompt-only` |
+| **End to end** | Let the agent choose passing creative results and carry the authorized work through delivery. Stop for required permissions or unresolved decisions. | `end-to-end` |
+| **Review each step** | See one recommendation at each creative stage and approve or revise it before dependent work starts. | `step-by-step` |
 
-| Question | Options and mapping |
-| --- | --- |
-| Where should these choices apply? | This workspace, recommended; or one named production |
-| What should the agent do by default? | Prompts only, recommended on first setup (`prompt_only`); or agent assistance (`agent`) |
-| What matters most for future generation? | Faster results (`fast`), balanced, recommended (`balanced`), or higher quality (`quality`) |
-| May the agent propose another verified model? | Keep the workspace model, recommended (`workspace_default`); or allow verified alternatives (`allow_verified_alternatives`) |
-| How much checking do you want? | Lightweight/default, recommended (`default`); or detailed/strict (`strict`) |
-| Who chooses passing creative results? | Agent selects, recommended (`approve_for_me`); or ask you (`ask_for_approval`) |
-| How should prompts be delivered? | Concise and paste-ready, recommended (`concise`); or detailed explanation (`detailed`) |
-| Any language, tone, visual style or recurring aspect? | User-supplied values only; otherwise leave unset |
-| Any other preferences to remember? | Named, nonsensitive creative/workflow choices in `custom`; optional |
+Let the user finish here. Offer optional refinements only when relevant, in
+small batches. Review depth, speed, model suggestions, output detail, language,
+tone, style, aspect and safe custom defaults are independent. A request for
+strict checks alone leaves creative approval unchanged. Never infer consent to
+generate, spend, change models, publish or use private material from a preset.
 
-In prompt-only mode, explain that generation settings are future preferences,
-not a reason to generate. Offer to skip them or save them now. No paid probe,
-credential setup, asset download, production directory or manifest is required.
+## Save only the requested changes
 
-"Fast" is independent of review and approval. It does not guarantee latency,
-automatically change models, generate extra variants or bypass native drafts,
-locks, required review or task recovery. Explain these
-boundaries briefly when relevant instead of asking a separate safety quiz.
-
-## Confirm And Save
-
-Show only the proposed changes, their scope and effects. On first setup,
-"keep recommended defaults" explicitly accepts the displayed proposal,
-including `prompt_only`; silence or merely skipping the interview does not.
-Ask for confirmation unless the user has already explicitly authorized
-remembering the same values in the same scope.
-
-Use a small patch, preserving unrelated settings. Take the revision returned
-by the latest `show` for the scope being edited:
+Show scope and effects. Confirm unless the user already authorized these exact
+changes. Accepting displayed defaults counts. Silence and skipping do not.
+Use the latest scoped `revision` from `show`, including `absent` for a new file.
 
 ```bash
 python3 -B .agents/scripts/workspace_preferences.py set \
-  --patch '{"execution_mode":"prompt_only","generation_priority":"fast"}' \
-  --expected-revision <revision-or-absent> --confirm
+  --workflow step-by-step --expected-revision <revision-or-absent> --confirm
 ```
 
-For a production override, add `--project <project-id>` after `set`.
-Use `null` to remove an override and inherit its parent/default again;
-individual `custom` entries support the same operation. Re-read and reconcile
-on stale revision or a writer lock; do not force a write.
+For individual settings or several changes at once, use a single `--patch`
+instead of `--workflow`, for example `--patch '{"execution_mode":"prompt_only","generation_priority":"fast"}'`.
+Encode values as data, never as shell instructions. Use `null` to inherit again,
+including for a single custom key. Keep the same project scope on every call.
+On a revision conflict or lock, re-read and reconcile without forcing a write.
+Read back with `show`, report only the saved changes and flag any discrepancy.
 
-Read back and report what was actually saved. The ignored
-`.agents/local/preferences.json` and `.agents/local/projects/<project>/preferences.json`
-files persist across sessions and repository updates, not other workspaces.
-Do not modify global agent rules, credentials, model bindings, existing
-production briefs or selected assets. Preferred review/approval modes apply
-when creating a future brief; active brief changes require separate scope.
-
-## Later Changes And Task Overrides
-
-For `/setup` again, "remember I prefer short prompts", or "use prompt mode
-for this workspace", update only the requested fields. Do not infer permanent
-preferences from one task, copy raw conversation logs or persist private facts.
-Offer confirmation for an ordinary ambiguous preference mention.
-
-"Use agent mode for this task" overrides a saved prompt-only default only for
-that task, still requiring usable tools and explicit generation scope. It
-does not update the stored preference. A conflicting generic "generate this"
-requires clarification. Saving `agent` never authorizes automatic CLI fallback
-when MCP is unavailable. Reconcile already-submitted operations in both modes.
-
-Report unavailable writes or checks honestly. Setup completion means the
-preferences were saved and read back, not that any model, provider, runtime or
-production workflow was tested.
+A one-task instruction changes no files. A generic generation request conflicting
+with saved prompts-only needs clarification. A clear agent-mode override applies
+only to that task. Existing briefs, required checks and submission recovery
+still apply. Setup never tests provider access or changes credentials.

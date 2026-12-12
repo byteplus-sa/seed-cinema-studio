@@ -12,43 +12,43 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/story-development/SKILL.md",
-      "computedHash": "bca7981714bc9f009809ca6704ae358e40f1288ecb2f75b43c76c7e07dc9ddba"
+      "computedHash": "5f919d02cb2269dc4d8bcddda6a67a5f205b7eeb60680da62539acff8b191680"
     },
     "series-continuity": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/series-continuity/SKILL.md",
-      "computedHash": "215ecef60aba85d7f62fe00999f389c0775c4e13afab4f49091f556cc63e0ce4"
+      "computedHash": "48bc162fadcd9c2d76df0848a36ad5f7c430465d3b58fe83ce6c2d30b1139cb2"
     },
     "editorial-review": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/editorial-review/SKILL.md",
-      "computedHash": "70233a41254a9be6cc7f230f45fbf1fd1a0fe7763f01adc13419726397285348"
+      "computedHash": "dde228d1cd7e0444778019da682ccbaf20052b1730b0889d02c8212c97cb50a9"
     },
     "sound-post": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/sound-post/SKILL.md",
-      "computedHash": "69d0939eea692cb73cceaf9c596929bee220ec56d3d6e2aad5ea1e52300eefba"
+      "computedHash": "eade3d026fd22dfadc068501c830c06653041b757b4386ba382ad3b4831a7c32"
     },
     "subtitle-sidecars": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/subtitle-sidecars/SKILL.md",
-      "computedHash": "57c2bd8ac9a2ff114f4387bb4c6aea33439a47ed12c9b7a0a78d1dfa94e89b0b"
+      "computedHash": "ef0e5ab59692d29716dbb2a0bb8f294d1a9ebeea0775cee7f1be6631300265b7"
     },
     "production-localize": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/production-localize/SKILL.md",
-      "computedHash": "24080efa2fa16761aeabad2d088038d0e0271a4294d50efa7f8baf1a92414b91"
+      "computedHash": "4ccf6aae06a218a934a72240a0807fbc1517759c93f8b43e0516a30cbff6c049"
     },
     "brief-intake": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "51d77f08f2a734ee45e7f5c7af51011a73d2dd810be7ab95a8a30eecb74c2230"
+      "computedHash": "b4981a1eefd7f1777b4c877c1cbe6a47a7ae4d6392aaee6891d9934a9df47b26"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -66,19 +66,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/filipino-micro-drama/SKILL.md",
-      "computedHash": "56b3fe8b3aeeb34bdd43fe6145332e991cb7c0b3b84eb1f54da85e2124148835"
+      "computedHash": "3cc2ee832321f089a26008d4177b04e937b6241eb24f3edb0fecb75be52a40fa"
     },
     "film-production": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "a7680767f81aefd2e8b4ff38fb7917c11502c0aa6ee866759c1fe99767b75317"
+      "computedHash": "ce225d40c170741c74bc98601f8f88e8990ea5921b6f68314b1ec8ef981879b4"
     },
     "html-graphic-render": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/html-graphic-render/SKILL.md",
-      "computedHash": "e173c6a4fa705fb8207d20d6d847b1424513660cbed04dc167ccd15d5eb544bc"
+      "computedHash": "96698e459220461b2ed299c9e55406bd71310607061f178a4aadcb849e6c96d7"
     },
     "hyperframes": {
       "source": "heygen-com/hyperframes",
@@ -102,43 +102,43 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/illustrated-story-short/SKILL.md",
-      "computedHash": "577198a2971b3bf4c6b887e091d7e163aa79bfe909db80970b3c9feb9a0cadf4"
+      "computedHash": "35794ccfa83a9a284917cb33b69c602f73e2a71666b39961fcd64ace2379cf8a"
     },
     "micro-drama": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/micro-drama/SKILL.md",
-      "computedHash": "1330d4d2dd980ae63e45ac87449af428c9878615475cb569680f98e2b384dd75"
+      "computedHash": "28aa179be1b9fca6347c320ff1de7386de67f58ab696ca8fe5de078028617ad6"
     },
     "microdrama-localize": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-localize/SKILL.md",
-      "computedHash": "f03a41302039a6946d38d4e423f7ceda054d1c4c67f068179d8031b26259fcab"
+      "computedHash": "de8a57e909c2d0c061737250c965ed6d00cc6d045e4d9439c29a153669c977ac"
     },
     "microdrama-story-formats": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-story-formats/SKILL.md",
-      "computedHash": "e9c085af560f6dd01542c37f1099491d717e49294e0270f09d3a8c9ba3eec032"
+      "computedHash": "5080fa8e77fd902b4ea24de134fd1f677803330b42d9b72b500245648ccc8e0d"
     },
     "microdrama-subtitles": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/microdrama-subtitles/SKILL.md",
-      "computedHash": "bd234669a4d19b50badd446d1e1052ba831f0f080bc18b59fa1d3ab39f10b597"
+      "computedHash": "b578a11713fc5b9e5084c0ece6087d3e1e0fc4273adc4da830781987210a9b70"
     },
     "prompt-review": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "97be0c9dea3e209f3c3e31300154ec0dea66d8b169ceaeadfd5dd26407b7d944"
+      "computedHash": "b96b1e11f763c785f110bb9f34c0676fe147d18cfe34068ab4969bcc54daba2f"
     },
     "seed-audio-prompt": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seed-audio-prompt/SKILL.md",
-      "computedHash": "ba21b88539cbe9b144f2faef488906bce065cb46a6d080bf38208995b07df475"
+      "computedHash": "fb93f167f7de22b7841ed35bc38a80466eed1b9649aa2afdf66c0eedf0652128"
     },
     "seed-audio-15-prompt": {
       "source": "./local",
@@ -158,13 +158,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-acting-console/SKILL.md",
-      "computedHash": "c5b86a8cf90423a305c1250ab5af1929256cb883475d3354c72a9fc165a1bad5"
+      "computedHash": "2668a9a2cb3663bda2873db2a99397d9328e85322974121739849ce1e2758715"
     },
     "seedance-camera-presets": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-camera-presets/SKILL.md",
-      "computedHash": "a1f31b7e53be6daa92c570eb620dc29c4fdcade69c3c75f354a1076026f216fe"
+      "computedHash": "f8425a4953c12ee0450cb1d9ef12ad6888bea36e024d7876bf5d5c478504a637"
     },
     "seedance-character-sheet": {
       "source": "./local",
@@ -184,13 +184,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lens-presets/SKILL.md",
-      "computedHash": "0f29c396e92d92ca994f28d8e98944ea2efb3d6d670c61f1f607f3b8f6750238"
+      "computedHash": "994eb9a69d3e5da1ae97bd75cfaa567a67ca0c0628fac37bd0bcd12c3762471e"
     },
     "seedance-lighting-presets": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lighting-presets/SKILL.md",
-      "computedHash": "5719b1e09b5f017f68f51bc7e9378063784d3107b2a64b813b37348377eb4beb"
+      "computedHash": "c008804a0e52d8d7c30a4d5e374f2ea6a940b32894489e4cce56e99c9fcf8fee"
     },
     "seed-genjutsu": {
       "source": "./local",
@@ -215,13 +215,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt-25-dialogue/SKILL.md",
-      "computedHash": "c33ce9f3605d70e400d24e795c849466bac650c6da60309c88cc7a988fa6d9ae"
+      "computedHash": "2bddaf018a4e40c14cc6ce74ee577801793b40e91364212228cec966e193aafd"
     },
     "seedance-prompt-25-filipino": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt-25-filipino/SKILL.md",
-      "computedHash": "b6e5f2fb3c5994e7ac20f729dc625cf5a2ca26c87f8eaed540e75849cabcdf8b"
+      "computedHash": "a3ff652f37bf79f6afd2375c1cec33ceb1c8ef522f895ac0f65c6eab6d915bfc"
     },
     "seedance-shot-design": {
       "source": "./local",
@@ -239,7 +239,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-outfit/SKILL.md",
-      "computedHash": "1d87036d66365a68205b9e2163b9d5f42a5d41679fccdb088da987a97668f4da"
+      "computedHash": "587eb52fa52c810c24e30639eacc1876ef751f14af6fde94337bdd0f793c553d"
     },
     "seedream-character-sheet": {
       "source": "./local",
@@ -251,19 +251,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-character-sheet-cleanup/SKILL.md",
-      "computedHash": "f0e6933cda6805b8322fd1da59cae04bc3356ccebdb1dfd661554f5a90e758c4"
+      "computedHash": "af0b6afff00c5c5fbcdf9f8c80e5ac6056bd62767ceef68fde88d09fe2bc8f07"
     },
     "seedream-edit": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-edit/SKILL.md",
-      "computedHash": "e72c8ae961117cd802d90315b91866bbf8ee9abac121a6fe170e5186b11ffc5a"
+      "computedHash": "91c1a804816b355577fb7e499e0cfd996bd28d4e32fcd97c961c7938a28a88ea"
     },
     "seedream-location-asset": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-location-asset/SKILL.md",
-      "computedHash": "97f8cefd66df005979d5324ddc1c4207487098273ab991073e61c269901afb45"
+      "computedHash": "a169382e60ba256c053d2749ce2f653f2574bea0243b5d9af07abb095f0ce2af"
     },
     "seedream-prompt": {
       "source": "./local",
@@ -275,20 +275,20 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-prop-asset/SKILL.md",
-      "computedHash": "9d2ed6f7d5b6d5408343ecbd3d6fda5a6720ce81f2b1bfe77b9c951aa6e39ceb"
+      "computedHash": "65a821fa5854785ec2c18c05e60bb2d27da118596d2946f6af49830b509e20c9"
     },
     "seedream-storyboard": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedream-storyboard/SKILL.md",
-      "computedHash": "2578017db23a59fd61cac4093e9d1174192a080c044a5cd296aa579a472e3a26"
+      "computedHash": "8103f3527ece697df063d8b7867922971433f071aefc00ef4f433c25575a30ff"
     },
     "setup": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/setup/SKILL.md",
       "sourceNotes": "Project-local preference onboarding, not global configuration or production authorization.",
-      "computedHash": "bed54a2aaf0621db463fd9c0dca56cf77f0192e5f6e04869c219abb11b29da80"
+      "computedHash": "506c42a1244c26a5d79aaf86f708e6d147418859569b3a369e561b2d78c61b0a"
     },
     "update": {
       "source": "./local",
@@ -301,7 +301,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/showcase-html/SKILL.md",
-      "computedHash": "bfa819265f3a4e2c2f78c3b584c94af07acf81b4a8a5891852d70ce653917fbd"
+      "computedHash": "5d4eb917c9920cfd0fab4e5888679a9065f0122dd529dd7cf46538b1127a9012"
     },
     "template-factory": {
       "source": "./local",
@@ -313,19 +313,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/blocking-map/SKILL.md",
-      "computedHash": "e0e49908a51aed25a7c9147925ac7841d4e1a8a21bc80358d930572c6ec5ce32"
+      "computedHash": "d0839dd830bb51e1ba017f73c168360a9e35529ec73d47a49d6a130af241ac25"
     },
     "scene-craft": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/scene-craft/SKILL.md",
-      "computedHash": "006cb27f1707f6b5e6f46d035b9351713e9622a4218a9a57849fffdd735a9458"
+      "computedHash": "32320c15060d8c5c2c03ee2ce2451e3771b1040b3919910f56b3e4ee784d2a19"
     },
     "scene-board-sheet": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/scene-board-sheet/SKILL.md",
-      "computedHash": "a6898c5e27f99714e73f7e8e1d5285a1015f3c09fbdeeae8df6436242ad9b776"
+      "computedHash": "858561bf7076faf99c6b53e90861044e8012c12c82f246fe9281ae8acd8d1173"
     }
   }
 }

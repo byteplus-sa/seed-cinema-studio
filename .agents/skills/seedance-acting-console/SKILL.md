@@ -5,8 +5,8 @@ description: Encode supplied performance intent as Seedance cues. Use for acting
 
 # Seedance Acting Console
 
-Translate caller-supplied performance intent into concise, shot-ready
-intent/trigger/response cues. Keep scene interpretation in the performance
+Translate supplied performance intent into shot-ready cues for the selected model.
+Use intent, trigger and response. Keep scene interpretation in the performance
 plan; do not repeat it in every prompt.
 
 This skill is **prompt-composition only**. It never generates media, invokes
@@ -201,31 +201,8 @@ with retiming/splitting options for authorization; do not shorten text, remove
 locked pauses, accelerate delivery or change shot duration to make it fit.
 Keep performance beats inside the authorized speaking window.
 
-### Worked example
-
-Hypothetical supplied plan: B wants A to stay to finish their conversation.
-At beat b020, A picks up a bag; B delays departure through their shared
-tablecloth-folding task. A's supplied listening task is to consider the appeal
-without accepting yet. Locks: held medium two-shot, English, no tears, no
-additional dialogue, no resolved departure.
-
-```text
-ACTING TASK - B; b020
-INTENT: Delay A's departure by inviting completion of the shared task.
-TRIGGER -> RESPONSE: A picks up the bag -> B looks from the unfinished fold
-to A and offers the remaining corner while speaking.
-LISTENER - A: Consider the appeal; pause with the bag without taking the corner.
-CONTINUITY: The fold remains unfinished; A has not agreed to stay.
-Dialogue language: English. B says as a quiet invitation: {There is one corner left.}
-```
-
-For the full scene prompt, the caller places this block in the six-part formula
-(Subject + Action + Scene + Visual Style + Camera + Audio) as the subject/action
-section, using `seedance-prompt` for craft and mode-specific guidance while
-verifying syntax for the selected model and operation. The caller owns
-composition; this leaf does not select or execute a model.
-
----
+For a complete illustration of the output grammar, see the [worked example](references/performance-example.md).
+Use the supplied character, performance and framing for the actual shot.
 
 ## Audio reinforcement (optional)
 

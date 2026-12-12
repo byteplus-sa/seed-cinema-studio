@@ -1697,6 +1697,9 @@ def _record_render(
     runner: Runner,
     produced_by: str,
     inputs_digest: str | None,
+    *,
+    renderer: dict[str, Any] | None = None,
+    published_output: Path | None = None,
 ) -> Path:
     project = studio_context(project)
     renders = studio_path(project, "renders").resolve()
@@ -1704,6 +1707,8 @@ def _record_render(
     if not output.is_file() or not output.is_relative_to(renders):
         raise StudioError("Render must be an existing file inside studio/renders")
     sidecar = output.with_name(output.name + ".render.json")
+    if renderer is not None and (sidecar.exists() or sidecar.is_symlink()):
+        raise StudioError("Native render record already exists; choose a new render name")
     if not project.legacy and sidecar.exists():
         raise StudioError("A scoped render record is immutable; choose a new render name")
     record = {
@@ -1711,7 +1716,7 @@ def _record_render(
         "produced_by": produced_by,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "output": {
-            "path": output.relative_to(production_root(project)).as_posix(),
+            "path": (published_output or output).relative_to(production_root(project)).as_posix(),
             "sha256": sha256_file(output),
             "bytes": output.stat().st_size,
             "probe": probe_media(output, runner),
@@ -1724,6 +1729,8 @@ def _record_render(
         },
         "frames": provenance(project, discover_shots(project))["frames"],
     }
+    if renderer is not None:
+        record["renderer"] = renderer
     write_checked(sidecar, record, "studio-render-record.schema.json")
     return sidecar
 
@@ -1733,20 +1740,56 @@ def render(
     name: str = "final",
     quality: str = "delivery",
     runner: Runner = subprocess.run,
+    *,
+    preserve_native: bool = False,
 ) -> Path:
+    if not isinstance(preserve_native, bool):
+        raise StudioError("preserve_native must be a boolean")
     with studio_writer(project) as context:
-        return _render(context, name, quality, runner)
+        return _render(context, name, quality, runner, preserve_native=preserve_native)
+
+
+def _render_native(
+    project: ProductionContext, output: Path, quality: str, runner: Runner, before: str,
+) -> Path:
+    import studio_native_render
+
+    # Keep both artifacts private until verification and record validation finish.
+    with tempfile.TemporaryDirectory(prefix=".native-", dir=output.parent) as directory:
+        staged = Path(directory) / output.name
+        renderer = studio_native_render.export(project, staged, quality, runner)
+        renderer["arguments"][-1] = output.relative_to(project.production_root).as_posix()
+        record = _record_render(
+            project, staged, ["render", "--quality", quality, "--preserve-native"],
+            runner, "render", before, renderer=renderer, published_output=output,
+        )
+        if tree_digest(project) != before:
+            raise StudioError("the Studio project changed during the render; render again")
+        sidecar = output.with_suffix(".mp4.render.json")
+        # Hard links publish complete files on the same filesystem without replacement.
+        try:
+            os.link(staged, output)
+            try:
+                os.link(record, sidecar)
+            except BaseException:
+                if output.exists() and not output.is_symlink() and output.samefile(staged):
+                    output.unlink(missing_ok=True)
+                raise
+        except FileExistsError as error:
+            raise StudioError("Native render or record already exists; choose a new render name") from error
+        return sidecar
 
 
 def _render(
-    project: Path | ProductionContext, name: str, quality: str, runner: Runner
+    project: Path | ProductionContext, name: str, quality: str, runner: Runner,
+    *, preserve_native: bool = False,
 ) -> Path:
     project = studio_context(project)
     if not NAME_PATTERN.match(name):
         raise StudioError(f"Invalid render name {name!r}")
     if quality not in RENDER_QUALITIES:
         raise StudioError(f"Quality must be one of {sorted(RENDER_QUALITIES)}")
-    if quality in DELIVERY_QUALITIES:
+    if preserve_native or quality in DELIVERY_QUALITIES:
         blocking = blocking_issues(status(project), include_selection=True)
         if blocking:
             raise StudioError(
@@ -1754,6 +1797,12 @@ def _render(
                 f"{blocking[0]['shot_id']} {blocking[0]['code']}"
             )
     output = studio_path(project, "renders", f"{name}.mp4")
+    if preserve_native:
+        sidecar = output.with_suffix(".mp4.render.json")
+        if output.parent.is_symlink() or output.is_symlink():
+            raise StudioError("Native render requires a real output directory and filename")
+        if sidecar.exists() or sidecar.is_symlink():
+            raise StudioError("Native render record already exists; choose a new render name")
     if output.exists():
         raise StudioError(
             f"{output.name} already exists; choose a new --name instead of overwriting"
@@ -1761,6 +1810,8 @@ def _render(
     root = studio_root(project)
     files = render_inputs(root)
     before = input_digest(root, files)
+    if preserve_native:
+        return _render_native(project, output, quality, runner, before)
     try:
         with tempfile.TemporaryDirectory(prefix="cinema-render-") as directory:
             source = Path(directory).resolve() / "studio"
@@ -2832,7 +2883,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     for name in COMMANDS:
-        sub = commands.add_parser(name)
+        # A partial flag must never select a different render backend.
+        sub = commands.add_parser(name, allow_abbrev=name != "render")
         sub.add_argument("project", type=Path)
         sub.add_argument("--unit")
         if name == "init":
@@ -2853,6 +2905,10 @@ def build_parser() -> argparse.ArgumentParser:
             sub.add_argument("--decision", type=Path, required=True)
         if name == "render":
             sub.add_argument("--name", default="final")
+            sub.add_argument(
+                "--preserve-native", action="store_true",
+                help="Export one selected, unedited BT.709 take with native AAC or silence via FFmpeg",
+            )
             sub.add_argument(
                 "--quality", default="delivery", choices=sorted(RENDER_QUALITIES)
             )
@@ -2931,7 +2987,8 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         passed = check_passed(completed)
         return {"ok": passed, "output": completed.stdout[-4000:]}, int(not passed)
     if command == "render":
-        return {"ok": True, "record": str(render(project, args.name, args.quality))}, 0
+        record = render(project, args.name, args.quality, preserve_native=args.preserve_native)
+        return {"ok": True, "record": str(record)}, 0
     if command == "stage":
         return {"ok": True, **run_stage(args)}, 0
     if command == "record-selection":
@@ -2971,4 +3028,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    # Lazy renderer and editorial imports must share this CLI's StudioError.
+    sys.modules.setdefault("studio_project", sys.modules[__name__])
     raise SystemExit(main())

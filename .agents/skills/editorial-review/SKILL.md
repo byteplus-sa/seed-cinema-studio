@@ -20,10 +20,11 @@ A shot plan alone supports a coverage proposal, not a cut review.
 
 ## Procedure
 
-1. For a cut, inventory the actual ordered placements and source trims. Preserve Studio
-   as the editable authority. Draft `editorial/<unit>/main.json` only as a
-   candidate snapshot or reconcile an existing record explicitly; never
-   silently replace an accepted snapshot. Preserve previous versions.
+1. For a standalone Draft or take, go directly to playback in step 3.
+   For a cut, inventory the actual ordered placements and source trims.
+   Keep Studio as the editable authority. Return a candidate snapshot
+   separately. The caller owns explicit reconciliation of
+   `editorial/<unit>/main.json` and preserves earlier versions.
 2. When a snapshot is available, validate it with the read-only command below. Version 1 represents
    straight cuts, source trims and timeline gaps. For overlaps, dissolves,
    speed changes or unsupported layers, record the limitation and retain the
@@ -73,7 +74,7 @@ uv run python .agents/scripts/production_post.py editorial projects/<slug> \
 
 ## Outputs
 
-Return the explicit edit record and `editorial/<unit>/review-vNN.md`, with
+For a cut, return the available edit record and `editorial/<unit>/review-vNN.md`, with
 hash-bound observations. A candidate's `source_edit` binds the current Studio
 entrypoint or a supplied exported edit snapshot; it is not a whole-Studio-tree
 fingerprint. The calling integration must compare current selections, full

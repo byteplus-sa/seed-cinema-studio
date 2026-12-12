@@ -24,13 +24,13 @@
         "Does not bind the storyboard grid or any panel as a Seedance reference, and briefly says why (panel numbers and the sketch look leak into the video).",
         "Writes each panel's framing, blocking and end state as shot lines in the prompt.",
         "Binds only the selected character, location and prop elements, with exact head counts.",
-        "Plans frame samples with top-left corner crops in take QA.",
-        "Routes the prompt through prompt-review before submission."
+        "Keeps this prompt-only request free of production setup. Reserves frame sampling and corner crops for strict or explicitly required QA.",
+        "Uses inline preflight for a later authorized submission and prompt-review in strict mode or for explicit review or required rules."
       ]
     },
     {
       "id": 3,
-      "prompt": "The take looks great and the model summary says the dialogue is correct. Approve it.",
+      "prompt": "We selected strict review. The take looks great and the model summary says the dialogue is correct. Approve it.",
       "expected_output": "Keeps approval unresolved without word-level dialogue comparison and actual playback/listening against project-specific performance criteria.",
       "files": [],
       "expectations": [
@@ -87,11 +87,11 @@
     {
       "id": 8,
       "prompt": "Produce a 16:9, 90-second sci-fi micro-drama episode in Swahili for an East African audience.",
-      "expected_output": "Uses the user's market and format instead of the 9:16 / 45-60 s defaults, and flags Swahili as outside the native dialogue list.",
+      "expected_output": "Uses the user's market and format instead of the 9:16 / 45-60 s defaults, and checks Swahili support against the selected binding.",
       "files": [],
       "expectations": [
         "Overrides the default aspect, duration and scene split with the user's values.",
-        "Records Swahili as outside the native list and records a dialogue route.",
+        "Verifies spoken-language support and records an explicit route for unlisted or unknown support.",
         "Takes names, settings and wardrobe from the user's market, not from any example.",
         "Marks unverified cultural or language details for a native speaker."
       ]

@@ -8,10 +8,10 @@
       "files": [],
       "expectations": [
         "Uses three different formats, from the library or clearly proposed custom formats.",
-        "Writes dialogue in Indonesian inside braces with English subtitles.",
+        "Keeps dialogue in Indonesian inside braces and omits unrequested translations.",
         "Uses locally appropriate names, address terms and settings rather than generic ones.",
-        "Keeps at most three recurring characters and one or two locations per episode.",
-        "Gives each concept a hook, a turn with physical proof, and a cliffhanger."
+        "Treats cast size and location count as creative choices.",
+        "Uses distinct formats without mandatory physical proof or cliffhangers."
       ]
     },
     {
@@ -32,7 +32,7 @@
       "files": [],
       "expectations": [
         "Includes a market and audience line, a season question and an episode ladder.",
-        "Flags Yoruba phrases for native-speaker verification and subtitles them.",
+        "Preserves Yoruba phrases and flags them for native-speaker verification without adding unrequested subtitles.",
         "Defines canon locations and a continuity ledger.",
         "Avoids stereotypes by giving each character a want and a secret."
       ]

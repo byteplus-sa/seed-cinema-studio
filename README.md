@@ -132,6 +132,14 @@ actual selected unit's Studio edit. They never apply a proposed order to Studio.
 The snapshot supports straight cuts, trims and gaps, not arbitrary effects or
 alternate cuts. `sync` preserves manual timeline edits.
 
+For **one selected full-length take** in an unchanged Studio composition, you
+can request `studio_project.py render PROJECT --preserve-native --name TAKE`.
+Add `--unit ID` for a scoped unit. This optional FFmpeg path scales verified
+limited-range BT.709 SDR picture to the canvas and preserves native AAC
+packets and timing, including an independent tail. Silent sources stay silent.
+Trims, overlays and retiming require a different approach. Without this flag,
+Studio keeps its normal renderer. See the [render policy](.agents/contracts/production-policy.md).
+
 `deliverables.py validate|status|bind|lock PROJECT DELIVERABLE_ID` resolves the
 unit from the indexed deliverable. Binding requires an explicit `--render-record`
 from `studio_project.py render` and `--expected-revision`; locking additionally
@@ -164,17 +172,22 @@ previews are paid and non-promotable. Unknown mechanics block execution, not wri
 
 ## Setup And Updates
 
-Run **`/setup`** (or "run setup") for a short interview about prompt-only versus
-agent assistance, speed versus quality, verified model alternatives, independent
-review/approval preferences, prompt detail, language and creative style.
-Save workspace-wide defaults or overrides for a named production after confirming
-the summary. Preferences live in ignored `.agents/local/` files and are read in
-future sessions. "Use agent mode for this task" leaves a saved prompt-only default
-unchanged. Preferences never grant generation permission or bypass native drafts.
-Existing production and unit briefs are not rewritten by setup.
-The hardened preference helper needs no-follow descriptor-relative file APIs;
-unsupported runtimes, including standard Windows Python, use native file tools
-with disclosed limitations or chat-only setup when safe writes are unavailable.
+Run **`/setup`** or say **"run setup"**. Pick how you want to work and where
+to remember it. Skip setup to keep the normal workflow.
+
+| Choose | What happens |
+| --- | --- |
+| **Prompts only** | Get paste-ready prompts, ordered references and settings in chat. |
+| **End to end** | The agent chooses passing creative results and continues through the work you authorized. |
+| **Review each step** | The agent recommends a choice and waits for you before the next creative stage. |
+
+Try **"Remember review each step for this workspace"** or **"Use agent mode
+for this task only."** You can also set review depth, speed, language, style,
+prompt detail and model suggestions separately. Confirmed defaults stay in
+ignored `.agents/local/` files in this checkout. A named project can override
+them. Setup leaves active briefs untouched and never grants permission to
+generate or publish. See [workspace preferences](.agents/contracts/workspace-preferences.md)
+for storage, supported systems and safe fallback.
 
 Run **`/update`** (or "update this repo") with either a Git checkout or a ZIP
 download. Git updates preview incoming commits before an approved fast-forward.
@@ -200,8 +213,9 @@ implicit. Slash-command discovery depends on the host agent.
 
 ## Skills
 
-Ark MCP usage guidance comes from the global skill at
-`~/.agents/skills/ark-mcp/SKILL.md`; no project-local copy or alias is shipped.
+Use the installed `seed-mcp` skill for hosted Seed MCP. Legacy connections
+may use `~/.agents/skills/ark-mcp/SKILL.md`. Inspect the actual tools before
+dispatch. Both use the existing `ark-mcp` registry value.
 Repository contracts remain authoritative for generation scope, review,
 model selection and persistence. If the global skill is missing, report it
 and use live MCP tool schemas and official documentation; do not recreate
@@ -233,7 +247,7 @@ creative freedom and existing production assets are unchanged.
 | **production-localize** | Localize delivered films, shorts and episodes through explicit routes with source preservation and honest language and lip-sync QA. |
 | **brief-intake** | Shape intent-led briefs; hand off footage for native-first, capability-checked analysis while preserving confirmed decisions. |
 | **color-grade-palettes** | Compose requested or delegated custom looks as prompt palettes or high-bit-depth-safe post grades, preserving ungraded conform and source locks. |
-| **ffmpeg** | Video and audio processing with FFmpeg. Use for format conversion, resizing, compression, audio extraction, and preparing assets for editing and assembly. Covers converting GIF to MP4, resizing video, extracting audio, compressing files, and any media transformation task. |
+| **ffmpeg** | Use FFmpeg for clip inspection, conversion, resizing, compression, trimming, audio extraction or Remotion preparation. Also handles clip assembly, crossfades and comparison layouts. |
 | **filipino-micro-drama** | Opt-in Filipino-market micro-drama stories and episode briefs with genre formulas and cultural context, preserving approved words and requested language, register, code-switching and subtitle choices. Story material only. |
 | **film-production** | General narrative orchestrator for cinematic shorts, films, shows and custom production, with scoped Studio edits and preserved legacy workflows. |
 | **html-graphic-render** | Author and render exact-size static posters, cards, product grids, UI, and transparent overlays from one project-local HTML entrypoint with CSS/SVG dependencies, exact-copy checks, and schema-valid provenance. |
@@ -273,7 +287,7 @@ creative freedom and existing production assets are unchanged.
 | **seedream-storyboard** | Create, revise, and optionally generate production-ready cinematic storyboards—from one hero panel with alternatives to a multi-panel continuity sequence—with BytePlus Seedream. Boards are planning and review artifacts, never Seedance references. |
 | **showcase-html** | Maintain the HTML production canvas of pre-Studio canvas projects and build ad-hoc comparison pages (optional for Studio projects). |
 | **template-factory** | Adapt one video using direct reference by default or storyboard on explicit request. Prepare supporting assets as needed and compare the take with the source. |
-| **setup** | Interview users and remember safe workspace or production preferences across sessions without starting generation. |
+| **setup** | Remember prompts only, end to end or review each step for this workspace or a named project. |
 | **update** | Preview Git or staged ZIP updates, preserve local work and preferences, and apply only reviewed changes with backups. |
 | **blocking-map** | Tigran's project-agnostic method for giving Seedance character DISPOSITION via a color-coded outline schematic — a "staging reference" (blocking map). |
 | **scene-craft** | Apply the five-element dramatic engine when selected, preserving supplied scripts, alternative narrative structures and intended shot duration. |

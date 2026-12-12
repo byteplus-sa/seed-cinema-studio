@@ -8,7 +8,20 @@ description: >-
 
 # Micro-Drama
 
-Produce episodes for the requested market, language and genre. The brief sets the structure, runtime, aspect, casting, ending and cards. A conventional vertical serial is available by choice. The production contracts govern stages, approval and submission.
+Use this orchestrator only for explicit micro-drama or an existing selected
+micro-drama workflow. Preserve the approved structure, runtime, aspect,
+casting, ending and cards. The conventional vertical serial is optional.
+
+- **Story, plan or prompt only.** Answer in chat without Studio setup or
+  provider work. Reuse supplied material and return only the requested scope.
+- **Production.** Apply [generation access](../../contracts/generation-access.md)
+  before setup. Initialize new briefs from confirmed
+  [workspace preferences](../../contracts/workspace-preferences.md). Preserve
+  active brief choices. In `approve_for_me`, continue through inspected,
+  recorded decisions within scope. In `ask_for_approval`, show each creative
+  recommendation and wait before dependent work. Never repeat settled choices.
+- **Resume.** Resolve the selected unit and reconcile pending provider tasks
+  from `task_ids.json` before any new submission, even in prompt-only mode.
 
 Resolve `review_mode` separately from `approval_mode`. Missing is `default`;
 invalid fails. Default uses minimal inline preflight and final-output sanity,
@@ -51,9 +64,9 @@ Candidate validation does not authorize activation or migration.
    dialogue is valid when speech and performance remain readable. Keep actor
    energy, camera energy and edit rhythm separate. Walk every beat against the element-identification
    contract.
-3. **Canon.** Character sheets, location plates and threshold props as
-   one-image Seedream sets in default, three-sample sets in strict unless a
-   count is explicitly requested. Preserve the approved casting and medium;
+3. **Canon.** Reuse valid approved character, location and prop references.
+   For missing generated elements use one Seedream image in default or
+   three in strict unless another count is requested. Preserve casting and medium;
    make identities visually distinct within those choices. Inspect every image
    and select with hash-bound decisions.
 4. **Storyboard.** Optional planning and review boards bound to selected canon.
@@ -63,26 +76,31 @@ Candidate validation does not authorize activation or migration.
    reference; translate staging into prompt text. Skip this stage when the shot
    plan already carries the staging. A separate approved blocking map remains
    available under the blocking-map contract.
-5. **Audio preparation.** Mark it skipped unless the user requests a separate
-   lip-sync track. Native Seedance audio carries the dialogue.
+5. **Audio preparation.** Skip for native dialogue. Use only for explicitly
+   requested separate audio or a selected track that determines shot timing.
 6. **Shots.** Encode the performance plan with `seedance-acting-console`.
    Require `acting.plan_bound` and applicable `fight.readable_exchange` checks.
    Inspect actual registration, listening, response and delivery before
    selecting or promoting takes; a correct transcript alone is insufficient.
-   Write each clip prompt from the confirmed scene or its selected coverage plan with `seedance-prompt` and the market's
-   dialogue partner skill (`seedance-prompt-25-dialogue` for any language; a
-   market pack such as `seedance-prompt-25-filipino` adds language depth). Apply
+   Write each clip with `seedance-prompt` from the confirmed scene or coverage
+   plan. For spoken dialogue, check the selected binding before language.
+   Use `seedance-prompt-25-dialogue` where applicable and add a market pack
+   such as `seedance-prompt-25-filipino` only when selected. Apply
    the prompt, dialogue-timing and QA rules in the
    [production recipe](references/production-recipe.md) at the selected review
    depth. Run `prompt-review` in strict or for explicit review/required rules,
    inline; use a sub-agent only when the user explicitly requests
    sub-agent prompt review for the project or specific generation. Register the
-   operation for each clip, submit independent planned clips in parallel within
-   provider concurrency limits as native 480p drafts in both review modes
-   (`draft: true`), record each draft task ID with `draft_ledger.py`, and QA each
-   take. Promote approved drafts to the final resolution with `draft_task_id`
-   within 7 days, as the [draft and promotion contract](../../contracts/draft-promotion.md)
-   describes, and inspect each final before it replaces the draft in Studio.
+   operation for each clip before submission. Parallelize only independent,
+   authorized clips within provider limits. Follow the
+   [execution profile](../../contracts/seedance-execution-profiles.md) and
+   [draft and promotion contract](../../contracts/draft-promotion.md).
+   Exact standard 2.5 and Premium require native 480p Draft (`draft: true`).
+   Retain every task ID with `draft_ledger.py` for native Drafts and inspect
+   each take. Promote only selected native
+   drafts by `draft_task_id` within 7 days. Ordinary previews for other
+   verified profiles are separately authorized, paid and non-promotable.
+   Inspect each new final before replacing the placed take.
 7. **Assembly.** In Studio, follow the confirmed episode order and transition
    plan. An optional template is a cold open, title card, three scene clips with short
    dissolves, and a to-be-continued card; a confirmed format overrides these
@@ -115,15 +133,16 @@ legacy-only for existing series without a manifest.
 - Generated footage stays text-free. Titles, cards and subtitles are added in
   post from deterministic sources.
 - Storyboards are planning artifacts only. Bind approved element references and
-  any separately approved blocking map; carry board staging in shot prompt text.
+  a separately approved blocking map only when supported; carry board staging in shot prompt text.
 - When the timed serial-hook recipe is selected, the hook lands within the first
   3 s and a title card does not consume that window. A confirmed script's
   opening and timing take precedence.
 - In strict, every spoken line is checked word by word against locked dialogue with
   speech-to-text before a take can pass. A model's own summary of what was
   said is not sufficient.
-- Retakes fix failures without budget-related caps as a new native
-  Draft in both review modes. Audio editing requires explicit user scope. Record
+- Register retakes as new operations under the selected profile. Keep
+  native Draft requirements in both modes without budget-related caps.
+  Audio editing requires explicit user scope. Record
   residual defects instead of silently promoting a flawed take.
 - Provider success is `review`, never approval. Never resubmit an ambiguous
   paid operation; reconcile it from the task registry.

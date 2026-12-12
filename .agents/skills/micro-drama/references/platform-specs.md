@@ -8,10 +8,9 @@ account type, and are not sourced from files in this repository.
 
 ## Rules
 
-- **Never assume a platform.** When the card has no `platform` value, ask which
-  platform and account type will receive the master before the delivery stage.
-  A series with no stated platform keeps the defaults the repository already
-  guarantees (see below) and records that no platform was confirmed.
+- **Never assume a platform.** Ask for platform and account type when platform
+  compliance is requested or affects delivery. Otherwise follow the brief and
+  record that no platform was confirmed.
 - **Verify at posting time.** The user names the platform; the agent reads the
   platform's current official documentation (creator help centre, upload
   specification or ad specification page) and records each value with its source
@@ -48,15 +47,15 @@ account type, and are not sourced from files in this repository.
 
 Add any attribute the platform's own documentation lists that this table omits.
 
-## What the repository already guarantees
+## Production defaults to compare
 
 These are production defaults, not platform facts. Confirm each against the
 platform before treating it as accepted.
 
-| Area | Guarantee | Source |
+| Area | Production choice | Source |
 | --- | --- | --- |
-| Master format | 1080x1920 H.264/AAC unless the market card sets another aspect | [micro-drama entrypoint](../SKILL.md) |
-| Codec compatibility | H.264 masters, because some platforms play HEVC poorly | [production recipe](production-recipe.md) |
+| Master format | Confirmed brief dimensions and delivery format | [micro-drama entrypoint](../SKILL.md) |
+| Codec compatibility | Check target codec support and use H.264 where appropriate | [production recipe](production-recipe.md) |
 | Audio | Native audio preserved unchanged; no default loudness target or processing. A requested delivery specification scopes any approved correction | [production recipe](production-recipe.md) |
 | Captions | Generated footage stays text-free; titles, cards and subtitles are added in post, with a sidecar per language named `<master-stem>.<language-code>.srt` | [micro-drama entrypoint](../SKILL.md), [production recipe](production-recipe.md) |
 | Safe margins | Everything visible stays inside the action-safe box (90% of the frame, 5% inset per edge); captions and key content stay inside the title-safe box (80%, 10% inset per edge) | [HyperFrames Studio conventions](../../hyperframes/SKILL.md#keep-it-editable) |
@@ -69,18 +68,18 @@ content out of those regions in the Studio composition and re-render.
 
 ## Procedure
 
-1. Read `market.platform` in `projects/<slug>/project.md`. If it is absent or
-   vague, ask the user which platform and account type will receive the master.
+1. Read `market.platform` in `projects/<slug>/project.md`. For platform-specific delivery,
+   resolve missing material details before checking compliance.
 2. Open the platform's current official documentation for each attribute in the
    table above. Prefer the creator or advertiser specification page over a
    forum post or third-party article.
 3. Record every confirmed value, its source URL and the date read in the table
    template below, inside the project's `handoff.md`. Use `not confirmed` for
    anything the documentation does not state.
-4. Compare the confirmed values with the repository guarantees. List each
+4. Compare the confirmed values with the selected delivery settings. List each
    mismatch and decide with the user whether to change the render settings, the
    episode length or the loudness target.
-5. Apply any change in the Studio project, render again with
+5. Apply approved changes in the Studio project, render again with
    `studio_project.py render`, and run the delivery `check` before
    `stage complete delivery`.
 6. Before delivery of a later batch, repeat steps 2 to 5 for the changed or
@@ -99,11 +98,11 @@ Last verified: <date>
 
 | Attribute | Confirmed value | Source URL | Date read | Repository default | Action |
 | --- | --- | --- | --- | --- | --- |
-| Aspect ratio | | | | 9:16 unless the card sets another | |
-| Resolution | | | | 1080x1920 | |
+| Aspect ratio | | | | confirmed aspect | |
+| Resolution | | | | confirmed dimensions | |
 | Length limits | | | | per episode structure | |
 | File size | | | | none set | |
-| Container and codec | | | | H.264/AAC | |
+| Container and codec | | | | confirmed format | |
 | Loudness | | | | no default target or processing | |
 | Captions and subtitles | | | | sidecar SRT per language | |
 | Safe zones | | | | title-safe 80%, action-safe 90% | |
@@ -113,4 +112,5 @@ Last verified: <date>
 | Content limits | | | | market card content_limits | |
 ```
 
-Set Action to `none`, `re-render`, `retime`, `renormalize` or `ask user`.
+Record the required action or `none`. Retiming and audio changes require
+explicit scope. A specification alone only authorizes measurement.

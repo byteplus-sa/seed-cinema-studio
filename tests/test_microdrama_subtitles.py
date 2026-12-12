@@ -315,6 +315,16 @@ class InputFileTests(unittest.TestCase):
         with self.assertRaisesRegex(SubtitleError, "invalid JSON"):
             MODULE.load_lines(broken)
 
+    def test_repeated_language_cannot_replace_locked_text(self):
+        for code in ("en", "EN"):
+            with self.subTest(code=code):
+                source = self.write(self.document())
+                source.write_text(source.read_text().replace(
+                    '"en": "Hello."', f'"en": "Hello.", "{code}": "Goodbye."'
+                ))
+                with self.assertRaisesRegex(SubtitleError, "duplicate"):
+                    MODULE.load_lines(source)
+
     def test_string_seconds_are_rejected(self):
         document = self.document()
         document["lines"][0]["start_s"] = "1.0"
@@ -447,6 +457,28 @@ class CommandLineTests(unittest.TestCase):
         for line in english.splitlines():
             if line and not line[0].isdigit():
                 self.assertLessEqual(len(line), 9)
+
+    def test_invalid_limits_exit_cleanly_before_writing_any_language(self):
+        for flag, value in (
+            ("--max-chars", "0"), ("--max-cps", "0"), ("--max-cps", "nan"),
+            ("--max-chars-for", "ar=0"), ("--max-cps-for", "ar=inf"),
+            ("--min-gap-s", "-1"),
+        ):
+            with self.subTest(flag=flag, value=value):
+                code, out, error = self.run_cli("--language", "en", "ar", flag, value)
+                self.assertEqual(code, 2)
+                self.assertEqual(out, "")
+                self.assertTrue(error)
+                self.assertFalse(self.out.exists())
+
+    def test_split_that_cannot_fit_one_millisecond_per_cue_fails_cleanly(self):
+        document = json.loads(self.source.read_text())
+        document["lines"][0]["end_s"] = 0.501
+        self.source.write_text(json.dumps(document))
+        code, _, error = self.run_cli("--language", "en", "--max-chars", "1")
+        self.assertEqual(code, 2)
+        self.assertIn("l1", error)
+        self.assertFalse(self.out.exists())
 
 
 if __name__ == "__main__":

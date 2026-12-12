@@ -55,6 +55,33 @@ class WorkspacePreferenceTests(unittest.TestCase):
         self.assertEqual(result["preferences"]["execution_mode"], "agent")
         self.assertFalse((self.root / ".agents/local").exists())
 
+    def test_workflows_keep_review_depth_and_only_change_requested_scope(self):
+        self.assertEqual(self.run_preferences("show", "--saved"), {})
+        initial = self.save({"review_mode": "strict", "language": "English"})
+        revision = initial["revision"]
+        for workflow, execution, approval in (
+            ("step-by-step", "agent", "ask_for_approval"),
+            ("prompt-only", "prompt_only", "ask_for_approval"),
+            ("end-to-end", "agent", "approve_for_me"),
+        ):
+            saved = self.run_preferences(
+                "set", "--workflow", workflow, "--expected-revision", revision, "--confirm"
+            )
+            revision = saved["revision"]
+            self.assertEqual(self.run_preferences("show", "--saved"), {
+                "execution_mode": execution, "approval_mode": approval,
+                "review_mode": "strict", "language": "English",
+            })
+        self.run_preferences(
+            "set", "--project", "one", "--workflow", "step-by-step",
+            "--expected-revision", "absent", "--confirm",
+        )
+        scoped = self.run_preferences("show", "--saved", "--project", "one")
+        self.assertEqual(scoped["approval_mode"], "ask_for_approval")
+        self.assertEqual(scoped["review_mode"], "strict")
+        self.assertEqual(self.run_preferences("show")["revision"], revision)
+        self.assertFalse((self.root / "projects").exists())
+
     def test_preferences_survive_fresh_process_and_merge_partial_updates(self):
         first = self.save(
             {
@@ -124,6 +151,10 @@ class WorkspacePreferenceTests(unittest.TestCase):
         for arguments in (
             ["set", "--patch", "{}", "--expected-revision", "absent"],
             ["set", "--patch", "{}", "--confirm"],
+            ["set", "--workflow", "end-to-end", "--expected-revision", "absent"],
+            ["set", "--workflow", "unknown", "--expected-revision", "absent", "--confirm"],
+            ["set", "--workflow", "step-by-step", "--patch", "{}",
+             "--expected-revision", "absent", "--confirm"],
         ):
             with self.subTest(arguments=arguments):
                 process = subprocess.run(

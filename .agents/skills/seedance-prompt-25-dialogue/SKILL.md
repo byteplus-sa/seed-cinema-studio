@@ -1,17 +1,6 @@
 ---
 name: seedance-prompt-25-dialogue
-description: >-
-  Write or revise spoken-dialogue direction for Seedance in any language:
-  check whether the language is natively supported, preserve approved exact
-  words, speaker identity and register, direct accent, code-switching and
-  delivery, and handle unsupported languages through annotation, a supported
-  spoken language with subtitles, or an explicitly requested audio-first
-  track. Diagnose a specific heard pronunciation or delivery problem before
-  proposing a word-scoped retake or splice. Use for micro-drama and other
-  video prompts with non-English or multilingual dialogue; this independent
-  prompt-only leaf returns a dialogue layer and does not submit generation
-  tasks. Market packs such as seedance-prompt-25-filipino add language-specific
-  depth.
+description: Write Seedance dialogue direction in any language. Check support, preserve locked words and direct accent, register, code-switching or heard pronunciation repairs. Prompt-only, separate from synthesis.
 ---
 
 # Seedance Prompt 2.5 — Dialogue Partner (Any Language)

@@ -133,8 +133,8 @@ so a one-panel edit is rarely enough; see
 
 For a bounded edit, put the sheet being repaired first in `images` and pass
 a structured `bbox` in integer 0-999 coordinates; do not duplicate raw tags in
-the prompt. The caller verifies support on the selected model and submits via
-`ark_job_submit`. Image inputs accept HTTPS URLs or schema-supported base64,
+the prompt. The caller verifies support on the selected model and uses
+the connected `seedream_generate_image` operation. Image inputs accept HTTPS URLs or schema-supported base64,
 not local filepaths.
 
 ## Garment text and logos

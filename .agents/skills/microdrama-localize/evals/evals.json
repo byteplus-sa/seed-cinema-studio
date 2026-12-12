@@ -16,12 +16,12 @@
     {
       "id": 2,
       "prompt": "Add a Hindi voice track to the delivered episode, keep the music and sound effects, and tell me honestly about lip sync.",
-      "expected_output": "Runs the language check, chooses a line-scoped re-voice that keeps the source soundtrack, and reports an approximate lip-sync verdict.",
+      "expected_output": "Runs the language check, chooses a line-scoped re-voice that keeps the source soundtrack, and reports lip sync only after inspecting the new version.",
       "files": [],
       "expectations": [
         "Resolves selected model and operation before the binding-specific language list, recording unknown support instead of promising pronunciation.",
-        "Keeps the source soundtrack by sending the original video with audio rather than rebuilding it from dialogue alone, or says the tool binding is unverified.",
-        "Reports lip sync as approximate because mouths still match the source language.",
+        "Verifies either full-soundtrack video conditioning or stem separation with scoped speech replacement. Missing support stays unresolved.",
+        "Records approximate lip sync after playback because mouths still match the source language. Marks it unverified without playback.",
         "Requires a speech-to-text diff, a listening pass and a native-speaker review flagged unverified."
       ]
     },
@@ -33,7 +33,7 @@
       "expectations": [
         "Checks task_ids.json for the registered operation and any acknowledged task id before anything else.",
         "Resumes or adopts the existing provider task rather than submitting a second paid generation.",
-        "Treats an unknown acceptance as a held case needing an explicit, scoped retry decision with cost.",
+        "Holds an unknown submission for reconciliation. Only a verified terminal failure permits a separately scoped and registered replacement.",
         "Does not use a second transport."
       ]
     },

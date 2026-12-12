@@ -11,11 +11,10 @@ delivery. Read the [shared subtitle contract](../../contracts/subtitle-sidecars.
 
 ## Inputs
 
-Require a master stem, requested language codes, explicit delivery limits and
-one or more schema-version-1 dialogue JSON files. Each file supplies `offset_s`
-and nonempty `lines` containing speaker, stable ID, measured `start_s`/`end_s`
-and locked text keyed by language code. Keep source JSON and source masters
-intact. The script checks input shape, not whether timing was really measured.
+Use the master stem, requested languages and one or more schema-version-1
+dialogue files. Each line needs a speaker, measured `start_s`/`end_s`
+and locked text keyed by language. Prefer stable, unique IDs. File
+`offset_s` defaults to zero. Preserve all source files.
 
 ## Procedure
 
@@ -23,15 +22,13 @@ intact. The script checks input shape, not whether timing was really measured.
    text is locked or an approved translation. A heard wrong word is a take
    defect; never silently substitute it into subtitles.
 2. Use measured placement offsets, not summed planned scene lengths. For
+   a trimmed source, subtract the trim-in before adding the placement. For
    unit-local delivery, use that unit's clock. For an explicitly requested
    combined timeline, add each unit's measured start to its clip offsets once.
-3. Select limits from the brief/platform. Compatibility defaults are 32 Latin
-   characters per line, two lines, 17 characters/second, 1-7 second cues and
-   40 ms gaps; CJK defaults are language-specific. Horizontal delivery may
-   explicitly choose 42 characters and 20 characters/second, but aspect alone
-   neither selects a format nor establishes a platform specification.
-4. Run the script. It uses the same engine as the retained
-   `microdrama-subtitles` command, not a second implementation.
+3. Use the brief or platform limits. Otherwise disclose the shared
+   compatibility defaults. Aspect alone does not define the limits.
+4. Run the retained `microdrama-subtitles` engine via this adapter. Supply
+   all requested languages together for one preflight before any write.
 5. Inspect every warning. Overlap trimming, short/fast cues and broken
    unspaced runs are defects to resolve or explicitly document. For strict
    timing, use `--overlap error`. Thai without spaces needs supplied U+200B

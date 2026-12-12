@@ -1,11 +1,9 @@
 # Production Defaults
 
-Read [the entrypoint](../SKILL.md). Load this reference when planning a project's
-stage flow, before the first paid video submission, at assembly, and whenever a
-take needs a fix. These creative defaults are working practice, not provider
-guarantees. Confirmed creative choices override defaults, but never relax approval, review or durable-submission gates.
-Exact tool parameters live in the `ark-mcp` Seedance reference; this file says
-when to use them.
+Consult the relevant section for stage planning, first paid video submission,
+assembly or a targeted repair. Confirmed creative choices override defaults.
+Use the current verified [execution profile](../../../contracts/seedance-execution-profiles.md)
+for exact controls without relaxing approval, review or submission gates.
 
 Review depth follows `review_mode`, independently of approval authority.
 Default (including absent mode) uses minimal inline preflight and final-output
@@ -22,18 +20,17 @@ unknown support blocks execution and no Flash support is inferred. Review mode n
 source-selection, task-ID, expiry, capability and registry safeguards below.
 
 1. Freeze and review the full request (prompt, ordered references, duration,
-   ratio, `generate_audio`, task type) and submit it with `draft: true` when
-   the live schema exposes Draft mode. **Edit inputs only before the Draft.**
+   ratio, `generate_audio`, task type) and verify native Draft controls before submission.
+   Missing required controls block execution. **Edit inputs only before the Draft.**
 2. Inspect the Draft's playback, motion, continuity, shot plan and audio, and
    record a passing selection under the project's approval mode. For
    multi-shot work, review the draft assembly too.
 3. Promote with `draft_task_id`. The promotion reuses prompt, references,
    seed, duration and audio settings, and carries only `draft_task_id`,
-   `resolution` and `watermark` (plus optional chaining fields). It costs
-   substantially more than the Draft at 1080p, so promote only selected drafts.
-4. Re-inspect the final, including a fresh speech-to-text pass: the final
-   soundtrack is not byte-identical to the Draft's, and words or timing can
-   move.
+   `resolution` and `watermark` (plus optional chaining fields). Treat each promotion
+   as a new paid operation. Promote only selected drafts.
+4. Re-inspect the final. Repeat applicable dialogue checks, including a
+   fresh speech-to-text pass where required. Words or timing can change.
 
 A plain 480p request without `draft: true` cannot be promoted; its final is a
 new paid request that may change picture, timing or audio, and it needs its

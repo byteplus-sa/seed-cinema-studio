@@ -38,21 +38,25 @@ ffmpeg -i out/video.mp4 \
 
 ### Twitter/X
 
-Twitter has strict limits: max 140s, 512MB, 1920x1200:
+Check the current upload limits for the target account. For a size target,
+budget the video bitrate from the available bits divided by the full duration,
+reserving room for audio and container overhead. Re-encode at a lower bitrate
+if necessary. A file size cutoff can silently truncate the ending.
 
 ```bash
-# Twitter optimized (under 15MB target for fast upload)
+# Full-length export
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 24 \
   -profile:v main -level 3.1 \
-  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease" \
+  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:a aac -b:a 128k -ar 44100 \
   -movflags +faststart \
-  -fs 15M \
   out/video-twitter.mp4
 
-# Check file size and duration
-ffprobe -v error -show_entries format=duration,size -of csv=p=0 out/video-twitter.mp4
+# Compare durations and verify the final byte count before delivery.
+for file in out/video.mp4 out/video-twitter.mp4; do
+  ffprobe -v error -show_entries format=filename,duration,size -of csv=p=0 "$file"
+done
 ```
 
 ### LinkedIn
@@ -64,7 +68,7 @@ LinkedIn prefers MP4 with AAC audio, max 10 minutes:
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 22 \
   -profile:v main \
-  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease" \
+  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:a aac -b:a 192k -ar 48000 \
   -movflags +faststart \
   out/video-linkedin.mp4

@@ -3,6 +3,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -17,6 +18,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / ".agents/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from production_context import (
+    _brief,
     context_fingerprint_payload,
     discover_unit_shots,
     reject_active_manifest,
@@ -249,6 +251,18 @@ class ProductionContextTests(unittest.TestCase):
             self.assertNotEqual(self.candidate().effective_sha256, expected)
         self.write("project.md", "---\napproval_mode: approve_for_me\n---\nNew shared story.\n")
         self.assertNotEqual(self.candidate().effective_sha256, expected)
+
+    def test_brief_reads_isolate_nested_values_and_notice_same_size_edits(self):
+        text = "---\ndelivery:\n  fps: 25\n---\nFirst"
+        path = self.write("project.md", text)
+        original = path.stat()
+        metadata, _ = _brief(path)
+        metadata["delivery"]["fps"] = 12
+        self.assertEqual(_brief(path), ({"delivery": {"fps": 25}}, "First"))
+
+        path.write_text(text.replace("25", "24").replace("First", "Later"))
+        os.utime(path, ns=(original.st_atime_ns, original.st_mtime_ns))
+        self.assertEqual(_brief(path), ({"delivery": {"fps": 24}}, "Later"))
 
     def test_conflicting_format_authority_rejected(self):
         self.write("project.md", "---\nproduction:\n  format: micro-drama\n---\n")

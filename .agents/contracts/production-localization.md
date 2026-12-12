@@ -59,16 +59,21 @@ speaker identity and audible continuity against the actual source and intended
 delivery. A fixed percentage from another production neither approves nor
 rejects a patch; unavailable listening leaves it unresolved.
 
-Regenerate uses current canon bindings, the existing production workflow,
-inline prompt review, registered 480p drafts, inspected selections and
-separately reviewed finals. Regeneration can change picture despite identical
-references. Treat it as a new version with new picture, continuity, sound
-and final decisions.
+Regenerate through the current production workflow with approved canon,
+the selected model and a verified [execution profile](seedance-execution-profiles.md).
+Exact standard 2.5 and Premium require native Draft with `resolution: "480p"`
+and `draft: true` in both review modes. Follow [Draft and promotion](draft-promotion.md)
+for retention, inspected selection and expiry. Other bindings need verified
+preview mechanics. An ordinary preview is paid and non-promotable. Unknown
+support blocks execution. Inspect every final independently because picture,
+timing and audio can change. Bind sidecars to the delivered version after
+any speech replacement, retiming or regeneration.
 
 ## Durable Execution and QA
 
-The orchestrator sequences specialists; independent leaves never sequence each
-other. Any generation-bound prompt receives inline review. Register prepared
+The orchestrator sequences specialists. Each leaf works independently.
+Use inline preflight in default mode and full review in strict. Explicit
+checks and supplied reports remain binding in both modes. Register prepared
 operations before submission, persist acknowledged task IDs, and reconcile
 timeouts from `task_ids.json`. Do not resubmit unknown paid operations through
 another transport. Bind the selected references in the supported input roles.

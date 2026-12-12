@@ -1,13 +1,9 @@
 # Translation and Register
 
-Read [the entrypoint](../SKILL.md).
-
-## Translation sheet
-
-One row per spoken line: line id, speaker, addressee, source text, target text,
-register note, length check, status (`draft`, `user_approved`, `native_checked`)
-and notes. The sheet lives in the project; the source column is the locked text
-and is never edited.
+Use the [translation sheet](../../../contracts/production-localization.md#inventory-and-translation)
+with separate text acceptance and cultural review. Keep legacy `draft` and
+`user_approved` labels for text and `native_checked` for evidenced native
+review only. A text decision alone cannot establish cultural suitability.
 
 ## Register
 
@@ -17,16 +13,17 @@ and is never edited.
 - Carry honorifics, family terms and politeness markers the target language has
   for the same relationship. If the target language has no equivalent, rewrite
   the relationship cue in the line and record the choice.
-- Keep the intent of each beat: the hook accusation stays an accusation, the
-  reveal line still lands as a reveal, the cliffhanger question stays open.
+- Keep each beat's intent. Preserve a selected cliffhanger or resolved
+  ending and keep each reveal on its original line.
 - Prefer short, speakable sentences. One breath per line.
 
 ## Length fit
 
 Spoken duration is bounded by the delivered window. Estimate the target line at
 natural speed and compare it with the source line's measured duration. A line
-that needs more than about 15 percent extra time is rewritten shorter, not
-accelerated. Reading speed for subtitles follows the sidecar limits.
+that needs about 15 percent extra time warrants a shorter proposed variant.
+Do not accelerate speech or replace approved wording without authorization.
+Reading speed for subtitles follows the sidecar limits.
 
 ## Names, terms and glossary
 

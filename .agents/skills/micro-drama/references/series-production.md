@@ -44,16 +44,18 @@ stage exit, so a replacement agent can resume.
 - State changes carry forward until a scene shows them resolved (wet, injured,
   locked in, missing object).
 - Before adding a bridge clip, check the ledger for a gap it would create.
-- Facts the audience knows but a character does not belong in the `Knows` column.
+- Use `Knows` for that character's knowledge only. Record audience-only facts
+  separately, with the scene where each character actually learns them.
 
 ## Shared canon
 
 - Lock each recurring character, location and prop once as an element; every
   episode reuses the locked file and records its hash.
-- Give a second door, window or similar landmark its own prop plate so the
-  location plate does not leak it into unrelated shots.
-- Bind one staging map to every clip of a crowd scene and repeat identical
-  atmosphere text.
+- Identify geography-critical landmarks on the location plate. Separate props
+  only where the [element contract](../../../contracts/element-identification.md)
+  requires it.
+- Keep crowd geography and atmosphere consistent. Use staging maps for
+  analysis by default. Bind one only when separately approved and supported.
 - A change to a locked element invalidates dependent prompts; revalidate them
   before generating again.
 
