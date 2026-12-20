@@ -22,7 +22,7 @@ means `default` for new actions; invalid values fail. An explicit unit-brief
 override applies only to that unit; shared canon keeps project mode. Default
 uses minimal inline preflight and final-output sanity, one image unless another
 count is requested, and no full prompt-review report/checklist unless required
-checks apply. Native Seedance 2.5 Draft-first and applicable performance checks
+checks apply. Native Draft-first for exact standard 2.5 and Premium and applicable performance checks
 remain required in both modes. Strict retains the full workflow. Do not infer
 strict from approval mode or turn a review preference into consent or a lock.
 

@@ -82,7 +82,7 @@ authorization follows from choosing one of these routes.
 | Intent | Route |
 | --- | --- |
 | Platform administration, catalog, pricing, billing | Available Ark CLI skills and current CLI help for requested operations |
-| Explicit in-agent generation with usable MCP | `ark-mcp`; persist project-local media and request/task evidence |
+| Explicit in-agent generation with usable MCP | Record the actual transport (`seed-mcp` or `ark-mcp`) and persist project-local media and request/task evidence |
 | MCP unavailable or unusable before submission | Prompt handoff in chat; no automatic Ark CLI fallback or production setup |
 | User explicitly requests Ark CLI generation | Usable Ark CLI transport with the same authorization, review, registry, persistence and reconciliation gates; otherwise prompt handoff |
 | User explicitly requests direct HTTP/curl generation | Use the documented endpoint and exact API contract; resolve credentials from runtime configuration, record `curl` as the transport, and preserve the same review, registry, persistence and reconciliation gates |
@@ -136,7 +136,7 @@ Credential names are BYTEPLUS_MODELARK_API_KEY and BYTEPLUS_SEED_AUDIO_API_KEY. 
 
 ## Operation names
 
-New requests set `operation` to the short verb, not the provider tool name: `generate` (the dominant value in existing registries), `edit`, `extend`, `generate_variations`, `text_video_to_audio`, `enhance`, or the legacy hyphenated `erase-subtitles`. `validate_request.py` checks `operation` against the `operations` list in the capability evidence, so a value must appear there. The provider tool is identified by `model` and `transport`. Submit long-running work through `ark_job_submit`. Existing records that carry a tool name such as `seedance_2_5_create_task` are read as-is; constrain the schema to an enum only after the legacy-registry migration preview.
+New requests set `operation` to the short verb, not the provider tool name: `generate` (the dominant value in existing registries), `edit`, `extend`, `generate_variations`, `text_video_to_audio`, `enhance`, or the legacy hyphenated `erase-subtitles`. `validate_request.py` checks `operation` against the `operations` list in the capability evidence, so a value must appear there. The provider tool is identified by `model` and `transport`. For Seed MCP discover with `ark_list_models` and use the advertised foreground provider tools such as `seedance_create_task` and `gen_task_get` on the same connection. Use `ark_job_submit` only when a legacy transport advertises it. Existing records that carry a tool name such as `seedance_2_5_create_task` are read as-is; constrain the schema to an enum only after the legacy-registry migration preview.
 
 ## Directorial axes
 

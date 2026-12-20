@@ -20,7 +20,7 @@ Read `review_mode` separately from `approval_mode`: absent means `default`,
 invalid fails, and an explicit selected-unit brief override applies only there.
 Default uses minimal inline preflight and final-output sanity, one image unless
 requested otherwise, and no full prompt-review report/checklist unless required
-checks apply. Native Seedance 2.5 Draft-first and applicable performance checks
+checks apply. Native Draft-first for exact standard 2.5 and Premium and applicable performance checks
 remain required in both modes. Strict retains the full workflow
 below. Explicit required rules need truthful matching reports in either mode;
 provided stale/failing reports block. Keep minimal hash-bound sanity records
@@ -150,7 +150,7 @@ between modalities.
 | Seedance video prompt for any selected model | `seedance-prompt`; preserve the exact model and verify operation-specific controls |
 | Spoken dialogue in any language | `seedance-prompt-25-dialogue` with `seedance-prompt` |
 | Market-specific video dialogue (for example Filipino or Taglish) | The market's dialogue skill, such as `seedance-prompt-25-filipino`, with `seedance-prompt` |
-| Model submission, polling, artifact access, speech-to-text | `ark-mcp` |
+| Model submission, polling, artifact access, speech-to-text | Follow [generation access](../../contracts/generation-access.md) for the selected operation |
 | Animated exact graphics or timed overlays | appropriate HyperFrames skill |
 | Assembly, media transforms, captions, explicitly requested audio edits | appropriate HyperFrames or FFmpeg skill within the requested scope; retain Studio render provenance without requiring audio processing |
 | Studio project, stage gates, review and selection | `studio_project.py` with `hyperframes` Studio conventions and its workspace overlay; pre-Studio canvas projects use `showcase-html` |
@@ -166,7 +166,7 @@ department workflow.
 Read [production defaults](references/production-defaults.md) before the first
 paid video submission and again at assembly. In short:
 
-1. **Draft first in both modes.** Preserve the selected exact model and verify
+1. **Verify the stage in both modes.** Preserve the selected exact model and verify
    its operation and transport under the
    [execution profiles contract](../../contracts/seedance-execution-profiles.md).
    Exact standard `dreamina-seedance-2-5-260628` and Premium
@@ -178,10 +178,11 @@ paid video submission and again at assembly. In short:
    the Draft; re-check audio on the final. Record each provider draft task ID
    with `draft_ledger.py` and follow the
    [draft and promotion contract](../../contracts/draft-promotion.md).
-   Other exact bindings use only verified execution profiles: ordinary previews
-   are paid, non-promotable and separately authorized; their final is a new
-   reviewed/registered request. Unknown support blocks execution, not
-   prompt-only writing. No model substring establishes support.
+   For other bindings, follow the verified operation profile. An ordinary
+   preview is paid, separately authorized and non-promotable. When required,
+   select it before preparing a fresh final as a new reviewed/registered request.
+   A direct final requires explicit scope and policy allowing no preview.
+   Unknown support blocks execution. Keep prompt-only writing available.
 2. **Preserve audio by default.** Native generated audio is sufficient unchanged,
    including ambience-only, score-driven and wordless pieces. Do not suppress it
    or build a post bed for finalization. Only explicitly requested silence,

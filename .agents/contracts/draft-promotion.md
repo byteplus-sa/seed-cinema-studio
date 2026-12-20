@@ -1,20 +1,17 @@
 # Draft and promotion
 
-In both review modes, Seedance 2.5 generates a native 480p **Draft** first and renders the approved Draft
-as the higher-resolution **final** later, reusing the Draft's seed and inputs. The
-Draft task ID is the handle for that later render, so it is recorded the moment
-the provider acknowledges it. Review depth does not waive native Draft-first
-generation, source selection or promotion checks. This contract applies to
-every new Seedance 2.5 generation;
-`production-policy.md` owns approval, review and registry rules.
+**Determine the stage from the selected [execution profile](seedance-execution-profiles.md).**
+The exact standard `dreamina-seedance-2-5-260628` and Premium
+`dreamina-seedance-2-5-premium-260915` bindings require a native 480p Draft
+before a selected promotion in both review modes. Other models require their
+own operation evidence. As of 20 December 2026, regular 2.6, 2.6 Flash and
+2.5 Flash have no native Draft or task-ID promotion. Their ordinary outputs
+never become Draft sources, even if a later release adds native controls.
 
-## Native Draft mechanics
+## Native Draft mechanics for the two mandatory legacy bindings
 
-Historical source: the `seedance_2_5_create_task` and `seedance_2_5_premium_create_task`
-tool schemas in `ark-mcp`, read through `ark_job_capabilities` on 2026-10-14,
-where both listed `draft` and `draft_task_id`. Check it again through
-`ark_job_capabilities` before the first submission of a project and record the
-result as capability evidence.
+Verify the connected tool's current schema before generation. Historical
+2.5 tool names and defaults apply only when the chosen route advertises them.
 
 | Step | Request | Result |
 | --- | --- | --- |
@@ -37,11 +34,12 @@ result as capability evidence.
 ## Recording the draft ID
 
 1. Prepare and register the Draft as its own operation (`prepare_request.py
-   --register`) with params `draft: true` and `resolution: "480p"`. Save the
+   --register`) with `draft: true` and the verified Draft resolution. Use
+   `--execution-stage native_draft` for a new binding. Save the
    returned provider task ID at once through `operation_store.transition_operation`
    (`provider_task_id`). Never edit registry JSON directly.
 2. For future registered attempts, the registry writer automatically adds the
-   native 480p Draft to `projects/<project>/drafts.json` on first acknowledgment
+   native Draft to `projects/<project>/drafts.json` on first acknowledgment
    or terminal response with an ID, including failed responses. Revision-checked
    registry updates also capture a late first ID on a terminal operation.
    Capture copies the registered asset/operation, **draft task ID**, prompt/request
@@ -49,7 +47,9 @@ result as capability evidence.
    or final operation; it does not imply success, selection or approval.
 3. Use `draft_ledger.py record` to attach the take, record a valid approval or
    link the final. Automatic capture uses the UTC acknowledgment date and the
-   existing date-based seven-day expiry. It does not rewrite dates on polling.
+   verified promotion lifetime, seven days for the two legacy bindings.
+   A native-only task has no promotion deadline or eligibility. Polling does
+   not rewrite dates.
    Delayed acknowledgment is not evidence of the provider's creation time:
    verify the actual provider deadline before promotion, especially across days.
    Existing acknowledged IDs are not backfilled. Historical adoption stays
@@ -85,16 +85,16 @@ result as capability evidence.
 
 ## Promoting a Draft
 
-1. Confirm the registered native 480p Draft completed successfully, has a
+1. Confirm the registered native Draft completed successfully, has a
    passing review and a selection authorized by the current approval mode, is
-   `approved` in the draft ledger, is within 7 days, and its take is the one
+   `approved` in the draft ledger, is within its verified window, and its take is the one
    placed in Studio. A provider task ID or an unverified `approved` flag alone
    is insufficient.
 2. Prepare a new operation for the final: params `draft_task_id`, `resolution`
    (final resolution) and the settings to repeat (`watermark: false` unless the
-   user wants it). Put the Draft operation ID, draft task ID and Draft request hash
-   in the request's `extensions.draft_promotion` so the link is auditable. The
-   request carries no prompt or references; the prompt snapshot stays the Draft's.
+   user wants it). Use `--execution-stage promotion` for a new binding. Keep
+   the registered prompt snapshot and profile unchanged. Send only the verified
+   promotion controls to the provider.
 3. Preflight and register it like any other paid request (complete request hash,
    capability evidence listing `draft_task_id`). Strict or explicit required rules need a matching report;
    default needs minimal inline preflight. Any supplied report must pass.
@@ -114,10 +114,10 @@ result as capability evidence.
 
 ## Cost and planning
 
-- Draft cost is a normal 480p generation. The final is billed again at its own
+- Verify the price of each native Draft and promotion independently at its
   resolution. Estimate both with the pricing formula in the production recipe and
   report estimated and confirmed costs separately.
-- When using drafts, promote in batches within the 7-day window. Run
+- Promote eligible drafts only within the verified window. Run
   `draft_ledger.py list` at session start; plan promotions before expiry.
 - If the user explicitly asks for 480p delivery, the Draft can be the delivery
   take after delivery QA and no promotion is needed.

@@ -301,7 +301,7 @@
     "seedance-prompt": {
       "kind": "leaf",
       "description": "Write and refine Seedance video prompts, including reference, edit and extension briefs. Use for any Seedance model. Do not use for image prompts, media execution or account setup.",
-      "readme_summary": "Use unified 2.5-based composition with reference, edit, extension and staging guidance for any selected Seedance model; preserve source locks and caller-owned execution.",
+      "readme_summary": "Seedance prompt composition, ordered references, source-preserving edits and extensions for any selected model. Keep source locks and verify execution settings separately.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

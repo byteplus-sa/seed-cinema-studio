@@ -32,15 +32,17 @@ supplied, never impose micro-drama structure on a film.
 3. Choose subtitles only, line-scoped re-voice with preserved soundtrack, or
    full regenerate. Explain what picture/audio changes, available cost estimates and
    lip-sync limitations. Never silently upgrade into a paid route.
-4. For spoken target audio, sequence `seedance-prompt-25-dialogue` for the
-   native-language check; use the actual audio tool's verified language
+4. For spoken target audio, verify the selected model and operation before
+   the language check. Use `seedance-prompt-25-dialogue` where applicable.
+   Use the actual audio tool's verified language
    capability for re-voice. Unlisted languages require a recorded experimental
    or fallback route, never a promise of native speech.
 5. Sequence `subtitle-sidecars` with locked target text and measured timing.
    For re-voice, sequence audio prompt/tool work only with verified capabilities
    for the selected voice, preserve background stems and patch changed lines only.
    For regenerate, sequence the existing video workflow with unchanged canon,
-   reviewed 480p drafts and separately reviewed final takes.
+   the verified [execution profile](../../contracts/seedance-execution-profiles.md),
+   approved selections and separately inspected finals.
 6. Before any generation, apply the review-mode preflight (full review in strict mode) and durable
    `prepare_request.py --register`. Reconcile unknown submissions from
    `task_ids.json`; never duplicate a paid operation or switch transports

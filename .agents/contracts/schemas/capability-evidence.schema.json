@@ -15,7 +15,7 @@
     "profile_id": {"type": "string", "minLength": 1},
     "provider": {"type": "string", "minLength": 1},
     "operation": {"type": "string", "minLength": 1},
-    "transport": {"enum": ["ark-mcp", "arkcli", "curl"]},
+    "transport": {"enum": ["ark-mcp", "seed-mcp", "arkcli", "curl"]},
     "tool_schema_revision": {"type": "string", "minLength": 1},
     "valid_from": {"type": "string", "format": "date-time"},
     "expires_at": {"type": "string", "format": "date-time"},
@@ -30,6 +30,32 @@
         "image": {"$ref": "#/$defs/modality"},
         "video": {"$ref": "#/$defs/modality"},
         "audio": {"$ref": "#/$defs/modality"}
+      }
+    },
+    "support": {"enum": ["verified", "unsupported", "unknown"]},
+    "access": {
+      "type": "object",
+      "required": ["status", "project_scoped", "source"],
+      "properties": {
+        "status": {"enum": ["verified", "unsupported", "unknown"]},
+        "project_scoped": {"type": "boolean"},
+        "source": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "workspace_policy": {
+      "type": "object",
+      "properties": {"preview_required": {"type": "boolean"}}
+    },
+    "native_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["draft_resolutions"],
+      "properties": {
+        "draft_resolutions": {"$ref": "#/$defs/resolutions"},
+        "final_resolutions": {"$ref": "#/$defs/resolutions"},
+        "lifetime_days": {"type": "integer", "minimum": 1},
+        "timestamp_basis": {"const": "acknowledgment_utc_date"}
       }
     },
     "preview": {
@@ -96,6 +122,10 @@
     }
   }],
   "$defs": {
+    "resolutions": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
     "support": {"enum": ["supported", "unsupported", "unknown"]},
     "modality": {
       "type": "object",

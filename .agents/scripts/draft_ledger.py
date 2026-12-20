@@ -21,6 +21,7 @@ from validate_request import (
     draft_selected,
     execution_profile,
     native_draft_findings,
+    native_lifetime_days,
     native_task_identity_supported,
     native_task_supported,
     record_scope_findings,
@@ -28,7 +29,6 @@ from validate_request import (
     schema_findings,
 )
 
-DRAFT_LIFETIME_DAYS = 7
 EXPIRY_WARNING_DAYS = 2
 LEDGER_FILE = "drafts.json"
 REGISTRY_FILE = "task_ids.json"
@@ -85,8 +85,8 @@ def require_promotable_draft(
         expires = date.fromisoformat(entry["expires"])
     except (KeyError, ValueError, TypeError) as error:
         raise ValueError("Draft ledger dates are invalid") from error
-    if expires != expiry_for(submitted) or not submitted <= today() <= expires:
-        raise ValueError("Draft is outside its seven-day promotion window")
+    if expires != expiry_for(submitted, task) or not submitted <= today() <= expires:
+        raise ValueError("Draft is outside its verified promotion window")
     if (task.get("schema_version") == 3 or execution_profile(task) is not None) and (
         not native_task_supported(task)
         or request_hash_findings(project, task)
@@ -165,12 +165,11 @@ def validate_ledger_update(
                 if not current_authority else native_task_supported(task)
             )
             or task["params"].get("draft") is not True
-            or task["params"].get("resolution") != "480p"
             or task["provider_task_id"] != entry["draft_task_id"]
             or task["prompt_sha256"] != entry["prompt_sha256"]
             or task["request_sha256"] != entry["request_sha256"]
             or entry["status"] not in STATUSES
-            or entry["expires"] != expiry_for(date.fromisoformat(entry["submitted"])).isoformat()
+            or entry["expires"] != expiry_value(date.fromisoformat(entry["submitted"]), task)
         ):
             raise ValueError("Invalid registered scoped draft identity")
         if profiled and (
@@ -191,9 +190,10 @@ def validate_ledger_update(
         ):
             raise ValueError("Draft approval requires successful output and a current selection")
         if current_authority and not (
-            date.fromisoformat(entry["submitted"]) <= today() <= date.fromisoformat(entry["expires"])
+            date.fromisoformat(entry["submitted"]) <= today()
+            and (entry["expires"] is None or today() <= date.fromisoformat(entry["expires"]))
         ):
-            raise ValueError("Draft is outside its seven-day promotion window")
+            raise ValueError("Draft is outside its verified promotion window")
         final_id = entry["final_operation_id"]
         if (entry["status"] == "promoted") != (final_id is not None):
             raise ValueError("Promoted draft requires its final operation")
@@ -250,19 +250,31 @@ def _write_ledger(
         temporary.unlink(missing_ok=True)
 
 
-def expiry_for(submitted: date) -> date:
-    return submitted + timedelta(days=DRAFT_LIFETIME_DAYS)
+def expiry_for(submitted: date, task: dict[str, Any] | None = None) -> date | None:
+    days = native_lifetime_days(task or {})
+    if days is None:
+        return None
+    if days > (date.max - submitted).days:
+        raise ValueError("Invalid draft expiry")
+    return submitted + timedelta(days=days)
+
+
+def expiry_value(submitted: date, task: dict[str, Any]) -> str | None:
+    expiry = expiry_for(submitted, task)
+    return expiry.isoformat() if expiry is not None else None
 
 
 def effective_status(entry: dict[str, Any], on: date) -> str:
     if entry["status"] == "promoted":
         return "promoted"
-    if on > date.fromisoformat(entry["expires"]):
+    if entry["expires"] is not None and on > date.fromisoformat(entry["expires"]):
         return "expired"
     return entry["status"]
 
 
-def days_left(entry: dict[str, Any], on: date) -> int:
+def days_left(entry: dict[str, Any], on: date) -> int | None:
+    if entry["expires"] is None:
+        return None
     return (date.fromisoformat(entry["expires"]) - on).days
 
 
@@ -332,10 +344,9 @@ def _record_draft(
             if status in ("approved", "promoted") or final_operation_id is not None
             else native_task_identity_supported(task)
         )
-        or task["params"].get("resolution") != "480p"
         or task["provider_task_id"] != draft_task_id
     ):
-        raise ValueError("Scoped drafts require a registered native 480p Seedance task")
+        raise ValueError("Scoped drafts require a registered native Seedance task")
     if (task.get("schema_version") == 3 or execution_profile(task) is not None) and request_hash_findings(project, task):
         raise ValueError("Registered draft request hash is stale")
     if task["params"].get("draft") is not True:
@@ -364,7 +375,7 @@ def _record_draft(
             "request_sha256": task["request_sha256"],
             "take": take,
             "submitted": submitted.isoformat(),
-            "expires": expiry_for(submitted).isoformat(),
+            "expires": expiry_value(submitted, task),
             "status": "drafted",
             "final_operation_id": None,
         }
@@ -429,7 +440,7 @@ def report(project: Path, on: date) -> list[dict[str, Any]]:
                 "status": status,
                 "days_left": remaining,
                 "expiring_soon": status in ("drafted", "approved")
-                and remaining <= EXPIRY_WARNING_DAYS,
+                and remaining is not None and remaining <= EXPIRY_WARNING_DAYS,
                 "final_operation_id": entry["final_operation_id"],
                 "promotion_attempts": [
                     task_state(final) for final in registry["tasks"]

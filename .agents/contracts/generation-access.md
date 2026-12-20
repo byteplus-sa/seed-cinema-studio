@@ -7,9 +7,15 @@ This is an agent instruction contract, not a new runtime mode or CLI flag.
 
 ## Connection And Intent
 
+When the chosen route is Seed MCP, record `seed-mcp`, discover through
+`ark_list_models` and use the advertised foreground provider tools such as
+`seedance_create_task` and `gen_task_get`. Preserve the actual provider,
+project, billing route and connection for recovery. Retain historical
+`ark-mcp` labels. A job wrapper applies only when the live schema offers it.
+
 Check the current agent's exposed tools with read-only tool discovery. A
 repository configuration, installed CLI, environment key or previous session
-does not prove that `ark-mcp` is connected. Usable means the relevant tool is
+does not prove that the selected MCP is connected. Usable means the relevant tool is
 exposed and its verified model, operation and required parameters can satisfy
 the request. Missing tools, authentication failures and incompatible capabilities
 make that operation unavailable or unusable. Never submit a paid probe merely
@@ -85,7 +91,8 @@ below for interrupted submissions.
 
 Authorized Studio production retains the [production policy](production-policy.md):
 registration before submission, immutable prompts, current reference hashes,
-capability checks, native draft-first video, required review,
+capability checks, verified video stage (native draft-first on retained
+regular 2.5 and covered Premium), required review,
 creative selections, local persistence and duplicate-submission protection.
 
 After possible submission, connection loss is recovery, not a new generation:

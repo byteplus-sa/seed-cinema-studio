@@ -27,10 +27,10 @@ locks before registration and submission.
   references and scope; final-output sanity for usable output,
   requested content and obvious defects. No mandatory prompt-review report,
   full checklist pass or three-image comparison unless required checks apply.
-  Generate one image unless another count is requested. Native Seedance 2.5
-  Draft-first, selection and applicable performance checks remain required.
+  Generate one image unless another count is requested.
+  Profile-specific preview, selection and applicable performance checks remain required.
 - **Strict:** retain the full applicable prompt-review/checklist, candidate QA,
-  three-image selection and draft-first workflow below, subject to explicit
+  three-image selection and video stage policy below, subject to explicit
   user overrides and verified capability constraints.
 - Explicit `--required-rule` values need truthful, passing, request-matching
   report evidence in either mode. Any supplied report is validated, never
@@ -399,7 +399,7 @@ For an ordinary shot, record its intended event or sustained state, the supplied
 
 When the success of a take depends on a specific event, put it in `shot.md` frontmatter before generation. The optional `critical_events` mapping uses each self-contained expected event as the key and `picture` or `sound` as the value. For example, a story may require the latch to catch visibly and its second click to be heard. Give each event its own candidate-review check. Copy the criterion exactly, report the observed result in `evidence`, and for a passing event set `perception` to its channel and `observed_at_s` to its playback timestamp inside the measured picture or sound interval. For audible events, record listening as a separate inspection step, for example `--method "temporal playback, listening"`. Mark a changed ending as failed and unavailable listening as incomplete. A separately approved revision can change the expected ending. The review helper accepts `--event picture 2.5 "Latch catches=pass: hook closes behind keeper"` or an ordinary incomplete check when playback is unavailable. A style score cannot compensate for a failed pivotal event. Historical shots without the mapping retain their existing review format.
 
-Inspect each take against its plan and project-specific artistic criteria at the selected review depth. A lost critical event, response or explicit lock is a hard failure; a missing optional camera move or turn marker is not. Coverage serves audience attention with repeated framing, equal lengths and held shots available. Record less material differences without imposing variety quotas. A native 480p draft is required in both review modes before final-resolution generation. A project whose scene breakdown is already complete plans only new or revised shots, proposes a migration preview for older scenes, and never invents a plan for takes that already exist.
+Inspect each take against its plan and project-specific artistic criteria at the selected review depth. A lost critical event, response or explicit lock is a hard failure; a missing optional camera move or turn marker is not. Coverage serves audience attention with repeated framing, equal lengths and held shots available. Record less material differences without imposing variety quotas. Both review modes require the verified stage and any applicable preview selection. A project whose scene breakdown is already complete plans only new or revised shots, proposes a migration preview for older scenes, and never invents a plan for takes that already exist.
 
 Resolve a compact premise when open: audience response, what carries attention
 and why the ending matters. Plan sound/editorial intent before generation, then
@@ -498,19 +498,24 @@ For reference-input errors, follow the [provider error guidance](video-to-video-
 
 ## Generation and review defaults
 
-**Seedance 2.5 is native 480p Draft-first in both review modes.**
+Follow [execution profiles](seedance-execution-profiles.md) for each model
+and operation. Ordinary previews omit Draft controls. Where required, inspect
+and select the preview before a separately registered fresh final. Only
+explicitly permitted routes and scope allow direct finals.
+
+**Exact standard 2.5 and Premium are native 480p Draft-first in both review modes.**
 Set `resolution: "480p"` and boolean `draft: true` explicitly for
 initial video generations and revised drafts, including edits, extensions and
-independent variants when the selected live operation supports it. Keep the
+independent variants. Stop on missing required controls. Keep the
 intended aspect, natural duration, approved inputs and requested audio behavior.
 Record draft resolution and the separate delivery target in the owning project
 and shot manifests; Studio canvas dimensions follow the delivery target.
 Initialize Studio with `init --resolution <delivery-target>` before syncing
 480p shots when the target differs; do not let draft resolution define the
 delivery canvas by accident.
-An explicit user instruction overrides the default. If an operation cannot
-produce 480p, record current capability evidence and the reason for the lowest
-suitable supported resolution; do not switch models solely to force a draft.
+Keep the model pin. A requested delivery target never overrides required
+Draft controls. The following 480p and promotion rules cover these exact
+legacy bindings. Use verified controls and deadlines for other native profiles.
 
 Inspect draft playback and audio, motion, continuity and the shot plan. Record a
 passing, hash-bound draft selection under the project's approval mode before
@@ -529,13 +534,13 @@ requested 480p delivery can use reviewed 480p takes after delivery QA.
 Scoped promotion additionally requires the same current unit context; another
 unit's draft is never eligible merely because the model and prompt match.
 
-A 480p output is not automatically a provider-native Draft task. Seedance 2.5
+A 480p output is not automatically a provider-native Draft task. Regular Seedance 2.5
 through `ark-mcp` supports native Draft (`draft: true`) and promotion
 (`draft_task_id`); follow the [draft and promotion contract](draft-promotion.md),
 record every draft task ID in `drafts.json` with `draft_ledger.py`, and verify the
 current tool schema once per project. Where native promotion is unavailable or the
-Draft has expired, final-resolution generation is a new paid request using the
-selected prompt and approved inputs; it can change the picture, timing or audio. Every final request has its own prepared registry
+Draft has expired, stop and resolve a new authorized route under the applicable
+profile. Any separately permitted fresh final uses the selected prompt and approved inputs; it can change the picture, timing or audio. Every final request has its own prepared registry
 entry and mode-appropriate preflight (complete hash-bound review in strict), including changed parameters and
 references, even when prompt text is unchanged. Inspect and select the final
 output again before replacing draft takes in Studio and rendering the master.

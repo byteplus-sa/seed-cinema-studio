@@ -6,7 +6,7 @@
       "before_lines": 1336,
       "after_lines": 200,
       "before_bytes": 62913,
-      "entry_bytes": 11578,
+      "entry_bytes": 11528,
       "references": [
         ".agents/skills/seedance-prompt/references/audio-performance-camera.md",
         ".agents/skills/seedance-prompt/references/keyframes-storyboards-blockouts.md",
@@ -30,23 +30,25 @@
           ".agents/skills/seedance-prompt/SKILL.md",
           ".agents/skills/seedance-prompt/references/scene-action.md"
         ],
-        "loaded_bytes": 22286,
+        "loaded_bytes": 22236,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
     {
       "skill": "seedance-prompt-25-filipino",
       "before_lines": 1128,
-      "after_lines": 135,
+      "after_lines": 133,
       "before_bytes": 54248,
-      "entry_bytes": 7576,
+      "entry_bytes": 7768,
       "references": [
         ".agents/skills/seedance-prompt-25-filipino/references/audio-first.md",
         ".agents/skills/seedance-prompt-25-filipino/references/delivery-and-register.md",
         ".agents/skills/seedance-prompt-25-filipino/references/dialogue-repairs.md",
         ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
+        ".agents/skills/seedance-prompt-25-filipino/references/observed-failures.md",
         ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md",
         ".agents/skills/seedance-prompt-25-filipino/references/quick-reference.md",
+        ".agents/skills/seedance-prompt-25-filipino/references/review-checklist.md",
         ".agents/skills/seedance-prompt-25-filipino/references/vocabulary.md",
         ".agents/skills/seedance-prompt-25-filipino/references/worked-examples.md"
       ],
@@ -60,7 +62,7 @@
           ".agents/skills/seedance-prompt-25-filipino/references/native-audio.md",
           ".agents/skills/seedance-prompt-25-filipino/references/phonetics.md"
         ],
-        "loaded_bytes": 14573,
+        "loaded_bytes": 14765,
         "measurement": "Exact file bytes for a declared loading path, not measured agent tokens or behavior."
       }
     },
@@ -148,14 +150,19 @@
     {
       "skill": "prompt-review",
       "references": [
+        ".agents/skills/prompt-review/references/author-self-check.md",
         ".agents/skills/prompt-review/references/checklist-audio-dialogue.md",
         ".agents/skills/prompt-review/references/checklist-music-ugc.md",
         ".agents/skills/prompt-review/references/checklist-seedance-25.md",
         ".agents/skills/prompt-review/references/checklist-seedance-character-sheet.md",
         ".agents/skills/prompt-review/references/checklist-seedance-edits.md",
+        ".agents/skills/prompt-review/references/checklist-seedance-family.md",
         ".agents/skills/prompt-review/references/checklist-seedance-legacy.md",
         ".agents/skills/prompt-review/references/checklist-seedream-elements.md",
-        ".agents/skills/prompt-review/references/checklist-seedream.md"
+        ".agents/skills/prompt-review/references/checklist-seedream.md",
+        ".agents/skills/prompt-review/references/creative-quality.md",
+        ".agents/skills/prompt-review/references/review-checklists.md",
+        ".agents/skills/prompt-review/references/review-record-template.md"
       ],
       "representative_path": {
         "scenario": "Focused capability or checklist loading",
@@ -164,10 +171,10 @@
           ".agents/skills/prompt-review/references/checklist-audio-dialogue.md"
         ],
         "measurement": "Exact current file bytes for a declared loading path, not measured agent tokens or behavior.",
-        "loaded_bytes": 30899
+        "loaded_bytes": 31057
       },
-      "after_lines": 392,
-      "entry_bytes": 21863
+      "after_lines": 393,
+      "entry_bytes": 22021
     },
     {
       "skill": "seedream-location-asset",

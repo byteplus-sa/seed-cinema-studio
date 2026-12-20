@@ -1,6 +1,23 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "requestExtensions": {
+      "type": "object",
+      "properties": {
+        "execution_stage": {"enum": ["ordinary_preview", "ordinary_final", "direct_final", "native_draft", "promotion"]},
+        "ordinary_final": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_operation_id", "source_request_sha256", "decision_path", "decision_sha256"],
+          "properties": {
+            "source_operation_id": {"type": "string", "minLength": 1},
+            "source_request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "decision_path": {"type": "string", "minLength": 1},
+            "decision_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }
+      }
+    },
     "productionContext": {
       "type": "object",
       "required": ["context_version", "kind", "effective_sha256"],
@@ -87,6 +104,7 @@
         "transport": {
           "enum": [
             "ark-mcp",
+            "seed-mcp",
             "arkcli",
             "curl"
           ]
@@ -258,9 +276,7 @@
           },
           "additionalProperties": false
         },
-        "extensions": {
-          "type": "object"
-        }
+        "extensions": {"$ref": "#/$defs/requestExtensions"}
       },
       "additionalProperties": false,
       "allOf": [
@@ -320,6 +336,7 @@
         "transport": {
           "enum": [
             "ark-mcp",
+            "seed-mcp",
             "arkcli",
             "curl"
           ]
@@ -558,9 +575,7 @@
           },
           "additionalProperties": false
         },
-        "extensions": {
-          "type": "object"
-        },
+        "extensions": {"$ref": "#/$defs/requestExtensions"},
         "approval_mode": {
           "enum": [
             "approve_for_me",

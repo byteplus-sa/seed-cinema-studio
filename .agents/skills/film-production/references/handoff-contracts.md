@@ -72,29 +72,36 @@ mix evidence or audio-file lock; keep listening in the take/final review.
 
 ## Draft to final generation
 
-This handoff is required for Seedance 2.5 draft/promotion in both review modes.
+The 480p and seven-day rules cover exact standard 2.5 and Premium only.
 Review depth is independent of
 approval mode. Default uses minimal inline preflight and final-output sanity;
 strict retains the full checks. Explicit required rules and supplied reports
 remain binding in either mode.
 
-Pass the selected 480p draft paths and hashes, its provider task ID, passing
+Use the [execution profile](../../../contracts/seedance-execution-profiles.md)
+to determine whether the final needs a selected source. For an authorized
+direct final with no required preview, pass the reviewed final request
+without a source ID. Never add a paid preview by default.
+
+For a required preview, pass its paths and hashes, provider task ID, passing
 review and selection records, exact prompt snapshot, ordered approved reference
 hashes, requested audio behavior and delivery resolution. For multi-shot work,
 include the reviewed draft assembly and picture/audio decisions. Record any
 user override or verified operation constraint.
 
-- A native Draft (`draft: true`) is promoted by its `draft_task_id` with only
-  the output settings (`resolution`, `watermark`, optional chaining fields);
-  the provider reuses its prompt, references, seed, duration and audio. Any
-  input change means a new Draft, not a promotion.
-- A plain 480p request is not promotable; its final is a fresh generation that
-  may change picture, timing and audio.
+- Promote only a selected successful native Draft with verified promotion
+  support. Keep the original prompt, references, seed, duration and audio.
+  Send the eligible `draft_task_id` with supported output controls. Any
+  creative change requires a new take at the required stage.
+- An ordinary preview is separately authorized, paid and non-promotable.
+  Use a fresh final with matching creative inputs and the selected source
+  decision. Omit both Draft fields. The picture, timing and audio may vary.
 
-Record the native draft task ID with `draft_ledger.py` and promote within the
-7-day window under the [draft and promotion contract](../../../contracts/draft-promotion.md).
+Record native Draft IDs with `draft_ledger.py`. Check the 7-day window
+for the retained bindings and the verified deadline for other native sources
+under the [draft and promotion contract](../../../contracts/draft-promotion.md).
 
-Either way, register and preflight the final request as a new operation, with a
+For every route, register and preflight the final request as a new operation, with a
 matching report in strict or when explicitly required. Inspect its output at
 the chosen depth, record only actual playback/listening evidence, and select it
 before updating placed takes.

@@ -56,18 +56,7 @@ def request_identity(root: Path, relative: str) -> tuple[str, str]:
     malformed = validation.schema_findings(request, "generation-request.schema.json")
     if malformed:
         raise ValueError(f"Invalid request: {malformed[0].message}")
-    prompt_bytes = validation.contained_path(root, request["prompt_file"]).read_bytes()
-    digest = validation.compute_request_hash(
-        prompt_bytes,
-        request["references"],
-        request["model"],
-        request["operation"],
-        request["params"],
-        approval_mode=request.get("approval_mode"),
-        project_sha256=request.get("project_sha256"),
-        execution_profile=validation.execution_profile(request),
-    )
-    if digest != request["request_sha256"]:
+    if validation.request_hash_findings(root, request):
         raise ValueError("Request file is stale; its request_sha256 no longer matches")
     return request["asset_id"], request["request_sha256"]
 

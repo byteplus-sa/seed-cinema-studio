@@ -152,8 +152,19 @@ def replace_registry(
         revision = expected_revision
         if revision is None and isinstance(document, RegistrySnapshot):
             revision = document.revision
-        if revision is None or revision != read_registry(registry_path).revision:
+        snapshot = read_registry(registry_path)
+        if revision is None or revision != snapshot.revision:
             raise ValueError("Stale or missing registry revision; read the registry again")
+        # Snapshots may reconcile an existing submission, never authorize a new one.
+        current = {task["operation_id"]: task for task in snapshot["tasks"]}
+        if schema_findings(document, "task-registry.schema.json"):
+            raise ValueError("Cannot write invalid task registry")
+        for task in document["tasks"]:
+            previous = current.get(task["operation_id"])
+            if previous is None or (
+                previous["submission_status"] == "prepared" and task["submission_status"] == "submitting"
+            ):
+                raise ValueError("Registration and submission require the checked operation helpers")
         _replace_registry(registry_path, document)
         if isinstance(document, RegistrySnapshot):
             document.revision = registry_revision(document)

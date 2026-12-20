@@ -7,7 +7,7 @@ explicit gaps rather than fabricating their outputs.
 Resolve `review_mode` separately from `approval_mode`. Missing mode is `default`:
 minimal inline preflight and final-output sanity, no mandatory full reports or
 checklists, and one image unless requested otherwise. Strict retains full
-QA/reports. Native Seedance 2.5 Draft-first and applicable performance checks
+QA/reports. Native Draft-first on exact standard 2.5 and Premium and applicable performance checks
 remain required in both modes. Explicit checks and supplied reports remain binding.
 Stage integrity, truthful candidate/final records, unit selection, locked
 choices and explicit named delivery bindings remain required in both.
@@ -260,8 +260,10 @@ when the user explicitly requests sub-agent prompt review for the project or
 specific generation. The ordered `references:` array is verified 1:1
 against `shot.md` (same files, same order, same `@Image N` / `@Video N` /
 `@Audio N` bindings); the request's `generate_audio` matches the brief's audio
-route; no storyboard image is bound; and a requested Seedance 2.5 draft pass uses
-`resolution: "480p"` as a native Draft when the live schema supports it.
+route and no storyboard image is bound. Exact standard 2.5 and Premium
+require both `resolution: "480p"` and `draft: true`. Stop execution if these
+controls are unavailable. Other bindings follow their verified
+[execution profile](../../../contracts/seedance-execution-profiles.md).
 Initialize Studio at the delivery target, not the draft resolution. Record any
 explicit user override or verified operation constraint under the production
 policy.
@@ -274,16 +276,17 @@ line when dialogue exists, and `review` status. Wordless work does not invent a
 transcript gate; audible ambience/music still needs listening.
 Scoped operations use request v3 and decisions v2 bound to the normalized shared
 project digest and selected unit context, with real unit-brief upstream hashes.
-Production canon is not unit-scoped. In both modes, resolution is raised only after the current
-pass is approved (final-candidate gate); a native Draft is promoted by its
-`draft_task_id` without changing its inputs. For multi-shot productions, review the draft
-assembly and record picture/audio decisions before generating final takes.
+Production canon is not unit-scoped. When a preview is required, approve the
+current pass before preparing a final. Promote only eligible native Drafts by
+`draft_task_id` without changing their inputs. For multi-shot previews, review
+the assembly and record picture/audio decisions before generating final takes.
+A direct final requires explicit final scope and policy permitting no preview.
 Each final request is separately registered and preflighted; strict reviews its complete
 request hash; each final output needs fresh playback, audio and creative QA and
 a mode-authorized selection before it replaces the draft in Studio. A plain
 480p output requested without `draft: true` cannot be promoted. Record native
 draft task IDs with `draft_ledger.py`; the [draft and promotion
-contract](../../../contracts/draft-promotion.md) defines the 7-day promotion window.
+contract](../../../contracts/draft-promotion.md) defines the legacy 7-day window and checks for other native profiles.
 The `shot-generation` stage records every take, exact prompt, ordered element
 bindings, metadata, inspection result and selection state. When a style/grammar
 reference pin (or other watchable reference video) exists, that pin and each

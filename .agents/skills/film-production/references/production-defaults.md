@@ -4,41 +4,43 @@ Read [the entrypoint](../SKILL.md). Load this reference when planning a project'
 stage flow, before the first paid video submission, at assembly, and whenever a
 take needs a fix. These creative defaults are working practice, not provider
 guarantees. Confirmed creative choices override defaults, but never relax approval, review or durable-submission gates.
-Exact tool parameters live in the `ark-mcp` Seedance reference; this file says
-when to use them.
+Verify controls against the live destination and the selected
+[execution profile](../../../contracts/seedance-execution-profiles.md).
 
 Review depth follows `review_mode`, independently of approval authority.
 Default (including absent mode) uses minimal inline preflight and final-output
 sanity, not the full checks below. Strict retains them. Explicit requested checks
 and supplied reports remain binding; never claim unavailable listening.
 
-## 1. Draft First In Both Modes
+## 1. Choose the authorized video stage
 
 Exact standard `dreamina-seedance-2-5-260628` and Premium
 `dreamina-seedance-2-5-premium-260915` shots require native 480p Draft with
-boolean `draft: true`, followed by selected promotion. Other selected models
-use only verified execution profiles; ordinary previews are non-promotable,
-unknown support blocks execution and no Flash support is inferred. Review mode never waives Draft-first or the
-source-selection, task-ID, expiry, capability and registry safeguards below.
+boolean `draft: true` in both review modes. Stop if required controls are
+missing. Other models follow their verified operation profiles. Keep the
+requested delivery target separate from any preview resolution.
+
+For ordinary output omit `draft` and `draft_task_id`. A direct final needs
+explicit final scope and policy allowing no preview. When a preview is
+required, inspect it and bind its selection to a fresh final request.
+An ordinary preview cannot replace a required native Draft or be promoted.
+Never add a paid preview on the strength of a delivery request alone.
+
+**Native workflow for the two retained bindings**
 
 1. Freeze and review the full request (prompt, ordered references, duration,
-   ratio, `generate_audio`, task type) and submit it with `draft: true` when
-   the live schema exposes Draft mode. **Edit inputs only before the Draft.**
+   ratio, `generate_audio`, task type). Verify the required native controls
+   before submission. **Edit inputs only before the Draft.**
 2. Inspect the Draft's playback, motion, continuity, shot plan and audio, and
    record a passing selection under the project's approval mode. For
    multi-shot work, review the draft assembly too.
 3. Promote with `draft_task_id`. The promotion reuses prompt, references,
    seed, duration and audio settings, and carries only `draft_task_id`,
-   `resolution` and `watermark` (plus optional chaining fields). It costs
-   substantially more than the Draft at 1080p, so promote only selected drafts.
-4. Re-inspect the final, including a fresh speech-to-text pass: the final
-   soundtrack is not byte-identical to the Draft's, and words or timing can
-   move.
-
-A plain 480p request without `draft: true` cannot be promoted; its final is a
-new paid request that may change picture, timing or audio, and it needs its
-own registration and mode-appropriate preflight. When a fix requires a prompt change, write a new
-Draft rather than promoting the old one.
+   `resolution` and `watermark` (plus supported chaining fields). Register
+   each promotion separately. Promote only selected drafts.
+4. Re-inspect the final. Repeat applicable dialogue checks, including a
+   fresh speech-to-text pass where required. Words or timing can change.
+   A creative change requires a new take at the authorized stage.
 
 ## 2. Choose the audio route at the brief
 

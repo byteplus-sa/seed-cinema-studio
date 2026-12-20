@@ -14,7 +14,10 @@ description: >-
   depth.
 ---
 
-# Seedance Prompt 2.5 — Dialogue Partner (Any Language)
+# Seedance Dialogue in Any Language
+
+Keep the caller’s selected model. The skill ID is a compatibility name.
+Verify language and voice support separately for the chosen operation.
 
 Write dialogue and delivery direction for any spoken language while preserving
 the user's intended voice. The caller composes this dialogue layer with a full

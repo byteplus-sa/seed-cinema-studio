@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -37,7 +37,11 @@ BOARD_FILE = re.compile(
     re.IGNORECASE,
 )
 BOARD_EXEMPT_MODEL = re.compile(r"(?:^|-)seedream(?:-|$)")
-SEEDANCE_25_MODEL = re.compile(r"(?:^|-)seedance-2-5(?:-|$)")
+LEGACY_20_MODELS = frozenset((
+    "dreamina-seedance-2-0-260128", "dreamina-seedance-2-0-fast-260128",
+    "dreamina-seedance-2-0-mini-260615",
+))
+EXECUTION_STAGES = ("ordinary_preview", "ordinary_final", "direct_final", "native_draft", "promotion")
 NATIVE_DRAFT_MODELS = frozenset((
     "dreamina-seedance-2-5-260628", "dreamina-seedance-2-5-premium-260915",
 ))
@@ -246,6 +250,8 @@ def compute_request_hash(
     schema_version: int | None = None,
     context: dict[str, Any] | None = None,
     execution_profile: Any = None,
+    execution_stage: str | None = None,
+    ordinary_final: dict[str, Any] | None = None,
 ) -> str:
     if schema_version is not None and schema_version not in (1, 2, 3):
         raise ValueError("Unsupported request hash version")
@@ -280,6 +286,10 @@ def compute_request_hash(
         body["context"] = context
     if execution_profile is not None:
         body["execution_profile"] = execution_profile
+    if execution_stage is not None:
+        body["execution_stage"] = execution_stage
+    if ordinary_final is not None:
+        body["ordinary_final"] = ordinary_final
     return hashlib.sha256(
         json.dumps(
             body,
@@ -1047,6 +1057,73 @@ def draft_selected(
     return False
 
 
+def ordinary_source(root: Path, operation_id: str) -> dict[str, Any]:
+    registry = json.loads(contained_path(root, "task_ids.json").read_text())
+    if schema_findings(registry, "task-registry.schema.json"):
+        raise ValueError("Invalid ordinary-preview registry")
+    sources = [task for task in registry["tasks"] if task["operation_id"] == operation_id]
+    if len(sources) != 1:
+        raise ValueError("Ordinary final requires one registered preview operation")
+    source: dict[str, Any] = sources[0]
+    if not source["provider_task_id"] or sum(
+        task["provider_task_id"] == source["provider_task_id"] for task in registry["tasks"]
+    ) != 1:
+        raise ValueError("Ordinary preview must have one unique provider task ID")
+    return source
+
+
+def ordinary_final_findings(root: Path, request: dict[str, Any]) -> list[Finding]:
+    lineage = request.get("extensions", {}).get("ordinary_final")
+    if lineage is None:
+        return []
+    try:
+        source = ordinary_source(root, lineage["source_operation_id"])
+        output = source.get("extensions", {}).get("expected_output")
+        final_output = request["extensions"].get("expected_output")
+        if (
+            source["submission_status"] != "terminal" or source["provider_status"] != "succeeded"
+            or source["review_status"] == "rejected"
+            or source.get("extensions", {}).get("execution_stage") != "ordinary_preview"
+            or source["request_sha256"] != lineage["source_request_sha256"]
+            or execution_profile(source) != execution_profile(request)
+            or native_draft_findings(source)
+            or any(source.get(key) != request.get(key) for key in (
+                "model", "operation", "transport", "context", "prompt_sha256", "references",
+                "schema_version", "approval_mode", "project_sha256",
+            ))
+        ):
+            raise ValueError("Final requires a successful preview with the same scope, profile and creative inputs")
+        if (
+            source["operation_id"] == request["operation_id"] or source["asset_id"] == request["asset_id"]
+            or not isinstance(final_output, str) or not final_output.strip()
+            or Path(final_output).is_absolute() or ".." in Path(final_output).parts
+            or not (root / final_output).resolve().is_relative_to(root.resolve())
+            or contained_path(root, output) == (root / final_output).resolve()
+        ):
+            raise ValueError("Ordinary final requires a new operation, asset and output path")
+        output_controls = {"resolution", "watermark", "return_last_frame", "priority", "execution_expires_after"}
+        creative = [
+            json.dumps({key: value for key, value in item["params"].items() if key not in output_controls}, sort_keys=True)
+            for item in (source, request)
+        ]
+        if creative[0] != creative[1]:
+            raise ValueError("Ordinary final cannot change creative parameters")
+        decision_bytes = contained_path(root, lineage["decision_path"]).read_bytes()
+        decision = json.loads(decision_bytes)
+        if (
+            hashlib.sha256(decision_bytes).hexdigest() != lineage["decision_sha256"]
+            or decision_findings(root, decision, require_current_project=True, context=request.get("context"))
+            or decision["decision_type"] != "variant_selection"
+            or lineage["decision_path"] != f"decisions/{decision['decision_id']}.json"
+            or decision["subject_path"] != output
+            or decision.get("context") != request.get("context")
+        ):
+            raise ValueError("Ordinary final requires a current, selected preview and its bound decision")
+    except (KeyError, ValueError, TypeError, OSError, UnicodeError, YAMLError) as error:
+        return [Finding("model.execution_profile", str(error), "task_ids.json")]
+    return []
+
+
 def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Finding]:
     if execution_profile(request) is not None:
         findings = native_draft_findings(request)
@@ -1075,7 +1152,7 @@ def draft_promotion_findings(root: Path, request: dict[str, Any]) -> list[Findin
             and draft["model"] == request["model"]
             and draft["operation"] == request["operation"]
         ):
-            message = f"{draft['operation_id']} is not a 480p draft of this model"
+            message = f"{draft['operation_id']} is not a verified native draft of this model"
         elif (
             draft["submission_status"] != "terminal"
             or draft["provider_status"] != "succeeded"
@@ -1329,14 +1406,100 @@ def profile_binding_findings(
     return findings
 
 
+def needs_video_profile(model: str) -> bool:
+    # Names can trigger stricter validation. Only exact bindings grant legacy behavior.
+    return "seedance" in model.lower() and model not in NATIVE_DRAFT_MODELS | LEGACY_20_MODELS
+
+
+def native_lifetime_days(task: dict[str, Any]) -> int | None:
+    """Read a validated native binding. Legacy ledgers retain date-based seven-day expiry."""
+    if task.get("extensions", {}).get("execution_stage") is None or task.get("model") in NATIVE_DRAFT_MODELS:
+        return 7
+    evidence = execution_profile(task)["evidence"]
+    if evidence["preview"]["promotion"] != "supported":
+        return None
+    controls = evidence["native_controls"]
+    if controls.get("timestamp_basis") != "acknowledgment_utc_date" or type(controls.get("lifetime_days")) is not int:
+        raise ValueError("Promotion needs a verified lifetime and supported timestamp basis")
+    days = int(controls["lifetime_days"])
+    if days < 1 or days > (date.max - datetime.now(UTC).date()).days:
+        raise ValueError("Invalid promotion lifetime")
+    return days
+
+
+def video_stage_findings(
+    request: dict[str, Any], evidence: dict[str, Any], *, historical: bool = False,
+) -> list[Finding]:
+    from seedance_constraints import constraint_error
+
+    extensions = request.get("extensions", {})
+    stage = extensions.get("execution_stage")
+    params, preview = request["params"], evidence["preview"]
+    native = preview["native_draft"] == "supported"
+    promotion = preview["promotion"] == "supported"
+    if not historical:
+        error = constraint_error(
+            request["model"], request["operation"], params, evidence, native=native, promotion=promotion,
+        )
+        if error:
+            return [Finding("model.supported_mode", error)]
+    if stage not in EXECUTION_STAGES or evidence.get("support") != "verified":
+        return [Finding("model.execution_profile", "Specify a verified Seedance operation and execution stage")]
+    if (stage == "ordinary_final") != ("ordinary_final" in extensions):
+        return [Finding("model.execution_profile", "Only an ordinary final requires its selected preview")]
+    controls = evidence.get("native_controls", {})
+    if (promotion and not native) or (controls and not native):
+        return [Finding("seedance.native_draft", "Contradictory native controls or promotion evidence")]
+    if stage in ("native_draft", "promotion"):
+        if not native or not controls.get("draft_resolutions"):
+            return [Finding("seedance.native_draft", "Native Draft needs verified support and resolutions")]
+        if promotion:
+            try:
+                native_lifetime_days(request)
+            except ValueError as error:
+                return [Finding("seedance.native_draft", str(error))]
+            if not controls.get("final_resolutions"):
+                return [Finding("seedance.native_draft", "Promotion needs verified final resolutions")]
+        if stage == "native_draft":
+            if (
+                params.get("draft") is not True or "draft_task_id" in params
+                or params.get("resolution") not in controls["draft_resolutions"]
+            ):
+                return [Finding("seedance.native_draft", "Native Draft requires true and a verified Draft resolution")]
+        elif (
+            not promotion or "draft" in params or not is_draft_promotion(params)
+            or params.get("resolution") not in controls["final_resolutions"]
+        ):
+            return [Finding("seedance.native_draft", "Promotion needs a verified target and one native task ID")]
+    elif "draft" in params or "draft_task_id" in params:
+        return [Finding("seedance.native_draft", "Ordinary generation must omit both Draft controls")]
+    elif stage == "direct_final":
+        if evidence.get("workspace_policy", {}).get("preview_required") is not False:
+            return [Finding("model.execution_profile", "A direct final needs explicit permission to skip preview")]
+    elif preview["ordinary_preview"] != "supported":
+        return [Finding("model.execution_profile", "Ordinary preview support must be verified")]
+    return []
+
+
 def native_draft_findings(
     request: dict[str, Any], evidence: Any = None, *, historical: bool = False,
 ) -> list[Finding]:
     params = request.get("params", {})
     promotion = is_draft_promotion(params)
     draft = params.get("draft") is True
-    mandatory = request.get("model") in NATIVE_DRAFT_MODELS
+    model = request.get("model", "")
+    mandatory = model in NATIVE_DRAFT_MODELS
     binding = execution_profile(request)
+    extensions = request.get("extensions", {})
+    stage = extensions.get("execution_stage")
+    if not historical and needs_video_profile(model) and binding is None:
+        return [Finding("model.execution_profile", "Fresh Seedance work requires a bound version 2 profile")]
+    if stage is not None and not needs_video_profile(model) and (
+        not mandatory or stage != ("promotion" if promotion else "native_draft")
+    ):
+        return [Finding("model.execution_profile", "Execution stage does not match the selected model")]
+    if "ordinary_final" in extensions and stage != "ordinary_final":
+        return [Finding("model.execution_profile", "Ordinary lineage belongs only to an ordinary final")]
     if binding is not None:
         if not isinstance(binding, dict):
             return [Finding("model.execution_profile", "Invalid persisted execution profile")]
@@ -1347,6 +1510,10 @@ def native_draft_findings(
         if evidence.get("schema_version") != 2:
             return [Finding("model.execution_profile", "Persisted execution profiles require version 2 evidence")]
         preview = evidence["preview"]
+        if needs_video_profile(model) and (not historical or stage is not None):
+            return video_stage_findings(request, evidence, historical=historical)
+        if not historical and "support" in evidence and evidence["support"] != "verified":
+            return [Finding("model.supported_mode", "The selected operation is not verified")]
     else:
         preview = {
             "native_draft": "supported" if mandatory and request.get("transport") == "ark-mcp" else "unknown",
@@ -1370,7 +1537,6 @@ def native_draft_findings(
 def native_task_supported(task: dict[str, Any]) -> bool:
     return (
         task.get("params", {}).get("draft") is True
-        and task["params"].get("resolution") == "480p"
         and not native_draft_findings(task)
     )
 
@@ -1383,7 +1549,6 @@ def native_task_identity_supported(task: dict[str, Any]) -> bool:
         and isinstance(task["provider_task_id"], str)
         and bool(task["provider_task_id"].strip())
         and task["params"].get("draft") is True
-        and task["params"].get("resolution") == "480p"
         and not native_draft_findings(task, historical=True)
     )
 
@@ -1517,6 +1682,8 @@ def request_hash_findings(project_root: Path, request: Any) -> list[Finding]:
             schema_version=request["schema_version"],
             context=request.get("context"),
             execution_profile=execution_profile(request),
+            execution_stage=request.get("extensions", {}).get("execution_stage"),
+            ordinary_final=request.get("extensions", {}).get("ordinary_final"),
         )
         if digest != request["request_sha256"]:
             findings.append(
@@ -1577,6 +1744,8 @@ def _request_evidence_findings(
         return findings
     if not existing_submission:
         findings.extend(native_draft_findings(request))
+        if not findings:
+            findings.extend(ordinary_final_findings(root, request))
     scope = record_scope_findings(
         root, request, context=context, unit_id=unit_id, production_scope=production_scope,
     )

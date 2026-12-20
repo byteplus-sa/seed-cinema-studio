@@ -65,8 +65,8 @@ the caller owns any authorized execution.
   transports automatically. Recommended reference counts are not hard limits.
 - Follow Cinema's [draft and promotion](../../contracts/draft-promotion.md) and
   [execution profiles](../../contracts/seedance-execution-profiles.md).
-  Native Draft requires explicit `resolution: "480p"` and boolean `draft: true`
-  for the supported exact profiles in every review mode. Plain 480p is not a
+  Exact standard 2.5 and Premium require native `resolution: "480p"` and
+  boolean `draft: true` in every review mode. Verify other profiles separately. Plain 480p is not a
   native Draft. Partial probes are optional, need a current uncertainty and
   explicit approval of the span and extra generation, and never replace
   full-duration QA. Unsupported mechanics stay open for an approved alternative.

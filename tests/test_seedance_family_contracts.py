@@ -21,7 +21,8 @@ class FamilyContracts(unittest.TestCase):
             "seedance-execution-profiles.md", "selected exact model",
             "operation", "transport", "verified", "paid", "non-promotable",
             "separately authorized", "new reviewed/registered request",
-            "Unknown support blocks execution, not prompt-only writing",
+            "Unknown support blocks execution", "prompt-only writing",
+            "direct final", "explicit scope", "policy allowing no preview",
             "never drop `draft` or substitute plain 480p",
         ):
             with self.subTest(clause=clause):

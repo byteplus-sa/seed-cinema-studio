@@ -220,6 +220,15 @@ schemas live in `.agents/contracts/schemas/`.
   unless required checks apply. Strict retains the full review workflow.
   Explicit required rules always need truthful matching reports; supplied stale
   or failing reports always block. Never fabricate approval or listening.
+- **Current 2.6 routes.** Regular `dreamina-seedance-2-6-261215` and Flash
+  `dreamina-seedance-2-6-flash-261215` use ordinary generation only. Omit
+  `draft` entirely, including false, and never use `draft_task_id`. Verify
+  the exact operation, output and access on the chosen route. Flash needs
+  project-specific access evidence beyond discovery. Keep explicit pins and
+  the existing unpinned default. Future Draft and promotion support must each
+  be verified separately.
+  Bind fresh nonlegacy Seedance execution to verified v2 evidence and an
+  explicit stage. Require a selected source when policy calls for preview.
 - Draft first: exact standard `dreamina-seedance-2-5-260628` and Premium
   `dreamina-seedance-2-5-premium-260915` generations, including edits, extensions
   and retries, use explicit `resolution: "480p"` and boolean `draft: true`.
@@ -228,10 +237,10 @@ schemas live in `.agents/contracts/schemas/`.
   dropping `draft`. Other exact profiles may use verified ordinary previews;
   these are paid, non-promotable and separately authorized. Unknown mechanics
   block execution, not writing. No substring establishes newer-model support.
-  Opt-in evidence v2 binds independently intended provider, model, operation,
+  Evidence v2 binds independently intended provider, model, operation,
   transport and revision; its persisted digest and policy are checked before
   submission. Profile-free historical request/context hashes remain unchanged.
-  Review and select before any final-resolution generation.
+  Review and select required previews before final generation.
   Persist every returned provider ID through `operation_store`; future registered
   native drafts are captured automatically in `drafts.json` on acknowledgment
   or terminal response, including failure. Retain failed, rejected, superseded
@@ -240,7 +249,7 @@ schemas live in `.agents/contracts/schemas/`.
   for take/approval/final links and explicit recovery if ledger capture fails;
   the registry is already saved, so never resubmit to repair the ledger.
   Only selected eligible drafts can be promoted with `draft_task_id` within
-  the provider's 7-day window (see the draft and promotion contract).
+  the verified window (7 days for exact standard 2.5 and Premium).
   A final is a new paid request with mode-appropriate review, and its output is inspected
   before it replaces the draft take.
 - Persist every prepared operation in `task_ids.json` before submission

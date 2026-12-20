@@ -130,8 +130,8 @@ Preserve the requested sharp plane, transition and endpoint.
 | Change | Status | What to write |
 |---|---|---|
 | Face sharp, then focus left behind on the background (rack away from a face, focus loss during a move) | Authored intent; verify on the exact supported binding | Describe the sharp plane, transition and endpoint. A demonstrated failure may support an authorized defocus ramp or alternative, not automatic substitution. |
-| Foreground object sharp, then focus pulls onto a face behind it | Unverified hypothesis; check a 480p draft | `Rack focus: focus starts on <foreground object>, sharp, with <subject> soft behind it; at <N>s focus shifts smoothly to <subject>, the <foreground object> blurring as <subject>'s face turns sharp.` |
-| Between two objects with no face | Unverified hypothesis; check a 480p draft | The same template with both planes named as visible objects |
+| Foreground object sharp, then focus pulls onto a face behind it | Unverified hypothesis; check an authorized preview | `Rack focus: focus starts on <foreground object>, sharp, with <subject> soft behind it; at <N>s focus shifts smoothly to <subject>, the <foreground object> blurring as <subject>'s face turns sharp.` |
+| Between two objects with no face | Unverified hypothesis; check an authorized preview | The same template with both planes named as visible objects |
 
 Do not infer family-wide failure when a draft keeps the face sharp. An
 authorized post repair is one option. An attention shift can also be staged: a

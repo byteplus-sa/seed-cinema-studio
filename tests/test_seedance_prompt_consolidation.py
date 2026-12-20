@@ -16,6 +16,13 @@ import validate_workspace
 
 
 class SeedancePromptConsolidationTests(unittest.TestCase):
+    def test_prompt_cases_distinguish_pinned_models_and_future_limits(self):
+        cases = json.loads((PROMPT / "evals/evals.json").read_text())["evals"]
+        for model in ("dreamina-seedance-2-6-261215", "dreamina-seedance-2-6-flash-261215",
+                      "fixture-seedance-future-v1"):
+            with self.subTest(model=model):
+                self.assertTrue(any(model in case["prompt"] and case["expectations"] for case in cases))
+
     def test_only_general_prompt_entrypoint_and_alias_remain(self):
         for name in RETIRED:
             with self.subTest(skill=name):
@@ -49,7 +56,7 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
         )["interface"]
         for text in (entry["readme_summary"], ui["default_prompt"]):
             with self.subTest(text=text):
-                for concept in ("2.5-based", "compos", "reference", "edit", "extension"):
+                for concept in ("compos", "reference", "edit", "extension", "model"):
                     self.assertIn(concept, text)
         row = f'| **seedance-prompt** | {entry["readme_summary"]} |'
         self.assertEqual((ROOT / "README.md").read_text().count(row), 1)
@@ -69,8 +76,7 @@ class SeedancePromptConsolidationTests(unittest.TestCase):
             path.stem for path in (PROMPT / "references").glob("*.md")
         })
         cases = validate_workspace.load_evaluations(PROMPT / "evals/evals.json")
-        self.assertEqual(len(cases), 31)
-        self.assertEqual(len({case["id"] for case in cases}), 31)
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
         self.assertTrue(set(range(1, 13)) <= {case["id"] for case in cases})
         self.assertTrue(set(range(101, 107)) <= {case["id"] for case in cases})
         self.assertTrue(set(range(301, 314)) <= {case["id"] for case in cases})

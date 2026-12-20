@@ -22,12 +22,16 @@ from operation_store import (
 )
 from ruamel.yaml.error import YAMLError
 from validate_request import (
+    EXECUTION_STAGES,
     Finding,
     adoption_evidence_findings,
     compute_request_hash,
     contained_path,
     frontmatter,
+    native_draft_findings,
+    needs_video_profile,
     operational_context,
+    ordinary_source,
     parse_frontmatter,
     prepared_evidence_findings,
     production_context_module,
@@ -308,7 +312,18 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         raise ValueError("Destination binding requires --capabilities")
     if args.ref_duration and profile is None:
         raise ValueError("--ref-duration requires version 2 capability evidence")
-    return {
+    stage = args.execution_stage
+    lineage = None
+    if args.ordinary_final_source or args.ordinary_final_decision:
+        if stage != "ordinary_final" or not (args.ordinary_final_source and args.ordinary_final_decision):
+            raise ValueError("Only an ordinary final accepts --ordinary-final-source and --ordinary-final-decision together")
+        source = ordinary_source(root, args.ordinary_final_source)
+        decision = contained_path(root, args.ordinary_final_decision)
+        lineage = {
+            "source_operation_id": source["operation_id"], "source_request_sha256": source["request_sha256"],
+            "decision_path": args.ordinary_final_decision, "decision_sha256": hashlib.sha256(decision.read_bytes()).hexdigest(),
+        }
+    request = {
         "schema_version": version,
         "operation_id": operation_id,
         "asset_id": args.asset,
@@ -319,7 +334,8 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         "prompt_sha256": hashlib.sha256(prompt_bytes).hexdigest(),
         "request_sha256": compute_request_hash(
             prompt_bytes, references, args.model, args.operation, params,
-            schema_version=version, execution_profile=profile, **mode, **scope,
+            schema_version=version, execution_profile=profile, execution_stage=stage,
+            ordinary_final=lineage, **mode, **scope,
         ),
         "references": references,
         "params": params,
@@ -331,10 +347,19 @@ def build_request(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         "extensions": {
             "expected_output": relative_path(args.expected_output),
             **({"execution_profile": profile} if profile is not None else {}),
+            **({"execution_stage": stage} if stage is not None else {}),
+            **({"ordinary_final": lineage} if lineage is not None else {}),
         },
         **mode,
         **scope,
     }
+    if args.adopt_provider_task_id and args.write and not args.register:
+        raise ValueError("Adopting an existing submission requires registration")
+    if needs_video_profile(args.model) and not args.adopt_provider_task_id:
+        findings = native_draft_findings(request)
+        if findings:
+            raise ValueError("; ".join(f.message for f in findings))
+    return request
 
 
 def serialize(document: dict[str, Any]) -> str:
@@ -456,11 +481,14 @@ def parser() -> argparse.ArgumentParser:
     parser.add_argument("--tool-schema-revision", help="Independently intended destination tool revision")
     parser.add_argument("--ref-duration", action="append", default=[], help="Measured reference path=seconds, bound to its content hash")
     parser.add_argument("--operation", required=True)
+    parser.add_argument("--execution-stage", choices=EXECUTION_STAGES)
+    parser.add_argument("--ordinary-final-source", help="Registered ordinary preview operation ID")
+    parser.add_argument("--ordinary-final-decision", help="Project-relative preview selection decision JSON")
     parser.add_argument("--param", action="append", default=[])
     parser.add_argument("--ref", action="append", default=[])
     parser.add_argument("--expected-output", required=True)
     parser.add_argument(
-        "--transport", choices=("ark-mcp", "arkcli", "curl"), default="ark-mcp"
+        "--transport", choices=("ark-mcp", "seed-mcp", "arkcli", "curl"), default="ark-mcp"
     )
     parser.add_argument("--operation-id")
     parser.add_argument("--estimated-cost", type=parse_value, help="Recorded estimate; omitted means unknown")

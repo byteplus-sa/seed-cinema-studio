@@ -42,13 +42,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/production-localize/SKILL.md",
-      "computedHash": "24080efa2fa16761aeabad2d088038d0e0271a4294d50efa7f8baf1a92414b91"
+      "computedHash": "0fbfc9bad68666fec5ba8b2c1f01a9b71384f9d68156ca22603ebb8dd3277c36"
     },
     "brief-intake": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "51d77f08f2a734ee45e7f5c7af51011a73d2dd810be7ab95a8a30eecb74c2230"
+      "computedHash": "0ffb784e7aa0036f76bc5c50a16f102792f855ce59170407835a949201c36c17"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -72,7 +72,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "a7680767f81aefd2e8b4ff38fb7917c11502c0aa6ee866759c1fe99767b75317"
+      "computedHash": "e4eda0221587d5b30bece12028f9ab3708d31df70805912e4012d62a2f6d1015"
     },
     "html-graphic-render": {
       "source": "./local",
@@ -102,13 +102,13 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/illustrated-story-short/SKILL.md",
-      "computedHash": "577198a2971b3bf4c6b887e091d7e163aa79bfe909db80970b3c9feb9a0cadf4"
+      "computedHash": "ea434475ffc5f51378e36c275d0927f642602cab51806407053ba90f66ba861b"
     },
     "micro-drama": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/micro-drama/SKILL.md",
-      "computedHash": "1330d4d2dd980ae63e45ac87449af428c9878615475cb569680f98e2b384dd75"
+      "computedHash": "806cc1d916341084b2a920d43a7c9f52156f02a64061400cd4f3cbf661d3aace"
     },
     "microdrama-localize": {
       "source": "./local",
@@ -132,7 +132,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/prompt-review/SKILL.md",
-      "computedHash": "97be0c9dea3e209f3c3e31300154ec0dea66d8b169ceaeadfd5dd26407b7d944"
+      "computedHash": "a548b3183c889a10ad0731b3047d4cd56fa13ffd716f2e176b00b185a1e1b196"
     },
     "seed-audio-prompt": {
       "source": "./local",
@@ -184,7 +184,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-lens-presets/SKILL.md",
-      "computedHash": "0f29c396e92d92ca994f28d8e98944ea2efb3d6d670c61f1f607f3b8f6750238"
+      "computedHash": "83bc283f68a3f1ac51f307effa0b02f4ae642d35c6230931a299b73cfba5f2c7"
     },
     "seedance-lighting-presets": {
       "source": "./local",
@@ -197,7 +197,7 @@
       "sourceType": "local",
       "skillPath": ".agents/skills/seed-genjutsu/SKILL.md",
       "sourceNotes": "Authorized local consolidation of seedance-object-swap, seedance-motion-recast and seedance-restyle from Cinema at 6b82bdb7c2329cd980be56cec8ebc95cfaef3eba. Original eval assertions are preserved with mode-prefixed IDs. Destination-owned policy retained; no absent transformation bundles imported.",
-      "computedHash": "f254e8fd48ffd07dd2a06ca0846d18083f363b6dd0c8803f072c663be4e18514"
+      "computedHash": "7f1032bb3229ecd39134e178e5d076a927d11508fa63b62ff45439b6333cd157"
     },
     "seedance-pacing-presets": {
       "source": "./local",
@@ -209,19 +209,19 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt/SKILL.md",
-      "computedHash": "2e9567796403e4688dd4f01af77d9376923704204e6424673bc42389f546b1d4"
+      "computedHash": "24afa48cf160b57c8694178d1415ccbaae9fe0a0ece0c3ceab9ea7532666cbda"
     },
     "seedance-prompt-25-dialogue": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt-25-dialogue/SKILL.md",
-      "computedHash": "c33ce9f3605d70e400d24e795c849466bac650c6da60309c88cc7a988fa6d9ae"
+      "computedHash": "800c7033866f6a89ec9363cd6ea38fab6a0be40d789afb7f4e0352bced3fa2c0"
     },
     "seedance-prompt-25-filipino": {
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/seedance-prompt-25-filipino/SKILL.md",
-      "computedHash": "b6e5f2fb3c5994e7ac20f729dc625cf5a2ca26c87f8eaed540e75849cabcdf8b"
+      "computedHash": "db832c0910192176718f7c3d9c58248581a1ae442f282916ba656220858e454b"
     },
     "seedance-shot-design": {
       "source": "./local",

@@ -3,6 +3,15 @@
 Focused reference for `seedance-prompt`. Read [the entrypoint](../SKILL.md) for
 mode selection and caller responsibilities.
 
+**Release check, 20 December 2026.** On ModelArk, regular Seedance 2.6
+(`dreamina-seedance-2-6-261215`) offers 720p, 1080p and 4K. For this release
+and Flash (`dreamina-seedance-2-6-flash-261215`), omit `draft` and
+`draft_task_id`. Neither has native Draft or promotion. Flash discovery is
+provisional. Verify its operation, limits and access independently. For later
+revisions check the [capability table](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6)
+and the active tool before using any new controls. Keep this check outside
+the creative prompt.
+
 This is a historical 2.0/2.5 API snapshot, not a creative default or family-wide evidence. Bind exact
 provider/model/operation/transport/tool revision and current validity before
 execution. No Flash support is inferred; general craft uses `seedance-prompt`.
@@ -195,10 +204,12 @@ unverified approved flag is not sufficient promotion authority.
 4. **Re-check the final.** Picture and soundtrack are not byte-identical to the
    draft; inspect playback, dialogue words and audio again before placing it.
 
-For another exact model/operation profile with verified ordinary preview
-support, a 480p request is a non-promotable paid generation and the final is a
-new reviewed/registered request. Unknown preview or promotion support blocks
-execution. Ordinary previews cannot satisfy mandatory native Draft policy.
+For other bindings, verify the requested stage independently. An ordinary
+preview uses its evidenced resolution and cannot be promoted. When required,
+inspect and select it before registering a fresh final. A direct final
+requires authorization and a policy allowing delivery without a preview.
+Omit both Draft fields from ordinary requests. Unknown required controls
+block that stage. Ordinary previews cannot satisfy mandatory native Draft policy.
 
 ## Guide disclaimer
 

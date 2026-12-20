@@ -13,7 +13,7 @@ Produce episodes for the requested market, language and genre. The brief sets th
 Resolve `review_mode` separately from `approval_mode`. Missing is `default`;
 invalid fails. Default uses minimal inline preflight and final-output sanity,
 one image unless requested otherwise, and no full prompt-review report/checklist
-unless required checks apply. Native Seedance 2.5 Draft-first and applicable
+unless required checks apply. Native Draft-first for exact standard 2.5 and Premium and applicable
 performance checks remain required in both modes. Strict retains
 the full workflow below. Explicit required rules need matching truthful reports
 in either mode; supplied stale/failing reports block. Keep minimal hash-bound
@@ -69,20 +69,25 @@ Candidate validation does not authorize activation or migration.
    Require `acting.plan_bound` and applicable `fight.readable_exchange` checks.
    Inspect actual registration, listening, response and delivery before
    selecting or promoting takes; a correct transcript alone is insufficient.
-   Write each clip prompt from the confirmed scene or its selected coverage plan with `seedance-prompt` and the market's
-   dialogue partner skill (`seedance-prompt-25-dialogue` for any language; a
-   market pack such as `seedance-prompt-25-filipino` adds language depth). Apply
+   Write each clip with `seedance-prompt` from the confirmed scene or coverage
+   plan. For spoken dialogue, check the selected binding before language.
+   Use `seedance-prompt-25-dialogue` where applicable and add a market pack
+   such as `seedance-prompt-25-filipino` only when selected. Apply
    the prompt, dialogue-timing and QA rules in the
    [production recipe](references/production-recipe.md) at the selected review
    depth. Run `prompt-review` in strict or for explicit review/required rules,
    inline; use a sub-agent only when the user explicitly requests
    sub-agent prompt review for the project or specific generation. Register the
-   operation for each clip, submit independent planned clips in parallel within
-   provider concurrency limits as native 480p drafts in both review modes
-   (`draft: true`), record each draft task ID with `draft_ledger.py`, and QA each
-   take. Promote approved drafts to the final resolution with `draft_task_id`
-   within 7 days, as the [draft and promotion contract](../../contracts/draft-promotion.md)
-   describes, and inspect each final before it replaces the draft in Studio.
+   operation for each clip before submission. Parallelize only independent,
+   authorized clips within provider limits. Follow the
+   [execution profile](../../contracts/seedance-execution-profiles.md) and
+   [draft and promotion contract](../../contracts/draft-promotion.md).
+   Exact standard 2.5 and Premium require native 480p Draft (`draft: true`).
+   Retain every task ID with `draft_ledger.py` for native Drafts and inspect
+   each take. Promote only selected native Drafts of these two bindings
+   by `draft_task_id` within 7 days. Ordinary previews for other
+   verified profiles are separately authorized, paid and non-promotable.
+   Inspect each new final before replacing the placed take.
 7. **Assembly.** In Studio, follow the confirmed episode order and transition
    plan. An optional template is a cold open, title card, three scene clips with short
    dissolves, and a to-be-continued card; a confirmed format overrides these
@@ -122,8 +127,9 @@ legacy-only for existing series without a manifest.
 - In strict, every spoken line is checked word by word against locked dialogue with
   speech-to-text before a take can pass. A model's own summary of what was
   said is not sufficient.
-- Retakes fix failures without budget-related caps as a new native
-  Draft in both review modes. Audio editing requires explicit user scope. Record
+- Register retakes as new operations under the selected profile. Keep
+  native Draft requirements in both modes without budget-related caps.
+  Audio editing requires explicit user scope. Record
   residual defects instead of silently promoting a flawed take.
 - Provider success is `review`, never approval. Never resubmit an ambiguous
   paid operation; reconcile it from the task registry.
