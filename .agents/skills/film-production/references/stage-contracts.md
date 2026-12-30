@@ -81,9 +81,12 @@ when a validated manifest is present.
 
 Required output: independent `approval_mode` and `review_mode`, audience, format, runtime, aspect ratio,
 delivery resolution, story objective, tone, creative constraints, stated use limits and unresolved questions recorded in `project.md`.
-Applicable confirmed directing choices from
-`brief-intake` persisted as a `locked` block in `project.md` frontmatter. The
-brief also records:
+Save the creative bible, ordered scene breakdown and project rules from
+a full multi-scene brief as prose. Only confirmed project-wide choices
+enter `project.md`'s `locked` block. Keep unit-specific direction and
+exceptions in the source brief selected by an active `production.json`,
+or scope them in `project.md` for a standalone project. Preserve shared
+locks. The brief also records:
 
 - the **audio intent**: native sound unchanged by default, or explicitly
   requested post layers, exact master, separate lip-sync audio or silence;

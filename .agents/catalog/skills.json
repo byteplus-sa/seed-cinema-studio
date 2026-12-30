@@ -66,8 +66,8 @@
     },
     "brief-intake": {
       "kind": "leaf",
-      "description": "Shape intent-led production briefs and directing proposals while preserving confirmed choices and source material. Use for a new brief or scoped revision. Never generates media or invokes other skills.",
-      "readme_summary": "Shape intent-led briefs; hand off footage for native-first, capability-checked analysis while preserving confirmed decisions.",
+      "description": "Shape production briefs and scoped revisions. Use for a brief interview, directing proposal or directing bible with an inline scene breakdown. Preserve source canon. Writing only.",
+      "readme_summary": "Interview on material gaps; write directing bibles with ordered scenes in chat. Answer narrow briefs directly, preserve source canon and hand off footage for native-first, capability-checked analysis.",
       "dependencies": [],
       "source_revision": "workspace",
       "upstream_hash": null,

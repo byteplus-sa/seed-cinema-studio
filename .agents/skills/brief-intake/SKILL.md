@@ -1,6 +1,6 @@
 ---
 name: brief-intake
-description: Shape intent-led production briefs and directing proposals while preserving confirmed choices and source material. Use for a new brief or scoped revision. Never generates media or invokes other skills.
+description: Shape production briefs and scoped revisions. Use for a brief interview, directing proposal or directing bible with an inline scene breakdown. Preserve source canon. Writing only.
 ---
 
 # Brief Intake
@@ -12,10 +12,11 @@ and authorization; distinguish recommendations from confirmed decisions.
 Format, genre, medium, audience, language and delivery are independent choices.
 Use the shared [production brief](../../contracts/production-brief.md) and
 [production profiles](../../catalog/production-profiles.json) contracts.
-Keep `project.md` canonical; a
-HyperFrames `BRIEF.md` adapter is not a second editable brief. Do not overwrite
-an existing user-authored HyperFrames brief; flag conflicts for reconciliation.
-Validated manifest-backed units use generated, hash-bound adapters.
+`project.md` owns shared direction; the manifest's selected unit brief owns
+unit-specific direction and exceptions within shared locks. A HyperFrames
+`BRIEF.md` adapter is not a second editable brief. Never edit the generated
+adapter; flag any user-authored or modified adapter for reconciliation. Its
+source hashes bind the brief files, not the contents of outside bibles they link.
 
 Record `review_mode: default|strict` independently of `approval_mode`. Missing
 means `default` for new actions; invalid values fail. An explicit unit-brief
@@ -68,11 +69,18 @@ by default. Use storyboard mode if the user explicitly requests it. Prepare
 supporting assets as needed and preserve the selected production format, unit
 brief, and privacy constraints.
 
-An absent genre is not a blocker. If intent is clear, derive a proposal from it.
-Ask a focused question only when missing information materially changes the
-result. With no usable brief, ask what is being made, for whom, and the intended
-reaction; develop reversible suggestions while runtime or format is pending.
-Label assumptions instead of inventing audience research or product facts.
+**Interview or draft?** Use the conversation, supplied sources and confirmed
+choices to answer the questions above; they are not a form to send. Interview
+first when the user asks for an interview or when a missing, nondelegated
+answer would materially change this work. Typically ask 1-3 conversational
+questions about the decisions that matter most. For example: “What should the
+audience understand by the end?” or “Which part of the account must stay
+exactly as it happened?” Tailor the questions to what is already known.
+Stop there and wait. Do not append sample scenes, a tentative treatment or a
+bible for the user to correct. `approve_for_me` does not answer for the user
+or cancel a requested interview. After a partial reply, use what it settles
+and ask only about the remaining material gap. Once ready, write the requested
+direction in that reply without another intake or blanket sign-off.
 
 For delegated creative authorship, invent in-scope fictional staging, actions,
 imagery, performance intentions and visual metaphors that serve the brief.
@@ -80,9 +88,10 @@ Label additions as creative proposals, not established source facts or user
 approvals. Preserve factual claims, supplied scripts, identities, source edits
 and explicit locks. A source-preserving task changes only its authorized
 `may_change` scope; creative delegation does not reopen protected material.
-For a usable one-line idea,
-draft a direction now. Choose the framing, staging and light the scene needs.
-Keep those choices open to revision.
+When no interview is requested and the material choices are supplied or
+delegated, draft directly. An absent genre, scene title or incidental setting
+is not a blocker. Delegating staging does not delegate the ending or supply
+a missing source. Never invent source facts, audience research or claims.
 Keep proposals within the selected production/unit scope and preserve shared canon.
 
 Three questions sharpen a dramatic brief without adding a questionnaire.
@@ -107,12 +116,83 @@ State the creative spine in one sentence: **For [audience/context], show
 not mandatory output syntax. A static asset can use a visual contrast rather
 than a narrative event; a sound-only brief can use a sonic idea.
 
+### Full multi-scene brief
+
+Once material choices are settled or delegated, return three compact sections
+for a full multi-scene brief. Respect a narrower request or supplied format.
+
+- **Creative Bible** — State the premise, audience response and visual and
+  sound direction. Include relevant characters, world and continuity anchors.
+- **Scene Breakdown** — Follow the audience through the scenes in order.
+  Connect each action or hold to its purpose, the state it leaves and a
+  visible or audible check.
+- **Project Rules** — Separate confirmed locks and prohibitions from proposed
+  choices. Identify allowed variation, local exceptions and the source or
+  approval behind each constraint. Keep unresolved decisions explicit.
+
+For authorized project creation, save all three sections as brief prose.
+Keep shared direction in `project.md`. With a validated active `production.json`,
+put the selected unit's scenes and local exceptions in its source brief.
+Only confirmed shared decisions belong in project-wide `locked` metadata.
+Without a manifest, keep them in `project.md`. Update only the requested
+scope in existing projects. Never edit a generated `BRIEF.md` adapter.
+Chat-only briefs stay inline.
+If a requested save has no clear, writable destination, return the prose
+inline and explain what is missing. Only report a save after verifying it.
+
+### Scope and handoff
+
+**Directing bible or direct answer?** Once ready, give the smallest useful
+bible for linked scenes or deliverables that need shared direction, or on
+explicit request. For one prompt, a still, an audio cue, an observational
+hold or a narrow revision, apply the locks and answer directly. An explicit
+interview or bible request changes that scope; it need not add a plot.
+
+State what the audience should perceive. Turn that theme into a few things a
+viewer could see or hear; say what holds across the work and what varies by
+beat or location. Cite applicable source rules at their page, section or
+beat; keep new direction `proposed`. For a family of non-narrative assets,
+apply the rule to each relevant asset with its own check; do not turn assets
+into scenes.
+
+For a narrative directing bible, a multi-scene brief or a requested breakdown,
+**write the scenes in order in the answer**, even if none were named. Use a
+short numbered list or table; one sustained scene is enough if it serves the
+brief:
+
+- **Supplied structure:** Extract the script or outline in its given order.
+  Keep existing IDs, page/section or beat locators, exact supplied wording,
+  reveal order and locks. If sources disagree, cite both; ask and wait if
+  their precedence matters and the user has not resolved it.
+- **No supplied structure:** Propose a provisional sequence with descriptive
+  scene labels. Distinguish the proposed divisions and staging from any
+  sourced facts within them. Do not attribute invented events, IDs or dialogue
+  to the source.
+- **Each scene:** Give its purpose, what we would see or hear happen (or hold),
+  what changes, carries forward or remains true at its end, and a concrete
+  cue for checking that the direction reads in that scene. Include timing
+  only when pacing or a runtime constraint matters; label estimates as such.
+  Follow the material, not a three-act template, scene quota or shot pattern.
+
+Keep the bible inline unless brief edits are authorized; then use scoped brief
+prose, not a new file or required field. The inline breakdown is not a second
+script, a formal scene manifest or a shot plan. `story-development` owns the
+formal ordered outline or versioned scene list when requested; the supplied
+script or existing scene record remains authoritative.
+One changed exception affects only its dependent cues in the selected unit.
+Text review checks that a cue is specified; only playback or listening can
+establish that it worked. Keep rule IDs, rationale and review notes out of
+model prompts. This branch adds no stage, blanket approval or generation.
+See the [interview](references/worked-repairs.md#from-interview-to-scenes)
+and [script extraction](references/worked-repairs.md#two-scenes-one-handover) examples.
+
 For new or materially revised moving-image work with an unresolved premise,
 settle a compact premise: intended audience response, what carries attention,
 and why the ending matters. Attention may come from curiosity, texture,
 recognition or sustained observation, not necessarily conflict or a reversal.
-Use supplied writing first. If the idea is genuinely open, offer two different
-mechanisms with tradeoffs or ask one focused question; label them proposals.
+Use supplied writing first. Offer different mechanisms with tradeoffs when
+exploration is requested or delegated; do not substitute alternatives for an
+unanswered interview question.
 Do not reopen a settled premise for a single-prompt edit.
 
 ## 2. Settle the production-critical defaults early
@@ -130,7 +210,8 @@ question; static images and sound-only briefs skip the ones that do not apply.
   preserves purposeful silence. Separate lip-sync audio remains opt-in:
   use `lipsync_audio` only for a requested separate dialogue track. Preserve
   accepted routes. A draft may propose sound or leave its route open. If audio
-  ownership is unresolved and affects the requested result, ask before generation.
+  ownership is unresolved and materially changes the brief, ask at intake
+  unless the choice was delegated. Resolve it before generation.
   Wordless scenes may use native sound. Confirm supported controls;
   native audio may add unwanted speech or music despite exclusions. A post
   bed needs cue alignment to the measured cut, not a promise of frame sync.
@@ -165,9 +246,9 @@ platform or brief requires it.
   them by central idea, viewpoint, or emotional strategy, not a lens or palette
   swap. Each names its idea, key visible/sonic moment, rationale, and tradeoff.
   Do not generate either or treat a recommendation as selection.
-- **Full Q&A (opt-in):** walk applicable axes with rationale and alternatives
-  when the user requests it. Do not revisit already accepted choices unless
-  their prerequisites changed or the user wants a revision.
+- **Full Q&A (opt-in):** conduct the interview across replies. Start with the
+  most consequential open choices and wait; use each answer to guide the next
+  question. Explore applicable axes in depth without revisiting settled ones.
 
 For example, an invitation to feel welcome might use a subjective doorway view
 with people making room, or a still overhead table accumulating personal objects.
@@ -182,7 +263,7 @@ exhaustive preset stack. A held two-shot can preserve a relationship with a sing
 
 | Axis | Derivation | Composition hint for a calling agent |
 | --- | --- | --- |
-| Structure | Narrative development needs an event and progression; one-off static assets do not | `scene-craft` |
+| Structure | Follow the material's progression or sustained state; one-off static assets need no plot | `scene-craft` |
 | Acting | Specify an observable reaction/tactic only if a performer matters; match detail to framing | `seedance-acting-console` |
 | Camera | Choose viewpoint, framing, movement or stillness that reveals the central idea; repetition and variety are both available | `seedance-shot-design`, then `seedance-camera-presets` |
 | Lens | In delegated art direction, propose custom perspective, separation and optical character; preserve source optics and lens locks in scoped edits | `seedance-lens-presets` |
@@ -218,7 +299,8 @@ instructions can already establish an accepted choice; do not request it again.
 
 When creating a micro-drama project, write `profile_revision: 2` in the shared `project.md`. Only add `episode_recipe: serial` for a selected serial recipe. An existing unversioned project retains revision 1.
 
-When project-file updates are in scope, record applicable choices in `project.md`:
+When project-file updates are in scope, record shared choices in `project.md`;
+do not promote a selected unit's choices into shared canon. For example:
 
 ```yaml
 creative_intent:
@@ -271,7 +353,7 @@ a hybrid brief produces competing defaults, alternatives differ only in style,
 or an ad brief leaves its sound and shot structure to the edit.
 These are hypothetical teaching cases, not measured generation outcomes.
 
-Before returning, check that the proposal serves the stated reaction, names a
+Before returning a proposal, check that it serves the stated reaction, names a
 specific idea, says where the feeling lives, respects constraints, accepted
 choices and any source bible, records the audio route and look for moving
 images, and omits irrelevant axes. Resolve audience response, attention and

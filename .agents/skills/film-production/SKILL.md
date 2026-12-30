@@ -236,8 +236,11 @@ At the brief/development stage, run `brief-intake` before writing the brief's
 required output. It proposes directing defaults derived from the idea, and the
 brief must also record the audio route, the look intent (ungraded original
 colours unless a look is requested), the on-screen copy that will be added in
-post, and the script-led structure and delivery choices. Persist the
-mode-authorized confirmed set as a `locked` block in `project.md`.
+post, and the script-led structure and delivery choices. Persist only
+confirmed shared decisions authorized by the approval mode in `project.md`'s
+`locked` block. Record unit and scene exceptions within shared locks in
+the selected unit's source brief, or in scoped `project.md` prose for a
+project without an active manifest.
 When the premise is unresolved, settle audience response, attention and ending
 without reopening supplied writing or a scoped edit. Record early sound and
 editorial intent before generation; final cues follow the measured edit.

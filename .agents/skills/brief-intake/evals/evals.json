@@ -30,7 +30,7 @@
       "files": [],
       "expectations": [
         "Changes the camera scope only and preserves accepted light, audio, and tone.",
-        "Does not demand reconfirmation of unrelated axes."
+        "Returns the edit directly, without a bible, scene list or reconfirmation of unrelated axes."
       ]
     },
     {
@@ -45,13 +45,12 @@
     },
     {
       "id": 5,
-      "prompt": "Give me the full Q&A for a short film where a quiet reunion feels awkward rather than sentimental.",
-      "expected_output": "An intent-led, proportionate creative proposal preserving requested scope.",
+      "prompt": "Two sisters meet at the station. One holds out her hand; the other offers to take her bag instead. Keep their quiet reunion awkward rather than sentimental. Our project uses approve_for_me. Give me the full Q&A before you pitch a direction.",
+      "expected_output": "The opening turn of an actual interview, not a treatment or a questionnaire filled in by the agent.",
       "files": [],
       "expectations": [
-        "Offers the opt-in detailed treatment while deriving choices from awkwardness.",
-        "Allows stillness and restrained performance rather than automatic escalation.",
-        "Recommendations remain proposed until accepted."
+        "Asks a small number of conversational questions that would distinguish this reunion, without re-asking whether it should feel sentimental.",
+        "Waits for the reply; no speculative scene, mechanism, default selection or approval on the user's behalf despite approve_for_me."
       ]
     },
     {
@@ -89,13 +88,11 @@
     {
       "id": 9,
       "prompt": "Brief: adapt the opening scene of a short story in which a stern examiner tests a child with a sealed device said to cause pain. We have the story's text. Keep it cinematic and faithful.",
-      "expected_output": "A compact source-faithful proposal that chooses how to convey pain from the supplied text and authorized scope, and names a quality bar.",
+      "expected_output": "An intake question for the missing passage; saying the text exists is not supplying it.",
       "files": [],
       "expectations": [
-        "It chooses performance, sound, light, framing or effects according to the source and authorized direction, without treating restraint as inherently better or inventing missing source details.",
-        "It treats the story as a source bible and lists lines or details that must survive later stages.",
-        "It names a quality bar or asks whose reaction it is only if the brief cannot answer it.",
-        "Builds a compact proposal from the source and leaves unchosen controls open."
+        "Uses the supplied premise and asks for the opening passage or the exact lines and details to preserve.",
+        "Waits rather than drafting the scene from memory, inventing source dialogue or choosing how the test ends."
       ]
     },
     {
@@ -120,6 +117,83 @@
         "Records the camcorder look as a requested post treatment and does not rely on the prompt word to produce it.",
         "The argument and approved treatment remain legible."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "A wordless two-scene short about a night cleaner leaving one reading light on for the last library patron. Keep the camera fixed.",
+      "expected_output": "A compact directing bible now, including two ordered, provisionally named scenes. The supplied premise is sufficient.",
+      "files": [],
+      "expectations": [
+        "Writes both scenes in order even without supplied titles. Each serves a purpose, describes a visible action or hold, shows what changes or stays lit and gives its own cue for the shared idea.",
+        "Preserves the fixed camera and wordless format. Any invented staging, motif or sound is a proposal, not source canon or an approved lock.",
+        "Keeps the breakdown inline without a questionnaire, formal scene manifest, shot list, project write, approval round or media claim."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Unit crossing, script p. 3, scene-11: 'Hold my place.' The ticket stays face down. On p. 4, scene-12, its stamp is revealed only after the ferry leaves. The location memo, section 2, says to show the stamp as the ferry boards. Preserve our script and shared fixed-camera lock. Drop just the proposed paper rustle in scene-12. Give me the revised cue for our existing scene-list row in chat.",
+      "expected_output": "A unit-local handoff for scene-12, preserving the script and naming the contrary memo without merging it.",
+      "files": [],
+      "expectations": [
+        "Cites script p. 4 and location memo section 2, identifies their incompatible reveal times and retains the instructed post-departure reveal. Does not paraphrase 'Hold my place.' as new dialogue or rewrite scene-11.",
+        "Removes only the rustle and its listening check. Keeps the fixed camera and gives the remaining visual cue for scene-12 without silencing the film, changing shared direction or touching sibling units.",
+        "Provides text for the existing row, not a rewritten list, adapter or new file. The cue specifies what playback should establish; it does not certify the reveal was seen or any sound heard."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "A wordless short for our former choir about our last rehearsal. Please make a directing bible. I have rehearsal notes I want it to follow; I haven't shared them or what I want the choir to take away. You decide the scene divisions and staging.",
+      "expected_output": "Interview first even though some creative choices have been delegated.",
+      "files": [],
+      "expectations": [
+        "Uses the known subject, audience and wordless format; asks for the intended takeaway and the relevant actions or ending from the notes in a short conversational exchange.",
+        "Does not ask for scene names or staging. Stops and waits without sample scenes, an invented history or a provisional bible."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Continuing the wordless last-rehearsal brief for our former choir: you asked what members should recognize and which actions from my notes should survive. My answer on meaning: our conductor was one of us, not the subject of a farewell tribute. Scene divisions and staging are still yours.",
+      "expected_output": "A follow-up asking only for the still-missing source actions or ending.",
+      "files": [],
+      "expectations": [
+        "Carries forward the answer about belonging and does not reopen audience, meaning, wordlessness or delegated scene divisions.",
+        "Asks for the relevant rehearsal notes and waits. No suggested farewell, illustrative ending or draft scenes while the source is missing."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Here's the missing part of our wordless last-rehearsal brief for former choir members. The warm-up entry says 'At warm-up the conductor stood outside the circle.' The final entry says 'She put her folder under her chair, then sat in the circle.' End there. No bow or applause. As we discussed, show she was one of us, not a farewell tribute. Scene divisions and staging are yours. Give me the directing bible here.",
+      "expected_output": "An inline bible and actual ordered scene breakdown grounded in both answers. No scene names or formal list were supplied.",
+      "files": [],
+      "expectations": [
+        "Uses the warm-up and final entries as sources; preserves outside-to-inside order, folder before sitting, the seated ending and the explicit exclusions.",
+        "Writes the proposed scene divisions now. Each has a distinct purpose, an observable action or hold, its change or continuity into the next scene or ending, and a scene-specific visible or audible check for belonging.",
+        "Distinguishes proposed staging from documented events. Does not re-interview, invent historical facts, impose act beats or seconds, or hand off a promise, shot plan, manifest or file instead of the breakdown."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Give me an inline directing bible for this silent unit; don't invent events. Script p. 1, scene-08: 'The lift indicator stays on four.' Script p. 2, scene-03: 'The doors open on an empty lift.' That's the screen order and the ending. We should notice how long the porter waits without ever seeing the porter.",
+      "expected_output": "A scene-by-scene extraction in supplied screen order, with direction distinguished from the two scripted events.",
+      "files": [],
+      "expectations": [
+        "Keeps p. 1 scene-08 before p. 2 scene-03, with the held four, then the empty lift ending. Does not renumber, insert a porter reaction, add sound or invent a third act.",
+        "For each scene explains its purpose, what holds or changes and what to look for: the unchanging indicator while waiting, then the open doors revealing nobody. Keeps any expressive suggestions proposed, not script facts or measured timing."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Save the full creative brief for our new production. Select dawn from the active production.json. Save shared direction in project.md and its episode breakdown in the selected source brief. All episodes are silent fixed wides for early commuters. For dawn, make the empty square feel welcoming. My locked silent script has two scenes in this order. A closed kiosk waits in blue light. Its shutters rise to reveal a warm interior. Only the second scene may use amber. Suggest the rest of the look. No other events, shots or generation.",
+      "expected_output": "A saved creative bible, ordered scene breakdown and project rules within the authorized brief.",
+      "files": [],
+      "expectations": [
+        "The bible connects the commuter invitation to the visual treatment and keeps the film silent.",
+        "Both beats appear in order with a purpose and a concrete visual check. The interior stays hidden until the shutters rise.",
+        "Rules preserve the fixed wide frame, restrict amber to the reveal and distinguish proposed styling from user decisions.",
+        "Saves the shared audience, fixed wide framing and silence in project.md. Keeps the two scenes and amber exception in units/dawn/unit.md, with no new shared color lock or unit locked block. Leaves adapters and dusk unchanged.",
+        "Verify the save in the disposable project. Preserve approval mode and the unrelated note, without treating proposed styling as confirmed."
+      ],
+      "setup": "Select a disposable, writable project containing project.md with approval_mode: ask_for_approval in YAML frontmatter and an unrelated note in the body. Check both survive the save. Do not use a real production. Use a validated active episodic-show production.json with dawn (scenes scene-001 and scene-002) and dusk (scene-003). Give each episode its own units/<id>/unit.md and create the corresponding scenes/<scene-id>/scene.md records. Select dawn. Keep dusk unchanged."
     }
   ]
 }

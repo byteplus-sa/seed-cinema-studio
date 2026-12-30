@@ -53,6 +53,10 @@ This policy overrides older skill fallback and production-setup recipes.
 
 ## Production routing and readiness
 
+- Route a creative brief interview or directing bible to `brief-intake`.
+  Interview when requested or when material answers are missing and not
+  delegated; once ready, break down linked scenes in order in chat. This is
+  writing, not production setup or a formal scene list.
 - Use `illustrated-story-short` for an original narrated illustrated short or a
   Zelva-inspired story short. It directs the creative work and hands authorized
   production to `film-production` for the existing Studio lifecycle.
