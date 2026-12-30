@@ -8,9 +8,10 @@ generation authority. Nothing here activates unit Studio layouts.
 ## Source Fidelity
 
 Keep the supplied screenplay, treatment, glossary and locked dialogue unchanged.
-Record project-relative paths and SHA-256 before deriving material. New prose
-and proposed revisions live in new versioned artifacts. Never silently convert
-a faithful extraction into an adaptation.
+For project sources, record relative paths and SHA-256 before deriving material.
+Keep chat work inline. Version requested project artifacts; separate proposed
+revisions from faithful extraction. Where sources conflict, cite both passages
+and the affected beat without silently choosing a version.
 
 Use the effective brief supplied by the caller. Do not infer story formula,
 market, language, runtime or aspect from one another. A quiet scene, a wordless
@@ -33,6 +34,20 @@ scripts, global scene/shot IDs and shared `continuity.md`.
 | `script-vNN.md` | Only when requested or needed; exact locked words preserved, proposals distinguished |
 | `scene-list-vNN.md` | Source page/section, ID, setting/time, cast, visible action, purpose, incoming/outgoing state, dialogue references and optional estimated duration |
 | `continuity-vNN.md` | Scoped state/knowledge audit, source references, contradictions, proposals and unresolved items |
+
+Shared directing rules belong in `project.md` prose; unit-specific direction
+and exceptions belong in the manifest-selected unit brief, within shared locks.
+Never edit the generated Studio `BRIEF.md`; linking an external bible does
+not bind its contents to the adapter fingerprint. Keep the applicable direction
+and its source locator in the authoritative brief when updates are authorized.
+
+Once the brief is ready, intake gives the ordered creative scene breakdown
+inline. Only when a versioned scene-list file is requested, carry its applicable
+rule references, status, visible or audible applications and checks into the
+rows of `development/<unit>/scene-list-vNN.md`. Preserve the supplied script's
+event order; an original outline is a proposal. Revising a local exception
+changes only its dependent cues, not shared rules or sibling units. No
+additional file or new stage is required to hand off the inline breakdown.
 
 Omit an output that merely duplicates a supplied locked artifact. All derived
 documents identify their source hashes and status (`draft`, `proposed`,
@@ -83,7 +98,8 @@ severity, affected units and suggested repair scope; never silently pick one.
 They do not invoke sibling skills, generate assets, migrate projects or approve
 stages. The caller can compose scene craft and perform authorized changes.
 
-Development completion means the requested documents exist with source
+Development completion means the requested text has been delivered with source
 provenance and unresolved items disclosed. It does not certify creative quality,
 historical accuracy, footage continuity or cultural correctness. Script-only
-review must never be presented as actual playback evidence.
+review can establish that a cue is specified, not that it registered in playback
+or listening.

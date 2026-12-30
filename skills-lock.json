@@ -12,7 +12,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/story-development/SKILL.md",
-      "computedHash": "bca7981714bc9f009809ca6704ae358e40f1288ecb2f75b43c76c7e07dc9ddba"
+      "computedHash": "4b307907751f3df855f577bdfbfc1dda9c3ae3927b08422d167de8e4895409a1"
     },
     "series-continuity": {
       "source": "./local",
@@ -48,7 +48,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/brief-intake/SKILL.md",
-      "computedHash": "0ffb784e7aa0036f76bc5c50a16f102792f855ce59170407835a949201c36c17"
+      "computedHash": "a679c4c32926f80087157acc48c72ac3c2fbbc084aeff036f136be1dfa8d7b09"
     },
     "color-grade-palettes": {
       "source": "./local",
@@ -72,7 +72,7 @@
       "source": "./local",
       "sourceType": "local",
       "skillPath": ".agents/skills/film-production/SKILL.md",
-      "computedHash": "e4eda0221587d5b30bece12028f9ab3708d31df70805912e4012d62a2f6d1015"
+      "computedHash": "1146c5c3e60edcf3fb494ade092f841327d3bfb0e5ffe1add5761e8d57968dd5"
     },
     "html-graphic-render": {
       "source": "./local",

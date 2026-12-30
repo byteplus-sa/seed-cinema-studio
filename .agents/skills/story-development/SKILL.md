@@ -19,30 +19,37 @@ independent; a vertical canvas does not imply micro-drama.
 
 ## Procedure
 
-1. Inventory the sources by project-relative path and SHA-256. Read them in
-   full. Distinguish source facts, explicit locks, proposed additions and open
+1. Read supplied material in full. For project files record relative paths
+   and SHA-256. For an idea supplied in chat, work inline without inventing
+   files or hashes. Distinguish source facts, locks, proposed additions and open
    questions. Never rewrite or replace the supplied files.
-2. Choose the smallest requested development output. For a supplied screenplay,
-   make a faithful scene list and adaptation notes first; do not substitute a
-   new premise or restructure it without authorization. For a new story, write
-   a premise, treatment and ordered outline before a screenplay draft.
+2. Choose the smallest requested development output. For a breakdown of a
+   supplied screenplay, make a faithful scene list first and separate adaptation
+   notes; preserve exact lines and reveal order. For a new screenplay draft,
+   develop the premise, treatment and ordered outline first. A directing bible
+   guides how a beat reads; it does not require a new script or scene list.
 3. Preserve the brief's dramatic and stylistic intent, ending, quiet held
    moments and wordless passages. Do not impose Hook/Turn/Cliffhanger, a fixed
    scene count, a grade, a to-be-continued card or a duration from another format.
-4. Write an ordered scene list with stable scene IDs, source page/section,
+4. When a scene list is in scope, use stable scene IDs, source page/section,
    setting and time, participating characters, visible action, narrative
    purpose, incoming/outgoing state, exact supplied dialogue references and
    duration estimate if useful. Estimates are planning, never measured timing.
+   Where a directing rule matters, reference its heading or ID in the shared
+   or selected unit brief, its status, and the action or sound to check. Keep
+   exceptions with their unit; do not create a list just to carry direction.
 5. Separate suggested revisions from the faithful extraction. Identify which
    locks, source lines and downstream scene IDs each proposal would affect.
+   Where sources disagree, cite both locators and leave the choice unresolved.
    Carry existing IDs forward rather than renumbering approved scenes.
-6. Return the output paths, source hashes, assumptions, unresolved questions
-   and a precise change summary. Label new prose `draft`; only quote actual
-   authorization when reporting a confirmed choice.
+6. Return the requested text inline unless project artifacts are in scope;
+   for those, give output paths and source hashes. State assumptions, open
+   questions and what changed. Label new prose `draft`; cite actual authorization
+   for confirmed choices. A written cue is not playback or listening evidence.
 
 ## Outputs
 
-Use `development/<unit>/` for versioned `sources.json`, `treatment-vNN.md`,
+For project artifacts, use `development/<unit>/` for versioned `sources.json`, `treatment-vNN.md`,
 `outline-vNN.md`, `script-vNN.md` and `scene-list-vNN.md` as requested. A
 legacy scope can use a documented stable label such as `main`; this does not
 activate a production manifest or unit Studio. Omit redundant outputs when a

@@ -1,5 +1,8 @@
 # Tool and skill routing
 
+Standalone brief writing uses `brief-intake` without provider discovery.
+
+Production intake and media generation require a separate access check.
 Apply [Generation access](generation-access.md) before these routes or any
 production setup. No usable MCP means prompt handoff unless the user explicitly
 selects a usable alternative generation transport. Connection alone never
@@ -57,6 +60,7 @@ and [Studio commands](production-policy.md), not unscoped upstream examples.
 
 | Intent | Route |
 | --- | --- |
+| Brief interview, directing bible or creative breakdown within a brief | `brief-intake` for shared rules and ordered scenes in chat |
 | General premise, treatment, outline or supplied-script scene list | `story-development`; source-preserving document leaf, with `scene-craft` composed separately by the orchestrator for dramatic craft |
 | Character objectives, tactics, listening and performance beats | `acting-direction`; establish the source-bound performance plan before shot design |
 | Seedance performance cue encoding | `seedance-acting-console`; consumes the plan without redoing scene analysis |
